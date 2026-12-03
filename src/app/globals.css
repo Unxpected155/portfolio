@@ -13,6 +13,8 @@
   --color-accent-hover: oklch(0.64 0.19 258);
   --color-accent-soft: oklch(0.58 0.2 258 / 0.12);
   --color-highlight: oklch(0.72 0.19 55);
+  --color-danger: oklch(0.64 0.21 25);
+  --color-success: oklch(0.74 0.15 150);
 
   --text-display: clamp(3rem, 8vw, 6.5rem);
   --text-h1: clamp(2.25rem, 5vw, 3.75rem);
@@ -71,6 +73,26 @@ html.lenis body {
 /* Hidden until JS reveals it (prevents a flash before the entrance plays) */
 .anim-hidden {
   opacity: 0;
+}
+
+/* Security-gate narration: gentle fade-up as each plain-language beat swaps in */
+@keyframes gate-narrate {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.gate-narrate {
+  animation: gate-narrate 0.45s var(--ease-out-expo) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-narrate {
+    animation: none;
+  }
 }
 
 .split-line {
@@ -294,12 +316,107 @@ html.cursor-hidden * {
   }
 }
 
+/* ---------- First-load boot screen ---------- */
+html.booting,
+html.booting body {
+  overflow: hidden;
+}
+.pl-root {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  will-change: transform;
+}
+.pl-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(320px, 72vw);
+}
+.pl-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 12vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+/* Each glyph rides in from its own mask; pre-hidden so SSR shows no flash */
+.pl-char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.pl-dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.06em;
+  margin-bottom: 0.12em;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  opacity: 0;
+}
+.pl-meta {
+  width: 100%;
+  opacity: 0;
+}
+.pl-rail {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+.pl-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  will-change: transform;
+}
+.pl-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.pl-caption {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pl-pct {
+  flex: none;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .anim-hidden {
     opacity: 1 !important;
+  }
+  /* Belt and braces: never render the boot overlay under reduced motion */
+  .pl-root {
+    display: none !important;
   }
   .cursor-dot,
   .cursor-ring {

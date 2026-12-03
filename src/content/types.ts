@@ -10,6 +10,8 @@ export type HeroCopy = {
   eyebrow: string;
   role: string;
   tagline: string;
+  /** Three plain-language proofs, shown as a strip under the tagline. */
+  capabilities: string[];
   ctaPrimary: string;
   ctaSecondary: string;
   scroll: string;
@@ -19,6 +21,19 @@ export type AboutCopy = {
   label: string;
   heading: string;
   body: string[];
+};
+
+export type PillarItem = {
+  key: string;
+  title: string;
+  body: string;
+  points: string[];
+};
+
+export type PillarsCopy = {
+  label: string;
+  heading: string;
+  items: PillarItem[];
 };
 
 export type ProjectsCopy = {
@@ -58,6 +73,25 @@ export type StackCopy = {
   label: string;
   heading: string;
   groups: StackGroup[];
+};
+
+export type LabCopy = {
+  label: string;
+  heading: string;
+  intro: string;
+  /** Small footnote under the terminal. */
+  caption: string;
+  /** Replay-button label. */
+  replay: string;
+  /**
+   * Plain-language narration shown above the terminal, synced to each phase so
+   * a non-technical visitor can follow what the jargon is doing.
+   */
+  narrate: {
+    scanning: string;
+    blocked: string;
+    passed: string;
+  };
 };
 
 export type ExperienceItem = {
@@ -112,8 +146,10 @@ export type Dictionary = {
   nav: NavCopy;
   hero: HeroCopy;
   about: AboutCopy;
+  pillars: PillarsCopy;
   projects: ProjectsCopy;
   stack: StackCopy;
+  lab: LabCopy;
   experience: ExperienceCopy;
   contact: ContactCopy;
   footer: FooterCopy;

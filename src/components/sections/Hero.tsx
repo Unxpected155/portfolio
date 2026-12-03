@@ -39,6 +39,21 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             {dict.hero.tagline}
           </p>
 
+          <ul
+            data-hero="capabilities"
+            className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-[13px] tracking-tight text-muted"
+          >
+            {dict.hero.capabilities.map((cap) => (
+              <li key={cap} className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 flex-none rounded-full bg-accent"
+                />
+                {cap}
+              </li>
+            ))}
+          </ul>
+
           <div data-hero="cta" className="mt-9 flex flex-wrap gap-3.5">
             <Magnetic strength={0.4}>
               <Button href="#work">{dict.hero.ctaPrimary}</Button>

@@ -3,6 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { BOOT_DONE_EVENT, isBooted, willBoot } from "@/lib/boot";
 
 /**
  * Orchestrates the hero entrance on load: the title reveals line by line while
@@ -106,6 +107,12 @@ export function HeroReveal({
           landTime - 0.2,
         )
           .fromTo(
+            q('[data-hero="capabilities"]'),
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+            landTime - 0.12,
+          )
+          .fromTo(
             q('[data-hero="cta"]'),
             { opacity: 0, y: 22 },
             { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
@@ -158,13 +165,34 @@ export function HeroReveal({
         });
       });
 
-      if (document.fonts && document.fonts.status !== "loaded") {
-        document.fonts.ready.then(() => build());
-      } else {
+      // Hold the entrance until the first-load boot curtain lifts, so the
+      // reveal is seen rather than wasted behind the overlay. If no preloader
+      // runs this visit (returning / reduced-motion), build straight away.
+      let built = false;
+      let bootHandler: (() => void) | null = null;
+      const runBuild = () => {
+        if (built) return;
+        built = true;
         build();
+      };
+      const startBuild = () => {
+        if (!willBoot() || isBooted()) {
+          runBuild();
+          return;
+        }
+        bootHandler = () => runBuild();
+        window.addEventListener(BOOT_DONE_EVENT, bootHandler, { once: true });
+        gsap.delayedCall(5, runBuild); // safety if the boot never signals
+      };
+
+      if (document.fonts && document.fonts.status !== "loaded") {
+        document.fonts.ready.then(startBuild);
+      } else {
+        startBuild();
       }
 
       return () => {
+        if (bootHandler) window.removeEventListener(BOOT_DONE_EVENT, bootHandler);
         split?.revert();
       };
     },

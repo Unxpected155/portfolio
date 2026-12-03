@@ -7,6 +7,7 @@ import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Preloader } from "@/components/motion/Preloader";
 import { Cursor } from "@/components/motion/Cursor";
 import { BackgroundFX } from "@/components/motion/BackgroundFX";
 import { BackToTop } from "@/components/motion/BackToTop";
@@ -74,9 +75,10 @@ export default async function LangLayout({
       <body className="flex min-h-full flex-col antialiased">
         <noscript>
           <style
-            dangerouslySetInnerHTML={{ __html: ".anim-hidden{opacity:1}" }}
+            dangerouslySetInnerHTML={{ __html: ".anim-hidden{opacity:1}.pl-root{display:none}" }}
           />
         </noscript>
+        <Preloader caption={dict.hero.role} />
         <a href="#main-content" className="skip-link">
           {dict.a11y.skipToContent}
         </a>

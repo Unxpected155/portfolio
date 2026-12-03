@@ -11,6 +11,7 @@ export const en: Dictionary = {
     eyebrow: "Software Engineer · Application Security",
     role: "Software Engineer · Application Security",
     tagline: "Software with excellence, from idea to reality.",
+    capabilities: ["Secure web apps", "Landing pages", "Standout websites"],
     ctaPrimary: "View work",
     ctaSecondary: "Download CV",
     scroll: "Scroll",
@@ -21,6 +22,36 @@ export const en: Dictionary = {
     body: [
       "I'm a full-stack software engineer. I build digital products end to end, from the frontend to the cloud, making sure every detail works: fast, secure, and well crafted.",
       "Excellence is what drives me. I take an idea, understand it deeply, and turn it into something real, with no shortcuts and no loose ends.",
+    ],
+  },
+  pillars: {
+    label: "How I work",
+    heading: "One standard, four fronts.",
+    items: [
+      {
+        key: "Frontend",
+        title: "Frontend",
+        body: "Fast, accessible interfaces with React, Next.js and Tailwind. Animation with intent, never for decoration.",
+        points: ["Accessible components", "Responsive design", "Performance first"],
+      },
+      {
+        key: "Backend",
+        title: "Backend",
+        body: "APIs and services in Node.js and Spring Boot. Clear contracts and consistent data, end to end.",
+        points: ["REST APIs", "Secure authentication", "Data modeling"],
+      },
+      {
+        key: "Security",
+        title: "Security",
+        body: "Real application security: SAST/SCA, security gates and TLS. Code ships hardened, not just working.",
+        points: ["Snyk · SonarQube", "Security gates in CI/CD", "TLS · JWT"],
+      },
+      {
+        key: "DevOps",
+        title: "DevOps",
+        body: "Docker, Git and pipelines that block vulnerable builds before production. Continuous, reliable delivery.",
+        points: ["Docker", "CI/CD", "Observability"],
+      },
     ],
   },
   projects: {
@@ -54,6 +85,21 @@ export const en: Dictionary = {
         ],
       },
     ],
+  },
+  lab: {
+    label: "Lab",
+    heading: "Security you can watch.",
+    intro:
+      "An automated security check in the deploy, like the ones I ship to production: vulnerable code stays out, not in.",
+    caption: "A simulation of a real CI/CD security gate.",
+    replay: "Replay",
+    narrate: {
+      scanning:
+        "I check every library the app depends on for known security flaws.",
+      blocked:
+        "A library has a known flaw. The build stops before it can reach production.",
+      passed: "Updated to the safe version. Now it ships.",
+    },
   },
   experience: {
     label: "Experience",

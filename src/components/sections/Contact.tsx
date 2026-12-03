@@ -15,10 +15,10 @@ export function Contact({ dict }: { dict: Dictionary }) {
       id="contact"
       className="relative scroll-mt-24 overflow-hidden px-6 py-24 md:py-32"
     >
-      <SectionNumber value="05" />
+      <SectionNumber value="06" />
       <div className="relative z-10 mx-auto max-w-6xl">
         <Reveal>
-          <SectionLabel index="05">{dict.contact.label}</SectionLabel>
+          <SectionLabel index="06">{dict.contact.label}</SectionLabel>
         </Reveal>
         <ContactHeading
           lead={dict.contact.heading}

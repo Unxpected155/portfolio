@@ -11,6 +11,7 @@ export const es: Dictionary = {
     eyebrow: "Ingeniero de Software · Seguridad de Aplicaciones",
     role: "Ingeniero de Software · Seguridad de Aplicaciones",
     tagline: "Software con excelencia, de la idea a la realidad.",
+    capabilities: ["Apps web seguras", "Landing pages", "Sitios que destacan"],
     ctaPrimary: "Ver proyectos",
     ctaSecondary: "Descargar CV",
     scroll: "Scroll",
@@ -21,6 +22,36 @@ export const es: Dictionary = {
     body: [
       "Soy ingeniero de software full-stack. Construyo productos digitales de punta a punta, del frontend a la nube, cuidando que cada detalle funcione: rápido, seguro y bien hecho.",
       "Me mueve la excelencia. Me gusta tomar una idea, entenderla a fondo y convertirla en algo real, sin atajos ni cabos sueltos.",
+    ],
+  },
+  pillars: {
+    label: "Cómo trabajo",
+    heading: "Un solo criterio, cuatro frentes.",
+    items: [
+      {
+        key: "Frontend",
+        title: "Frontend",
+        body: "Interfaces rápidas y accesibles con React, Next.js y Tailwind. Animación con criterio, no por adorno.",
+        points: ["Componentes accesibles", "Diseño responsive", "Rendimiento primero"],
+      },
+      {
+        key: "Backend",
+        title: "Backend",
+        body: "APIs y servicios en Node.js y Spring Boot. Contratos claros y datos consistentes, de punta a punta.",
+        points: ["APIs REST", "Autenticación segura", "Modelado de datos"],
+      },
+      {
+        key: "Seguridad",
+        title: "Seguridad",
+        body: "Application security real: SAST/SCA, security gates y TLS. El código sale endurecido, no solo funcionando.",
+        points: ["Snyk · SonarQube", "Security gates en CI/CD", "TLS · JWT"],
+      },
+      {
+        key: "DevOps",
+        title: "DevOps",
+        body: "Docker, Git y pipelines que bloquean lo vulnerable antes de producción. Entrega continua y confiable.",
+        points: ["Docker", "CI/CD", "Observabilidad"],
+      },
     ],
   },
   projects: {
@@ -54,6 +85,21 @@ export const es: Dictionary = {
         ],
       },
     ],
+  },
+  lab: {
+    label: "Lab",
+    heading: "Seguridad que puedes ver.",
+    intro:
+      "Un control de seguridad automático en el despliegue, como los que integro en producción: el código vulnerable se queda fuera, no dentro.",
+    caption: "Simulación de un security gate real de CI/CD.",
+    replay: "Repetir",
+    narrate: {
+      scanning:
+        "Reviso cada librería que usa la app buscando fallos de seguridad conocidos.",
+      blocked:
+        "Una librería tiene un fallo conocido. El build se detiene antes de llegar a producción.",
+      passed: "Actualizada a la versión segura. Ahora sí se despliega.",
+    },
   },
   experience: {
     label: "Experiencia",
