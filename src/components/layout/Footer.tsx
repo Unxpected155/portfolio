@@ -27,15 +27,17 @@ export function Footer({ dict }: { dict: Dictionary }) {
           >
             <Mail className="size-5" aria-hidden="true" />
           </a>
-          <a
-            href={site.social.github}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="GitHub"
-            className="text-muted transition-colors hover:text-accent"
-          >
-            <GithubIcon className="size-5" />
-          </a>
+          {site.githubEnabled ? (
+            <a
+              href={site.social.github}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="GitHub"
+              className="text-muted transition-colors hover:text-accent"
+            >
+              <GithubIcon className="size-5" />
+            </a>
+          ) : null}
           <a
             href={site.social.linkedin}
             target="_blank"

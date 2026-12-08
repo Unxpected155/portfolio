@@ -252,15 +252,17 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               {site.email}
             </a>
             <div className="flex items-center gap-5">
-              <a
-                href={site.social.github}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="GitHub"
-                className="text-muted transition-colors hover:text-accent"
-              >
-                <GithubIcon className="size-5" />
-              </a>
+              {site.githubEnabled ? (
+                <a
+                  href={site.social.github}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="GitHub"
+                  className="text-muted transition-colors hover:text-accent"
+                >
+                  <GithubIcon className="size-5" />
+                </a>
+              ) : null}
               <a
                 href={site.social.linkedin}
                 target="_blank"

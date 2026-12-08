@@ -6,6 +6,7 @@ import type { Dictionary, Lang } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { Tag } from "@/components/ui/Tag";
 import { GithubIcon } from "@/components/ui/icons";
+import { site } from "@/lib/site";
 import { MediAmigoFlow } from "./MediAmigoFlow";
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
@@ -83,7 +84,7 @@ export function CaseStudyView({
               <dd className="mt-2 text-sm text-text">{t.award}</dd>
             </div>
           ) : null}
-          {project.links.repo ? (
+          {project.links.repo && site.githubEnabled ? (
             <div>
               <dt className="font-mono text-xs uppercase tracking-[0.18em] text-faint">
                 {copy.repo}
@@ -158,9 +159,10 @@ export function CaseStudyView({
         </section>
 
         {/* Gallery */}
+        {cs.images.length > 0 ? (
         <section className="mt-20">
           <Reveal>
-            <SectionHeading>{copy.gallery}</SectionHeading>
+            <SectionHeading>{cs.galleryLabel?.[lang] ?? copy.gallery}</SectionHeading>
           </Reveal>
           <Reveal
             as="div"
@@ -185,6 +187,7 @@ export function CaseStudyView({
             ))}
           </Reveal>
         </section>
+        ) : null}
 
         {/* Stack */}
         <section className="mt-20">
