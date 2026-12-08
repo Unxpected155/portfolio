@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/content/projects";
 import type { Dictionary, Lang } from "@/content/types";
+import { site } from "@/lib/site";
 import { Tag } from "./Tag";
 import { GithubIcon } from "./icons";
 
@@ -119,7 +120,7 @@ export function ProjectCard({
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           ) : null}
-          {project.links.repo ? (
+          {project.links.repo && site.githubEnabled ? (
             <a
               href={project.links.repo}
               target="_blank"
