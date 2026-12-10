@@ -1,24 +1,81 @@
 export type Lang = "es" | "en";
 
 export type NavCopy = {
+  story: string;
+  help: string;
   work: string;
-  about: string;
   contact: string;
+  /** Name of the other language, shown in the switch. */
+  otherLang: string;
+  /** Link to /ingenieria, kept quiet next to the language switch. */
+  tech: string;
 };
 
 export type HeroCopy = {
-  eyebrow: string;
-  role: string;
-  tagline: string;
-  ctaPrimary: string;
-  ctaSecondary: string;
-  scroll: string;
+  headline: string;
+  subhead: string;
+  cta: string;
+  secondary: string;
+  /** Reassurance next to the main button. */
+  reassurance: string;
+  /** One honest proof line under the buttons. */
+  proof: string;
+  /** Label for the phone preview while the real screenshot is pending. */
+  phoneLabel: string;
 };
 
 export type AboutCopy = {
   label: string;
   heading: string;
-  body: string[];
+  /** Paragraphs before the quote. */
+  before: string[];
+  /** What friends and family said: the section's grana moment. */
+  quote: string;
+  /** Paragraph after the quote. */
+  after: string;
+};
+
+export type HelpStep = {
+  title: string;
+  body: string;
+};
+
+export type HelpCopy = {
+  label: string;
+  heading: string;
+  steps: HelpStep[];
+};
+
+export type PillarItem = {
+  key: string;
+  title: string;
+  body: string;
+  points: string[];
+};
+
+export type PillarsCopy = {
+  label: string;
+  heading: string;
+  items: PillarItem[];
+};
+
+export type WorkStory = {
+  key: "alli" | "dkolor" | "finanzas";
+  name: string;
+  /** Who and where, one short line. */
+  meta: string;
+  body: string;
+  link?: { href: string; label: string; external?: boolean };
+  /** Alt text for the screenshots, in order: browser, then phones. */
+  alts: string[];
+};
+
+export type WorkCopy = {
+  label: string;
+  heading: string;
+  stories: WorkStory[];
+  /** Closes the section: the wider track record. */
+  backing: string[];
 };
 
 export type ProjectsCopy = {
@@ -43,6 +100,16 @@ export type CaseStudyCopy = {
   recognition: string;
   stack: string;
   repo: string;
+  project: string;
+  backEngineering: string;
+  techDetails: string;
+  myRole: string;
+  learned: string;
+  ctaHeading: string;
+  ctaBody: string;
+  ctaButton: string;
+  techClose: string;
+  writeMe: string;
 };
 
 export type StackGroup = {
@@ -60,6 +127,49 @@ export type StackCopy = {
   groups: StackGroup[];
 };
 
+/** One defense the visitor can toggle on the trust instrument, with the attack
+ *  it stops and the plain-language consequence of switching it off. */
+export type LabDefense = {
+  /** Plain-language defense name shown on the control (e.g. "Sanitización"). */
+  label: string;
+  /** Plain phrase naming the attack it stops (e.g. "frena XSS"). */
+  tech: string;
+  /** Plain-language consequence shown when the defense is turned off. */
+  consequence: string;
+};
+
+export type LabCopy = {
+  label: string;
+  heading: string;
+  intro: string;
+  /** Status word in the dial when every defense is on. */
+  stateSafe: string;
+  /** Status word in the dial when at least one defense is off. */
+  stateExposed: string;
+  /** Noun for the open-vector count, singular / plural (e.g. "vector abierto"). */
+  vectorOne: string;
+  vectorMany: string;
+  /** Legend under the dial: all safe / one open / many open (uses "{n}"). */
+  legendSafe: string;
+  legendOne: string;
+  legendMany: string;
+  /** Per-control badge: defense active / exposed. */
+  badgeOn: string;
+  badgeOff: string;
+  /** The four defenses, in order. */
+  defenses: LabDefense[];
+  /** Hint shown before the visitor interacts. */
+  hint: string;
+  /** Hint once every defense is back on (after interacting). */
+  hintSafe: string;
+  /** Hint while at least one defense is off. */
+  hintExposed: string;
+  /** Accessible label for the instrument as a whole. */
+  dialLabel: string;
+  /** Small footnote under the instrument. */
+  caption: string;
+};
+
 export type ExperienceItem = {
   period: string;
   role: string;
@@ -73,15 +183,99 @@ export type ExperienceCopy = {
   awards: string[];
 };
 
-export type ContactCopy = {
+/** One vulnerable-vs-fixed code case in the /ingenieria Lab. Marks are 0-based line indexes. */
+export type CodeCase = {
+  key: string;
+  title: string;
+  file: string;
+  vulnerable: string[];
+  vulnerableMark: number[];
+  fixed: string[];
+  fixedMark: number[];
+  risk: string;
+  fix: string;
+  detect: string;
+};
+
+export type CodeLabCopy = {
   label: string;
   heading: string;
-  headingAccent: string;
+  intro: string;
+  note: string;
+  casesLabel: string;
+  vulnerable: string;
+  fixed: string;
+  risk: string;
+  fixLabel: string;
+  detect: string;
+  cases: CodeCase[];
+};
+
+/** One step of "Mi recorrido" on /ingenieria. Listed newest first. */
+export type Milestone = {
+  year: string;
+  title: string;
+  org: string;
+  detail?: string;
+  /** Marks an award: the stone turns grana and gets a label. */
+  award?: boolean;
+};
+
+/** /ingenieria: the page for recruiters and engineers. */
+export type EngineeringNote = {
+  title: string;
+  problem: string;
+  solution: string;
+  check: string;
+};
+
+export type EngineeringCopy = {
+  metaTitle: string;
+  metaDescription: string;
+  label: string;
+  heading: string;
+  summary: string;
+  cv: string;
+  cvNote: string;
+  facts: string[];
+  codeLab: CodeLabCopy;
+  projectsLabel: string;
+  projectsHeading: string;
+  projects: {
+    name: string;
+    meta: string;
+    award?: string;
+    body: string;
+    tags: string;
+    link?: { href: string; label: string; external?: boolean };
+  }[];
+  notesLabel: string;
+  notesHeading: string;
+  notesIntro: string;
+  noteTerms: { problem: string; solution: string; check: string };
+  notes: EngineeringNote[];
+  experienceLabel: string;
+  experienceHeading: string;
+  awardLabel: string;
+  milestones: Milestone[];
+  jobs: { period: string; role: string; org: string; summary: string }[];
+  education: { label: string; items: string[] };
+  languages: { label: string; value: string };
+  toolsLabel: string;
+  toolsHeading: string;
+  tools: { title: string; items: string; accent?: boolean }[];
+  contactHeading: string;
+  contactBody: string;
+  contactEmail: string;
+};
+
+export type ContactCopy = {
+  heading: string;
   body: string;
-  ctaLabel: string;
-  availability: string;
-  copy: string;
-  copied: string;
+  cta: string;
+  response: string;
+  emailPrompt: string;
+  faq: { q: string; a: string }[];
 };
 
 export type A11yCopy = {
@@ -98,6 +292,8 @@ export type NotFoundCopy = {
 };
 
 export type FooterCopy = {
+  techPrompt: string;
+  techLink: string;
   builtWith: string;
   rights: string;
 };
@@ -112,10 +308,10 @@ export type Dictionary = {
   nav: NavCopy;
   hero: HeroCopy;
   about: AboutCopy;
-  projects: ProjectsCopy;
-  stack: StackCopy;
-  experience: ExperienceCopy;
+  help: HelpCopy;
+  work: WorkCopy;
   contact: ContactCopy;
+  engineering: EngineeringCopy;
   footer: FooterCopy;
   meta: MetaCopy;
   a11y: A11yCopy;

@@ -1,35 +1,30 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Hanken_Grotesk } from "next/font/google";
-import localFont from "next/font/local";
+import { Atkinson_Hyperlegible_Next, Figtree } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { Cursor } from "@/components/motion/Cursor";
-import { BackgroundFX } from "@/components/motion/BackgroundFX";
+import { themeInitScript } from "@/components/ui/ThemeToggle";
 import { BackToTop } from "@/components/motion/BackToTop";
 import { TransitionProvider } from "@/components/motion/TransitionProvider";
 import { RouteFrame } from "@/components/motion/RouteFrame";
 import { getDictionary, isLang, locales } from "@/content/dictionaries";
 import type { Lang } from "@/content/types";
 
-const generalSans = localFont({
-  src: [
-    { path: "../../fonts/GeneralSans-400.woff2", weight: "400", style: "normal" },
-    { path: "../../fonts/GeneralSans-500.woff2", weight: "500", style: "normal" },
-    { path: "../../fonts/GeneralSans-600.woff2", weight: "600", style: "normal" },
-    { path: "../../fonts/GeneralSans-700.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-display-family",
+// Titulares: Figtree (la misma letra del logotipo). Texto: Atkinson Hyperlegible Next.
+const figtree = Figtree({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600"],
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-hanken",
+const atkinson = Atkinson_Hyperlegible_Next({
+  subsets: ["latin", "latin-ext"],
+  // Variable font: one file, any weight from 200 to 800 (navigation uses 600).
+  variable: "--font-atkinson",
   display: "swap",
 });
 
@@ -69,26 +64,29 @@ export default async function LangLayout({
     <html
       lang={typedLang}
       data-scroll-behavior="smooth"
-      className={`${generalSans.variable} ${hanken.variable} ${GeistMono.variable} h-full`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${figtree.variable} ${atkinson.variable} ${GeistMono.variable} h-full`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col antialiased">
         <noscript>
           <style
-            dangerouslySetInnerHTML={{ __html: ".anim-hidden{opacity:1}" }}
+            dangerouslySetInnerHTML={{ __html: ".anim-hidden{opacity:1}.pl-root{display:none}" }}
           />
         </noscript>
         <a href="#main-content" className="skip-link">
           {dict.a11y.skipToContent}
         </a>
-        <BackgroundFX />
         <SmoothScroll />
-        <Cursor />
         <TransitionProvider>
           <Header lang={typedLang} dict={dict} />
           <main id="main-content" className="flex-1">
             <RouteFrame>{children}</RouteFrame>
           </main>
-          <Footer dict={dict} />
+          <Footer lang={typedLang} dict={dict} />
           <BackToTop label={dict.a11y.backToTop} />
         </TransitionProvider>
       </body>

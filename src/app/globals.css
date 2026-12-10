@@ -1,44 +1,96 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens (from Portfolio Design-System) ---------- */
+/* ---------- Design tokens: identidad Grana (ver DESIGN.md) ----------
+   Claro es el tema por defecto; el oscuro (grafito azulado) se activa con
+   html[data-theme="dark"], que fija un script antes de pintar la página. */
 @theme {
-  --color-bg: oklch(0.16 0.006 255);
-  --color-surface: oklch(0.2 0.007 255);
-  --color-surface-2: oklch(0.24 0.008 255);
-  --color-border: oklch(0.3 0.008 255);
-  --color-text: oklch(0.96 0.004 255);
-  --color-muted: oklch(0.74 0.006 255);
-  --color-faint: oklch(0.64 0.006 255);
-  --color-accent: oklch(0.58 0.2 258);
-  --color-accent-hover: oklch(0.64 0.19 258);
-  --color-accent-soft: oklch(0.58 0.2 258 / 0.12);
-  --color-highlight: oklch(0.72 0.19 55);
+  /* Superficies y texto (los nombres se mantienen para los componentes) */
+  --color-bg: #faf6f1; /* crema */
+  --color-surface: #ede3d6; /* arena */
+  --color-surface-2: #e4d8c8;
+  --color-border: #d9cebf;
+  --color-text: #182544; /* azul noche */
+  --color-muted: #4a5470; /* 7.0:1 sobre crema */
+  --color-faint: #4a5470;
 
-  --text-display: clamp(3rem, 8vw, 6.5rem);
-  --text-h1: clamp(2.25rem, 5vw, 3.75rem);
-  --text-h2: clamp(1.5rem, 3vw, 2.25rem);
-  --text-h3: clamp(1.125rem, 2vw, 1.5rem);
+  /* Firma grana */
+  --color-accent: #c51b32;
+  --color-accent-hover: #a0172b;
+  --color-accent-soft: rgb(197 27 50 / 0.1);
+  --color-on-accent: #faf6f1;
 
+  /* Colores fijos de marca (no cambian con el tema) */
+  --color-navy: #182544;
+  --color-cream: #faf6f1;
+  --color-sand: #ede3d6;
+  --color-grana: #c51b32;
+  --color-grana-light: #e85856;
+
+  /* Estados (solo en formularios) */
+  --color-danger: #b3261e;
+  --color-success: #1f6b45;
+
+  /* Tipografía: tamaños fluidos de titulares (DESIGN.md) */
+  --text-display: clamp(2.75rem, 7vw, 4.5rem);
+  --text-h1: clamp(2.25rem, 5vw, 3.25rem);
+  --text-h2: clamp(1.75rem, 3.6vw, 2.25rem);
+  --text-h3: clamp(1.25rem, 2.2vw, 1.5rem);
+
+  /* Movimiento (DESIGN.md, sección Motion) */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-on-screen: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
-/* Fonts come from next/font (variables set on <html>) */
+html[data-theme="dark"] {
+  --color-bg: #13161c; /* grafito azulado */
+  --color-surface: #1e2229;
+  --color-surface-2: #272c35;
+  --color-border: #2e3440;
+  --color-text: #faf6f1;
+  --color-muted: #bbb7b0;
+  --color-faint: #9f9b94;
+  --color-accent: #e85856; /* grana claro */
+  --color-accent-hover: #f07170;
+  --color-accent-soft: rgb(232 88 86 / 0.14);
+  --color-on-accent: #13161c;
+  color-scheme: dark;
+}
+
+/* Fuentes desde next/font (variables en <html>) */
 @theme inline {
-  --font-display: var(--font-display-family);
-  --font-body: var(--font-hanken);
+  --font-display: var(--font-figtree);
+  --font-body: var(--font-atkinson);
   --font-mono: var(--font-geist-mono);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
   }
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 1.125rem; /* 18 px: texto base de la marca */
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+  html[data-theme="dark"] body {
+    line-height: 1.7; /* texto claro sobre oscuro necesita más aire */
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
     background: var(--color-accent-soft);
@@ -48,6 +100,34 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 4px;
+  }
+  .on-navy :focus-visible,
+  .on-grana :focus-visible {
+    outline-color: var(--color-cream);
+  }
+}
+
+/* Cambio de tema: fundido corto de toda la página (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-on-screen);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: var(--color-text);
+    --color-faint: var(--color-text);
+    --color-border: #8a7f70;
+  }
+  html[data-theme="dark"] {
+    --color-border: #6b7280;
   }
 }
 
@@ -71,6 +151,72 @@ html.lenis body {
 /* Hidden until JS reveals it (prevents a flash before the entrance plays) */
 .anim-hidden {
   opacity: 0;
+}
+
+/* Security-gate narration: gentle fade-up as each plain-language beat swaps in */
+@keyframes gate-narrate {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.gate-narrate {
+  animation: gate-narrate 0.5s var(--ease-out-expo) both;
+}
+
+/* Phase-change "ping": a ring that expands once each time the narration beat
+   changes (scanning amber → blocked red → passed green), so the shift is caught. */
+@keyframes gate-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.gate-ping {
+  animation: gate-ping 0.7s var(--ease-out-expo) 1 both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-narrate,
+  .gate-ping {
+    animation: none;
+  }
+}
+
+/* Security-gate typing caret: an electric-blue block cursor that blinks while a
+   command is being typed, and stays blinking on the final prompt (live feel). */
+.gate-caret {
+  display: inline-block;
+  width: 0.5ch;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  background: var(--color-accent);
+  opacity: 0;
+}
+.gate-caret.on {
+  opacity: 1;
+  animation: gate-blink 0.9s steps(1, end) infinite;
+}
+@keyframes gate-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-caret,
+  .gate-prompt {
+    display: none;
+  }
 }
 
 .split-line {
@@ -171,14 +317,14 @@ html.lenis body {
   top: 0.75rem;
   left: 0.75rem;
   z-index: 100;
-  transform: translateY(-150%);
-  border-radius: 9999px;
+  transform: translateY(calc(-100% - 1rem));
+  border-radius: 0.5rem;
   background-color: var(--color-accent);
-  color: var(--color-text);
-  padding: 0.5rem 1.1rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: transform 0.2s ease;
+  color: var(--color-on-accent);
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: transform 200ms var(--ease-out-expo);
 }
 .skip-link:focus-visible {
   transform: translateY(0);
@@ -294,12 +440,107 @@ html.cursor-hidden * {
   }
 }
 
+/* ---------- First-load boot screen ---------- */
+html.booting,
+html.booting body {
+  overflow: hidden;
+}
+.pl-root {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  will-change: transform;
+}
+.pl-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(320px, 72vw);
+}
+.pl-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 12vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+/* Each glyph rides in from its own mask; pre-hidden so SSR shows no flash */
+.pl-char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.pl-dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.06em;
+  margin-bottom: 0.12em;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  opacity: 0;
+}
+.pl-meta {
+  width: 100%;
+  opacity: 0;
+}
+.pl-rail {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+.pl-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  will-change: transform;
+}
+.pl-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.pl-caption {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pl-pct {
+  flex: none;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .anim-hidden {
     opacity: 1 !important;
+  }
+  /* Belt and braces: never render the boot overlay under reduced motion */
+  .pl-root {
+    display: none !important;
   }
   .cursor-dot,
   .cursor-ring {
@@ -309,4 +550,194 @@ html.cursor-hidden * {
     animation: none;
     display: none;
   }
+}
+
+/* ───────── Redesign: header + first screen (section 2/8) ───────── */
+
+/* Entrance: rise 16 px and fade, 450 ms, 60 ms stagger via --i (total < 400 ms of delay). */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+.enter {
+  animation: enter 450ms var(--ease-out-expo) both;
+  animation-delay: calc(120ms + var(--i, 0) * 60ms);
+}
+
+/* Grana moment: the cornerstone drops in firm and settles. Stone is rigid, so no bounce. */
+@keyframes stone-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-70%);
+  }
+}
+.site-header [data-logo-stone] {
+  transform-box: fill-box;
+  animation: stone-settle 700ms var(--ease-out-expo) 350ms both;
+}
+
+/* The 45° roof of the logo as a plane behind the phone. Square + diagonal clip = exact 45°. */
+.roof-plane {
+  position: absolute;
+  left: 0;
+  right: -18%;
+  bottom: -8%;
+  aspect-ratio: 1;
+  background-color: var(--color-navy);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+html[data-theme="dark"] .roof-plane {
+  background-color: #1b2a4d;
+}
+
+/* Header "Conversemos" appears only once the hero button has scrolled away (one grana button per screen). */
+.header-cta {
+  transition:
+    opacity 200ms var(--ease-on-screen),
+    transform 200ms var(--ease-on-screen),
+    visibility 200ms;
+}
+.header-cta[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.25rem);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .site-header [data-logo-stone] {
+    animation: none;
+  }
+  .header-cta {
+    transition: none;
+  }
+}
+
+/* ───────── Scroll reveal + grana underline (section 3/8 onward) ───────── */
+
+/* Final pass (taste + motion-design): sections no longer fade in on scroll.
+   Content is simply there; motion is kept for the hero's entrance, the hover
+   and press layer, and the dealt moments that draw once (the grana underline,
+   the stair's 45° line, the career ladder). `.rv` stays as a harmless hook. */
+
+/* Grana moment: the underline draws left to right (700 ms), after the text lands. */
+.draw-underline {
+  position: relative;
+  display: inline;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.09em;
+  padding-bottom: 0.04em;
+  transition: background-size 700ms var(--ease-out-expo) 300ms;
+}
+html[data-js] .in-view-scope:not([data-inview]) .draw-underline {
+  background-size: 0% 0.09em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-underline {
+    transition: none;
+  }
+  html[data-js] .in-view-scope:not([data-inview]) .draw-underline {
+    background-size: 100% 0.09em;
+  }
+}
+
+/* ───────── "Cómo te ayudo": the 45° stair (section 4/8) ───────── */
+.stair {
+  --tread: 11rem; /* one step right = one step down: square treads keep the line at 45° */
+  --stone-y: 5.15rem; /* centre of the grana stone under each number */
+}
+@media (min-width: 1024px) {
+  .stair-step {
+    margin-left: calc(var(--n) * var(--tread));
+    height: var(--tread);
+  }
+  .stair-cta {
+    margin-left: calc(3 * var(--tread) + 5.75rem);
+  }
+  .stair-line {
+    left: 2rem; /* centre of the 4 rem number column */
+    top: var(--stone-y);
+    width: calc(2 * var(--tread));
+    height: calc(2 * var(--tread));
+    color: var(--color-border);
+    overflow: visible;
+  }
+  .stair-line line {
+    stroke: currentColor;
+    stroke-width: 0.45; /* ≈1.5 px: the box is 2 treads wide */
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 700ms var(--ease-out-expo) 200ms;
+  }
+  html[data-js] .in-view-scope:not([data-inview]) .stair-line line {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stair-line line {
+    transition: none;
+  }
+  html[data-js] .in-view-scope:not([data-inview]) .stair-line line {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ───────── /ingenieria "Mi recorrido": milestones climbing a 45° ladder ───────── */
+.ladder {
+  --tread: 9.5rem; /* one step right = one step up: square treads keep the guide at 45° */
+  --stone-y: 2.6rem; /* centre of the stone under each year */
+}
+@media (min-width: 1024px) {
+  .ladder-step {
+    margin-left: calc(var(--n) * var(--tread));
+    height: var(--tread);
+  }
+  .ladder-line {
+    left: 2.5rem; /* centre of the 5 rem year column */
+    top: var(--stone-y);
+    width: calc(var(--steps) * var(--tread));
+    height: calc(var(--steps) * var(--tread));
+    color: var(--color-border);
+    overflow: visible;
+  }
+  .ladder-line line {
+    stroke: currentColor;
+    stroke-width: 0.3;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 900ms var(--ease-out-expo) 200ms;
+  }
+  html[data-js] .in-view-scope:not([data-inview]) .ladder-line line {
+    stroke-dashoffset: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ladder-line line {
+    transition: none;
+  }
+  html[data-js] .in-view-scope:not([data-inview]) .ladder-line line {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ───────── "Proyectos": the arena plane behind each story's work (section 5/8) ───────── */
+.work-plane {
+  position: absolute;
+  left: -6%;
+  bottom: -10%;
+  width: 78%;
+  aspect-ratio: 1; /* square + diagonal clip = the 45° roof */
+  background-color: var(--color-surface);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+.work-plane--flip {
+  left: auto;
+  right: -6%;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
 }

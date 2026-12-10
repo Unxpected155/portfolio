@@ -1,65 +1,82 @@
-import { ArrowDown } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { HeroReveal } from "@/components/motion/HeroReveal";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { PhonePreview } from "@/components/ui/PhonePreview";
 import type { Dictionary, Lang } from "@/content/types";
-import { site } from "@/lib/site";
+import { whatsappHref } from "@/lib/site";
 
+/** Position in the entrance stagger (see `.enter` in globals.css). */
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
+
+/**
+ * First screen (option "B refinada"): the promise and the WhatsApp button on the
+ * left, real work on the right. The navy plane behind the phone is the 45° roof
+ * of the logo. The entrance is CSS only, so it runs before hydration and never
+ * flashes; reduced motion shows everything at once.
+ */
 export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
+  const { hero } = dict;
+  const wa = whatsappHref(lang);
+
   return (
-    <section className="relative flex min-h-svh flex-col justify-center px-6 pt-28">
-      <HeroReveal>
-        <div data-hero="glow" className="hero-glow" aria-hidden="true" />
-
-        <div className="relative z-10 mx-auto w-full max-w-6xl">
-          <p
-            data-hero="eyebrow"
-            className="font-mono text-sm uppercase tracking-[0.18em] text-faint"
-          >
-            {dict.hero.eyebrow}
-          </p>
-
+    <section className="relative overflow-hidden pt-[5.5rem] sm:pt-28 lg:flex lg:min-h-svh lg:items-center">
+      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-6 pb-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24">
+        <div className="max-w-[38rem]">
           <h1
-            data-hero="title"
-            className="mt-6 font-display text-[length:var(--text-display)] font-bold leading-[1.02] tracking-[-0.025em]"
+            className="enter text-[2.5rem] leading-[1.04] tracking-[-0.03em] sm:text-[length:var(--text-display)] sm:leading-[1.02] sm:tracking-[-0.035em]"
+            style={step(0)}
           >
-            {dict.name.split(" ").slice(0, 2).join(" ")}
-            <br />
-            {dict.name.split(" ").slice(2).join(" ")}
-            <span className="hero-dot" aria-hidden="true">
-              <span className="hero-dot__ping" />
-              <span className="hero-dot__core" />
-            </span>
+            {hero.headline}
           </h1>
 
           <p
-            data-hero="tagline"
-            className="mt-6 max-w-[48ch] text-lg text-muted sm:text-xl"
+            className="enter mt-4 max-w-[34ch] text-lg text-muted sm:mt-6 sm:text-xl"
+            style={step(1)}
           >
-            {dict.hero.tagline}
+            {hero.subhead}
           </p>
 
-          <div data-hero="cta" className="mt-9 flex flex-wrap gap-3.5">
-            <Magnetic strength={0.4}>
-              <Button href="#work">{dict.hero.ctaPrimary}</Button>
-            </Magnetic>
-            <Magnetic strength={0.22}>
-              <Button href={site.cv[lang]} variant="ghost" external>
-                {dict.hero.ctaSecondary}
-              </Button>
-            </Magnetic>
+          <div
+            className="enter mt-6 flex flex-col items-start gap-x-6 gap-y-2 sm:mt-9 sm:flex-row"
+            style={step(2)}
+          >
+            {/* The reassurance hugs the button it calms. */}
+            <div>
+              <Magnetic strength={0.18}>
+                <Button href={wa} external={wa.startsWith("http")} id="hero-cta" dataPrimaryCta>
+                  {hero.cta}
+                </Button>
+              </Magnetic>
+              <p className="mt-2 text-base text-muted">{hero.reassurance}</p>
+            </div>
+            <a
+              href="#work"
+              className="group inline-flex min-h-12 items-center gap-2 font-bold text-text underline decoration-accent decoration-2 underline-offset-[6px] transition-colors duration-[120ms] hover:text-accent sm:min-h-14"
+            >
+              {hero.secondary}
+              <ArrowRight
+                className="size-4 transition-transform duration-200 ease-[var(--ease-out-expo)] group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
           </div>
+
+          <p
+            className="enter mt-5 flex items-center gap-3 text-base font-bold text-text sm:mt-10"
+            style={step(3)}
+          >
+            <span aria-hidden="true" className="size-2.5 flex-none rotate-45 bg-accent" />
+            {hero.proof}
+          </p>
         </div>
 
-        <a
-          data-hero="scroll"
-          href="#about"
-          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 font-mono text-xs uppercase tracking-[0.2em] text-faint transition-colors hover:text-text sm:block"
-        >
-          <ArrowDown className="scroll-arrow mx-auto mb-1 size-4" aria-hidden="true" />
-          {dict.hero.scroll}
-        </a>
-      </HeroReveal>
+        <div className="enter relative mx-auto w-full max-w-[24rem] lg:max-w-[26rem]" style={step(4)}>
+          {/* A square clipped on its diagonal: the edge is exactly the 45° roof. */}
+          <div aria-hidden="true" className="roof-plane" />
+          <PhonePreview label={hero.phoneLabel} lang={lang} src="/proyectos/finanzas/inicio-claro.webp" />
+        </div>
+      </div>
     </section>
   );
 }
