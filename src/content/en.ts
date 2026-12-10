@@ -90,16 +90,44 @@ export const en: Dictionary = {
     label: "Lab",
     heading: "Security you can watch.",
     intro:
-      "An automated security check in the deploy, like the ones I ship to production: vulnerable code stays out, not in.",
-    caption: "A simulation of a real CI/CD security gate.",
-    replay: "Replay",
-    narrate: {
-      scanning:
-        "I check every library the app depends on for known security flaws.",
-      blocked:
-        "A library has a known flaw. The build stops before it can reach production.",
-      passed: "Updated to the safe version. Now it ships.",
-    },
+      "This is one app and its four defenses. Turn one off and watch what gets through: the risk responds instantly, in plain language.",
+    stateSafe: "Protected",
+    stateExposed: "Exposed",
+    vectorOne: "vector open",
+    vectorMany: "vectors open",
+    legendSafe: "Four defenses in place.",
+    legendOne: "One vector reaches production.",
+    legendMany: "{n} vectors reach production.",
+    badgeOn: "active",
+    badgeOff: "exposed",
+    defenses: [
+      {
+        label: "Sanitization",
+        tech: "stops XSS",
+        consequence:
+          "Without it, malicious code reaches another user's browser.",
+      },
+      {
+        label: "Rate limiting",
+        tech: "stops brute force",
+        consequence: "Without it, a bot tries thousands of passwords a minute.",
+      },
+      {
+        label: "Parameterized queries",
+        tech: "stops SQL injection",
+        consequence: "Without them, a crafted input reads the whole database.",
+      },
+      {
+        label: "Secret vault",
+        tech: "stops secret leaks",
+        consequence: "Without it, keys end up exposed in the code.",
+      },
+    ],
+    hint: "Turn off a defense to see what gets through.",
+    hintSafe: "This is how I ship: every defense in place, zero vectors open.",
+    hintExposed: "Turn the defenses back on to seal every vector.",
+    dialLabel: "Trust instrument: four defenses you can switch off and on.",
+    caption: "The same defenses I ship to production.",
   },
   experience: {
     label: "Experience",

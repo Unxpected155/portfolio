@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ShieldAlert, ShieldCheck, RotateCcw } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -14,15 +14,36 @@ type LineKind =
   | "blocked"
   | "divider"
   | "fix"
-  | "passed";
+  | "passed"
+  | "prompt";
 
 type Line = { kind: LineKind; text: string };
 
+// Static log. Module scope so the memoized screen stays referentially stable
+// and the parent's re-renders (narration / LED) never clobber the typed text.
+const LINES: Line[] = [
+  { kind: "cmd", text: "npm ci" },
+  { kind: "ok", text: "1,284 dependencies installed" },
+  { kind: "cmd", text: "snyk test --severity-threshold=high" },
+  { kind: "scan", text: "scanning dependencies…" },
+  { kind: "fail", text: "critical   lodash@4.17.20" },
+  { kind: "detail", text: "CVE-2021-23337 · command injection" },
+  { kind: "blocked", text: "BUILD BLOCKED" },
+  { kind: "divider", text: "auto-remediation" },
+  { kind: "fix", text: "lodash → 4.17.21 · re-test" },
+  { kind: "cmd", text: "snyk test --severity-threshold=high" },
+  { kind: "ok", text: "0 vulnerabilities" },
+  { kind: "passed", text: "BUILD PASSED · deployed" },
+  { kind: "prompt", text: "" },
+];
+
 /**
- * An auto-playing CI/CD "security gate" terminal: a build runs, a scanner flags a
- * critical dependency, the gate BLOCKS the build, the fix bumps the version, and a
- * re-run passes. It plays once when scrolled into view and can be replayed. For
- * reduced-motion / no-JS the full log is shown statically in its passed state.
+ * An auto-playing CI/CD "security gate" terminal. It reads like a live session:
+ * the commands are TYPED character by character with a blinking caret, the tool
+ * OUTPUT prints line by line, the gate BLOCKS a vulnerable build, the fix bumps
+ * the version, and a re-run passes. A trailing prompt keeps blinking at the end.
+ * Plays once on scroll, replayable. Reduced-motion / no-JS shows the full log
+ * statically (commands un-typed, no carets).
  */
 export function SecurityGate({
   caption,
@@ -35,6 +56,7 @@ export function SecurityGate({
 }) {
   const reduced = useReducedMotion();
   const screenRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const [phase, setPhase] = useState<"idle" | "run" | "done">(
     reduced ? "done" : "idle",
@@ -45,32 +67,39 @@ export function SecurityGate({
     "scanning" | "blocked" | "passed"
   >(reduced ? "passed" : "scanning");
 
-  const lines: Line[] = [
-    { kind: "cmd", text: "npm ci" },
-    { kind: "ok", text: "1,284 dependencies installed" },
-    { kind: "cmd", text: "snyk test --severity-threshold=high" },
-    { kind: "scan", text: "scanning dependencies…" },
-    { kind: "fail", text: "critical   lodash@4.17.20" },
-    { kind: "detail", text: "CVE-2021-23337 · command injection" },
-    { kind: "blocked", text: "BUILD BLOCKED" },
-    { kind: "divider", text: "auto-remediation" },
-    { kind: "fix", text: "lodash → 4.17.21 · re-test" },
-    { kind: "cmd", text: "snyk test --severity-threshold=high" },
-    { kind: "ok", text: "0 vulnerabilities" },
-    { kind: "passed", text: "BUILD PASSED · deployed" },
-  ];
+  // Rendered once; GSAP owns the DOM inside it from here on. Because the element
+  // reference is stable, React skips reconciling it when narration/LED state
+  // changes, so the typed text is never reset mid-animation.
+  const screenRows = useMemo(
+    () => LINES.map((line, i) => <Row key={i} line={line} />),
+    [],
+  );
 
   useGSAP(
     () => {
       const screen = screenRef.current;
       if (!screen) return;
       const rows = gsap.utils.toArray<HTMLElement>(".gate-row", screen);
+
       if (reduced) {
         gsap.set(rows, { opacity: 1, y: 0 });
+        rows.forEach((row, i) => {
+          const typeEl = row.querySelector<HTMLElement>(".gate-type");
+          if (typeEl) typeEl.textContent = LINES[i].text;
+        });
         return;
       }
 
-      gsap.set(rows, { opacity: 0, y: 6 });
+      // Reset to the "empty terminal" state (also re-run on replay).
+      const prep = () => {
+        gsap.set(rows, { opacity: 0, y: 4 });
+        rows.forEach((row) => {
+          const typeEl = row.querySelector<HTMLElement>(".gate-type");
+          if (typeEl) typeEl.textContent = "";
+          row.querySelector(".gate-caret")?.classList.remove("on");
+        });
+      };
+      prep();
 
       const tl = gsap.timeline({
         paused: true,
@@ -80,18 +109,19 @@ export function SecurityGate({
         },
         onComplete: () => setPhase("done"),
       });
-      // Re-hide on replay so a restart re-types the log.
-      tl.set(rows, { opacity: 0, y: 6 }, 0);
+      tl.add(prep, 0);
 
-      rows.forEach((row) => {
+      rows.forEach((row, i) => {
         const kind = row.dataset.kind as LineKind;
-        const lead = kind === "blocked" || kind === "passed" ? 0.28 : 0;
+        const lead = kind === "blocked" || kind === "passed" ? 0.26 : 0;
+
+        // Print the line (output) or bring up the prompt (before typing).
         tl.to(
           row,
           {
             opacity: 1,
             y: 0,
-            duration: kind === "cmd" ? 0.24 : 0.2,
+            duration: kind === "cmd" || kind === "prompt" ? 0.12 : 0.16,
             ease: "power2.out",
             onStart:
               kind === "blocked"
@@ -100,10 +130,58 @@ export function SecurityGate({
                   ? () => setNarrateKey("passed")
                   : undefined,
           },
-          `+=${0.12 + lead}`,
+          `+=${0.1 + lead}`,
         );
-        // A beat of "work" after the scan line lands.
-        if (kind === "scan") tl.to({}, { duration: 0.55 });
+
+        // Flash the whole terminal in the phase colour so the state change is
+        // felt even when the eye is on the typing, not the narration above.
+        if (kind === "blocked" || kind === "passed") {
+          const card = cardRef.current;
+          if (card) {
+            const glow =
+              kind === "blocked"
+                ? "var(--color-danger)"
+                : "var(--color-success)";
+            const base = "0 24px 60px -28px rgba(0,0,0,0.8)";
+            tl.to(
+              card,
+              {
+                boxShadow: `0 0 0 1.5px ${glow}, 0 0 32px -2px ${glow}, ${base}`,
+                duration: 0.2,
+                ease: "power2.out",
+              },
+              "<",
+            );
+            tl.to(card, { boxShadow: base, duration: 0.85, ease: "power2.out" });
+          }
+        }
+
+        // Commands get typed out, with the caret blinking as it goes.
+        if (kind === "cmd") {
+          const typeEl = row.querySelector<HTMLElement>(".gate-type");
+          const caret = row.querySelector<HTMLElement>(".gate-caret");
+          const text = LINES[i].text;
+          const counter = { n: 0 };
+          tl.add(() => caret?.classList.add("on"));
+          tl.to(counter, {
+            n: text.length,
+            duration: gsap.utils.clamp(0.3, 1.2, text.length * 0.04),
+            ease: "none",
+            onUpdate: () => {
+              if (typeEl) typeEl.textContent = text.slice(0, Math.round(counter.n));
+            },
+          });
+          tl.add(() => caret?.classList.remove("on"), "+=0.4");
+        }
+
+        // The scanner "works" for a beat before the result lands.
+        if (kind === "scan") tl.to({}, { duration: 0.6 });
+
+        // Final prompt keeps blinking — the session looks live and ready.
+        if (kind === "prompt") {
+          const caret = row.querySelector<HTMLElement>(".gate-caret");
+          tl.add(() => caret?.classList.add("on"));
+        }
       });
 
       tlRef.current = tl;
@@ -147,9 +225,19 @@ export function SecurityGate({
       {/* Plain-language layer: anyone can follow this even if the terminal reads as noise. */}
       <div className="mb-5 flex items-start gap-3" aria-live="polite">
         <span
-          className={`mt-[0.5rem] size-2 shrink-0 rounded-full transition-colors duration-300 ${narrationDot}`}
+          className="relative mt-[0.45rem] flex size-2.5 shrink-0"
           aria-hidden="true"
-        />
+        >
+          {!reduced ? (
+            <span
+              key={narrateKey}
+              className={`gate-ping absolute inset-0 rounded-full ${narrationDot}`}
+            />
+          ) : null}
+          <span
+            className={`relative size-2.5 rounded-full transition-colors duration-300 ${narrationDot}`}
+          />
+        </span>
         <p
           key={narrateKey}
           className={`min-h-[3.25rem] text-[15px] leading-snug text-text/90 sm:min-h-[2.75rem] sm:text-base ${
@@ -160,7 +248,10 @@ export function SecurityGate({
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-bg shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)]">
+      <div
+        ref={cardRef}
+        className="overflow-hidden rounded-2xl border border-border bg-bg shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)]"
+      >
         {/* Window chrome */}
         <div className="flex items-center gap-3 border-b border-border px-4 py-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -184,9 +275,7 @@ export function SecurityGate({
           ref={screenRef}
           className="space-y-1.5 px-5 py-6 font-mono text-[13px] leading-relaxed sm:text-sm"
         >
-          {lines.map((line, i) => (
-            <Row key={i} line={line} />
-          ))}
+          {screenRows}
         </div>
       </div>
 
@@ -217,7 +306,8 @@ function Row({ line }: { line: Line }) {
           <span className="text-accent" aria-hidden="true">
             ${" "}
           </span>
-          <span className="text-text">{line.text}</span>
+          <span className="gate-type text-text">{line.text}</span>
+          <span className="gate-caret" aria-hidden="true" />
         </div>
       );
     case "ok":
@@ -293,6 +383,15 @@ function Row({ line }: { line: Line }) {
             <ShieldCheck className="size-4" aria-hidden="true" />
             {line.text}
           </p>
+        </div>
+      );
+    case "prompt":
+      return (
+        <div className={`${base} gate-prompt`} data-kind="prompt">
+          <span className="text-accent" aria-hidden="true">
+            ${" "}
+          </span>
+          <span className="gate-caret" aria-hidden="true" />
         </div>
       );
   }

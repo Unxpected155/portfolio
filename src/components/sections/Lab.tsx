@@ -2,13 +2,14 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { SectionNumber } from "@/components/motion/SectionNumber";
-import { SecurityGate } from "@/components/motion/SecurityGate";
+import { TrustInstrument } from "@/components/motion/TrustInstrument";
 import type { Dictionary } from "@/content/types";
 
 /**
  * "Lab" — the AppSec proof. The rest of the site states the security work; here
- * it is shown: a CI/CD security gate that blocks a vulnerable build and passes
- * once it's remediated.
+ * the visitor operates it: a trust instrument with four defenses they can
+ * switch off and on, watching the app's risk heat to red and settle back to
+ * blue, each gap explained in plain language.
  */
 export function Lab({ dict }: { dict: Dictionary }) {
   return (
@@ -30,11 +31,7 @@ export function Lab({ dict }: { dict: Dictionary }) {
         </Reveal>
 
         <Reveal className="mt-12">
-          <SecurityGate
-            caption={dict.lab.caption}
-            replayLabel={dict.lab.replay}
-            narrate={dict.lab.narrate}
-          />
+          <TrustInstrument dict={dict.lab} />
         </Reveal>
       </div>
     </section>

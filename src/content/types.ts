@@ -75,23 +75,47 @@ export type StackCopy = {
   groups: StackGroup[];
 };
 
+/** One defense the visitor can toggle on the trust instrument, with the attack
+ *  it stops and the plain-language consequence of switching it off. */
+export type LabDefense = {
+  /** Plain-language defense name shown on the control (e.g. "Sanitización"). */
+  label: string;
+  /** Plain phrase naming the attack it stops (e.g. "frena XSS"). */
+  tech: string;
+  /** Plain-language consequence shown when the defense is turned off. */
+  consequence: string;
+};
+
 export type LabCopy = {
   label: string;
   heading: string;
   intro: string;
-  /** Small footnote under the terminal. */
+  /** Status word in the dial when every defense is on. */
+  stateSafe: string;
+  /** Status word in the dial when at least one defense is off. */
+  stateExposed: string;
+  /** Noun for the open-vector count, singular / plural (e.g. "vector abierto"). */
+  vectorOne: string;
+  vectorMany: string;
+  /** Legend under the dial: all safe / one open / many open (uses "{n}"). */
+  legendSafe: string;
+  legendOne: string;
+  legendMany: string;
+  /** Per-control badge: defense active / exposed. */
+  badgeOn: string;
+  badgeOff: string;
+  /** The four defenses, in order. */
+  defenses: LabDefense[];
+  /** Hint shown before the visitor interacts. */
+  hint: string;
+  /** Hint once every defense is back on (after interacting). */
+  hintSafe: string;
+  /** Hint while at least one defense is off. */
+  hintExposed: string;
+  /** Accessible label for the instrument as a whole. */
+  dialLabel: string;
+  /** Small footnote under the instrument. */
   caption: string;
-  /** Replay-button label. */
-  replay: string;
-  /**
-   * Plain-language narration shown above the terminal, synced to each phase so
-   * a non-technical visitor can follow what the jargon is doing.
-   */
-  narrate: {
-    scanning: string;
-    blocked: string;
-    passed: string;
-  };
 };
 
 export type ExperienceItem = {

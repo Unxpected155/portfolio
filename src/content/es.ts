@@ -90,16 +90,46 @@ export const es: Dictionary = {
     label: "Lab",
     heading: "Seguridad que puedes ver.",
     intro:
-      "Un control de seguridad automático en el despliegue, como los que integro en producción: el código vulnerable se queda fuera, no dentro.",
-    caption: "Simulación de un security gate real de CI/CD.",
-    replay: "Repetir",
-    narrate: {
-      scanning:
-        "Reviso cada librería que usa la app buscando fallos de seguridad conocidos.",
-      blocked:
-        "Una librería tiene un fallo conocido. El build se detiene antes de llegar a producción.",
-      passed: "Actualizada a la versión segura. Ahora sí se despliega.",
-    },
+      "Esto es una aplicación y sus cuatro defensas. Apaga una y mira qué se cuela: el riesgo responde al instante, en lenguaje claro.",
+    stateSafe: "Protegido",
+    stateExposed: "Expuesto",
+    vectorOne: "vector abierto",
+    vectorMany: "vectores abiertos",
+    legendSafe: "Cuatro defensas en su lugar.",
+    legendOne: "Un vector llega a producción.",
+    legendMany: "{n} vectores llegan a producción.",
+    badgeOn: "activa",
+    badgeOff: "expuesta",
+    defenses: [
+      {
+        label: "Sanitización",
+        tech: "frena XSS",
+        consequence:
+          "Sin ella, un script malicioso llega al navegador de otro usuario.",
+      },
+      {
+        label: "Límite de peticiones",
+        tech: "frena fuerza bruta",
+        consequence: "Sin él, un bot prueba miles de contraseñas por minuto.",
+      },
+      {
+        label: "Consultas parametrizadas",
+        tech: "frena inyección SQL",
+        consequence:
+          "Sin ellas, una entrada manipulada lee toda la base de datos.",
+      },
+      {
+        label: "Bóveda de secretos",
+        tech: "frena fuga de secretos",
+        consequence: "Sin ella, las claves quedan expuestas en el código.",
+      },
+    ],
+    hint: "Apaga una defensa para ver qué se cuela.",
+    hintSafe: "Así entrego: cada defensa en su lugar, cero vectores abiertos.",
+    hintExposed: "Vuelve a encender las defensas para sellar cada vector.",
+    dialLabel:
+      "Instrumento de confianza: cuatro defensas que puedes apagar y encender.",
+    caption: "Las mismas defensas que aplico en producción.",
   },
   experience: {
     label: "Experiencia",
