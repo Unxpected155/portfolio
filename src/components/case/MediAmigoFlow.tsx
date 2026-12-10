@@ -92,7 +92,7 @@ export function MediAmigoFlow({ lang }: { lang: Lang }) {
                 <span className="font-display text-sm font-semibold leading-tight text-text">
                   {step.label[lang]}
                 </span>
-                <span className="font-mono text-xs text-muted">{step.tech}</span>
+                <span className="text-sm text-muted">{step.tech}</span>
               </div>
               {i < steps.length - 1 ? (
                 <ChevronRight
@@ -114,7 +114,7 @@ export function MediAmigoFlow({ lang }: { lang: Lang }) {
               className="flex flex-1 items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3"
             >
               <Icon className="size-4 shrink-0 text-accent" aria-hidden="true" />
-              <span className="font-mono text-xs text-muted">
+              <span className="text-sm text-muted">
                 {branch.text[lang]}
               </span>
             </li>

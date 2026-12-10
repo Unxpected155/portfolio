@@ -3,172 +3,376 @@ import type { Dictionary } from "./types";
 export const es: Dictionary = {
   name: "Gabriel Porras Brenes",
   nav: {
+    story: "Mi historia",
+    help: "Cómo te ayudo",
     work: "Proyectos",
-    about: "Sobre mí",
-    contact: "Contacto",
+    contact: "Conversemos",
+    otherLang: "English",
+    tech: "Perfil técnico",
   },
   hero: {
-    eyebrow: "Ingeniero de Software · Seguridad de Aplicaciones",
-    role: "Ingeniero de Software · Seguridad de Aplicaciones",
-    tagline: "Software con excelencia, de la idea a la realidad.",
-    capabilities: ["Apps web seguras", "Landing pages", "Sitios que destacan"],
-    ctaPrimary: "Ver proyectos",
-    ctaSecondary: "Descargar CV",
-    scroll: "Scroll",
+    headline: "Software hecho a la medida de tu negocio.",
+    subhead:
+      "Escucho cómo trabajas hoy, construyo la solución que necesitas y te acompaño cuando empiezas a usarla.",
+    cta: "Conversemos por WhatsApp",
+    secondary: "Ver lo que he construido",
+    reassurance: "La primera conversación es sin costo.",
+    proof: "Clientes en Costa Rica, España y Estados Unidos",
+    phoneLabel: "Pantalla de inicio de la app de finanzas personales: cuánto dinero hay hoy y cuánto queda libre en el mes",
   },
   about: {
-    label: "Sobre mí",
-    heading: "Convierto ideas en software que la gente usa.",
-    body: [
-      "Soy ingeniero de software full-stack. Construyo productos digitales de punta a punta, del frontend a la nube, cuidando que cada detalle funcione: rápido, seguro y bien hecho.",
-      "Me mueve la excelencia. Me gusta tomar una idea, entenderla a fondo y convertirla en algo real, sin atajos ni cabos sueltos.",
+    label: "Mi historia",
+    heading: "Mi primer cliente fui yo.",
+    before: [
+      "Nunca llevé un control real de mis finanzas. Abrir el Excel me daba pereza, y cada app que probaba me obligaba a trabajar a su manera. Así que construí la mía, pensando también en el día que maneje las finanzas de un hogar.",
+      "Se la enseñé a amigos y familia, y más de uno me dijo:",
     ],
+    quote: "«Eso me serviría»",
+    after:
+      "Desde entonces hago lo mismo para otras personas: escucho cómo trabajas, entiendo qué te estorba y construyo una herramienta que funciona a tu manera.",
   },
-  pillars: {
-    label: "Cómo trabajo",
-    heading: "Un solo criterio, cuatro frentes.",
-    items: [
+  help: {
+    label: "Cómo te ayudo",
+    heading: "Así trabajamos juntos.",
+    steps: [
       {
-        key: "Frontend",
-        title: "Frontend",
-        body: "Interfaces rápidas y accesibles con React, Next.js y Tailwind. Animación con criterio, no por adorno.",
-        points: ["Componentes accesibles", "Diseño responsive", "Rendimiento primero"],
+        title: "Escucho cómo trabajas.",
+        body: "Me cuentas tu día a día y qué te quita tiempo: el Excel que solo tú entiendes, los pedidos que se pierden en WhatsApp, lo que todavía haces a mano.",
       },
       {
-        key: "Backend",
-        title: "Backend",
-        body: "APIs y servicios en Node.js y Spring Boot. Contratos claros y datos consistentes, de punta a punta.",
-        points: ["APIs REST", "Autenticación segura", "Modelado de datos"],
+        title: "Construyo a tu medida.",
+        body: "Te muestro avances seguido, para que veas cómo toma forma y lo ajustemos juntos.",
       },
       {
-        key: "Seguridad",
-        title: "Seguridad",
-        body: "Application security real: SAST/SCA, security gates y TLS. El código sale endurecido, no solo funcionando.",
-        points: ["Snyk · SonarQube", "Security gates en CI/CD", "TLS · JWT"],
-      },
-      {
-        key: "DevOps",
-        title: "DevOps",
-        body: "Docker, Git y pipelines que bloquean lo vulnerable antes de producción. Entrega continua y confiable.",
-        points: ["Docker", "CI/CD", "Observabilidad"],
+        title: "Te lo entrego y te acompaño.",
+        body: "Te enseño a usarlo y sigo disponible cuando empiezas a usarlo de verdad. Si algo no funciona como esperabas, lo ajustamos.",
       },
     ],
   },
-  projects: {
+  work: {
     label: "Proyectos",
-    heading: "Cosas que he construido.",
-    intro: "Una selección de proyectos donde uní diseño, código y propósito.",
-    viewCase: "Ver caso",
-    liveDemo: "Ver sitio",
-    code: "Código",
-  },
-  stack: {
-    label: "Stack",
-    heading: "Herramientas con las que trabajo.",
-    groups: [
-      { title: "Lenguajes", items: ["TypeScript", "JavaScript", "Java", "SQL"] },
-      { title: "Frontend", items: ["React", "Next.js", "Tailwind"] },
-      { title: "Backend", items: ["Node.js", "Spring Boot", "REST APIs"] },
-      { title: "DevOps", items: ["Docker", "Git/GitHub", "CI/CD"] },
+    heading: "Lo que he construido.",
+    stories: [
       {
-        title: "Seguridad",
-        note: "SAST · SCA · contenedores",
-        accent: true,
-        items: [
-          "Snyk",
-          "SonarQube",
-          "Apiiro",
-          "Spring Security",
-          "JWT",
-          "TLS",
-          "CI/CD seguro",
+        key: "alli",
+        name: "El portafolio de Alli",
+        meta: "Diseñadora gráfica · Costa Rica",
+        body: "Alli quería empezar su emprendimiento de diseño gráfico y no tenía dónde mostrar su trabajo, ni siquiera redes sociales. Construimos su portafolio, allidisgraf.com, con su estilo, y ella misma lo actualiza desde un panel sencillo. Con esa base se animó a abrir sus redes y hoy comparte su trabajo para que más clientes la encuentren.",
+        link: { href: "https://allidisgraf.com", label: "Ver allidisgraf.com", external: true },
+        alts: [
+          "Página de inicio del portafolio de Alli en computadora: su nombre grande sobre manchas de acuarela",
+          "El mismo portafolio en el celular, con los botones para ver proyectos y escribirle",
+        ],
+      },
+      {
+        key: "dkolor",
+        name: "D'Kolor Painting",
+        meta: "Pintura y remodelación · Jacksonville, Estados Unidos",
+        body: "Una empresa familiar de pintura y remodelación que dependía del boca a boca y no tenía dónde mostrar su trabajo. Les construí un sitio en inglés y español donde el cliente desliza para ver el antes y el después de cada trabajo y pide su presupuesto por WhatsApp con un toque. También lo preparé para que Google lo encuentre.",
+        link: { href: "/es/work/dkolor", label: "Ver el caso" },
+        alts: [
+          "Página de inicio de D'Kolor en computadora, con los botones para llamar o escribir por WhatsApp",
+          "Comparador de antes y después en el celular: una pared sin pintar y la misma pared terminada",
+        ],
+      },
+      {
+        key: "finanzas",
+        name: "Mi app de finanzas",
+        meta: "La que empezó todo",
+        body: "La construí para mí: anoto lo que gasto, veo cuánto me queda en el mes y comparo contra mis meses anteriores. Funciona en el celular como una app y está pensada para manejar también las finanzas de un hogar.",
+        link: { href: "/es/work/finanzas", label: "Ver el caso" },
+        alts: [
+          "Pantalla de movimientos de la app de finanzas, con gastos del mes ordenados por día",
+          "Pantalla del presupuesto del mes, con lo planeado en cada categoría",
         ],
       },
     ],
-  },
-  lab: {
-    label: "Lab",
-    heading: "Seguridad que puedes ver.",
-    intro:
-      "Esto es una aplicación y sus cuatro defensas. Apaga una y mira qué se cuela: el riesgo responde al instante, en lenguaje claro.",
-    stateSafe: "Protegido",
-    stateExposed: "Expuesto",
-    vectorOne: "vector abierto",
-    vectorMany: "vectores abiertos",
-    legendSafe: "Cuatro defensas en su lugar.",
-    legendOne: "Un vector llega a producción.",
-    legendMany: "{n} vectores llegan a producción.",
-    badgeOn: "activa",
-    badgeOff: "expuesta",
-    defenses: [
-      {
-        label: "Sanitización",
-        tech: "frena XSS",
-        consequence:
-          "Sin ella, un script malicioso llega al navegador de otro usuario.",
-      },
-      {
-        label: "Límite de peticiones",
-        tech: "frena fuerza bruta",
-        consequence: "Sin él, un bot prueba miles de contraseñas por minuto.",
-      },
-      {
-        label: "Consultas parametrizadas",
-        tech: "frena inyección SQL",
-        consequence:
-          "Sin ellas, una entrada manipulada lee toda la base de datos.",
-      },
-      {
-        label: "Bóveda de secretos",
-        tech: "frena fuga de secretos",
-        consequence: "Sin ella, las claves quedan expuestas en el código.",
-      },
-    ],
-    hint: "Apaga una defensa para ver qué se cuela.",
-    hintSafe: "Así entrego: cada defensa en su lugar, cero vectores abiertos.",
-    hintExposed: "Vuelve a encender las defensas para sellar cada vector.",
-    dialLabel:
-      "Instrumento de confianza: cuatro defensas que puedes apagar y encender.",
-    caption: "Las mismas defensas que aplico en producción.",
-  },
-  experience: {
-    label: "Experiencia",
-    heading: "Mi recorrido.",
-    items: [
-      {
-        period: "2026",
-        role: "Ing. en Software (graduado)",
-        summary: "Bachillerato en Ingeniería de Software, Universidad Cenfotec.",
-      },
-      {
-        period: "2025 — Presente",
-        role: "Ingeniero Full Stack · Hardening de Aplicaciones (AppSec) — Babel",
-        summary:
-          "Seguridad de aplicaciones en software empresarial a gran escala. Remedié más de 1,000 vulnerabilidades (SAST/SCA) en ~50 aplicaciones y servicios, principalmente en Node.js, e integré security gates en 15 pipelines de CI/CD que bloquean builds vulnerables antes de producción. Me apoyo en Kubernetes, Grafana y OpenAPI para orquestación, observabilidad y documentación de APIs.",
-      },
-      {
-        period: "2024",
-        role: "Ingeniero Full-Stack Freelance",
-        summary:
-          "MVP móvil de punta a punta para un cliente de eventos (descubrimiento, invitaciones y check-ins), con APIs REST, autenticación segura y mapas. Ciclos de diseño, iteración y validación directo con el cliente.",
-      },
-    ],
-    awards: [
-      "3.er lugar · ExpoCenfo 2025 — MediAmigo",
-      "3.er lugar · ExpoCenfo 2023 — QuitSmoke",
+    backing: [
+      "También construí la primera versión de WyldSociety, una startup en Marbella, España, durante 10 meses.",
+      "Hoy trabajo como ingeniero de software en una multinacional, y llevo esos mismos estándares a cada proyecto.",
     ],
   },
   contact: {
-    label: "Contacto",
-    heading: "Trabajemos",
-    headingAccent: "juntos",
-    body: "Estoy disponible para proyectos freelance. Cuéntame qué tienes en mente.",
-    ctaLabel: "Escríbeme",
-    availability: "Disponible para freelance",
-    copy: "Copiar",
-    copied: "¡Copiado!",
+    heading: "Conversemos.",
+    body: "Cuéntame qué te quita tiempo en tu trabajo. Lo vemos juntos y te digo cómo lo resolvería.",
+    cta: "Conversemos por WhatsApp",
+    response: "Te respondo en menos de 24 horas.",
+    emailPrompt: "¿Prefieres correo?",
+    faq: [
+      {
+        q: "¿Qué pasa cuando te escribo?",
+        a: "Agendamos una primera conversación sin costo ni compromiso para entender tu caso.",
+      },
+      {
+        q: "¿Cuánto cuesta y cuánto tarda?",
+        a: "Depende de lo que necesites. Después de conversar te doy un precio cerrado y una fecha de entrega, antes de empezar.",
+      },
+    ],
+  },
+  engineering: {
+    metaTitle: "Gabriel Porras · Ingeniería y seguridad de aplicaciones",
+    metaDescription:
+      "Perfil técnico de Gabriel Porras: seguridad de aplicaciones, desarrollo full-stack, proyectos premiados y notas de ingeniería.",
+    label: "Para equipos técnicos",
+    heading: "Ingeniero de software enfocado en seguridad de aplicaciones.",
+    summary:
+      "Corrijo vulnerabilidades en aplicaciones empresariales apoyándome en análisis de seguridad e IA, y ayudo a que los pipelines de CI/CD bloqueen lo inseguro antes de producción. Vengo del desarrollo full-stack en Node.js, TypeScript y Java, así que entiendo el código que reviso y explico cada hallazgo en términos que un equipo puede aplicar.",
+    cv: "Descargar CV",
+    cvNote: "PDF · 1 página",
+    facts: [
+      "Más de 1,000 vulnerabilidades corregidas",
+      "Dos premios en ExpoCenfo",
+      "Inglés profesional (B2+)",
+    ],
+    codeLab: {
+      label: "Lab",
+      heading: "Vulnerable y corregido, en código.",
+      intro:
+        "Cuatro problemas que el análisis de seguridad encuentra seguido. Cambia entre la versión vulnerable y la corregida.",
+      note: "Ejemplos escritos para esta página, no código de clientes.",
+      casesLabel: "Casos",
+      vulnerable: "Vulnerable",
+      fixed: "Corregido",
+      risk: "El riesgo",
+      fixLabel: "La corrección",
+      detect: "Cómo lo detecto",
+      cases: [
+        {
+          key: "sql",
+          title: "Inyección SQL",
+          file: "orders.route.js",
+          vulnerable: [
+            'app.get("/orders", async (req, res) => {',
+            '  const sql = `SELECT * FROM orders WHERE customer = \'${req.query.customer}\'`;',
+            "  const rows = await db.query(sql);",
+            "  res.json(rows);",
+            "});",
+          ],
+          vulnerableMark: [1, 2],
+          fixed: [
+            'app.get("/orders", async (req, res) => {',
+            '  const sql = "SELECT * FROM orders WHERE customer = $1";',
+            "  const rows = await db.query(sql, [req.query.customer]);",
+            "  res.json(rows);",
+            "});",
+          ],
+          fixedMark: [1, 2],
+          risk: "El valor del usuario se pega dentro del SQL. Con «' OR '1'='1» cualquiera lee los pedidos de todos los clientes.",
+          fix: "La consulta va parametrizada: el valor viaja aparte y la base de datos nunca lo ejecuta como SQL.",
+          detect: "Análisis estático (SAST) con reglas de inyección.",
+        },
+        {
+          key: "xss",
+          title: "XSS",
+          file: "comments.js",
+          vulnerable: [
+            "function renderComment(comment) {",
+            '  const el = document.createElement("p");',
+            "  el.innerHTML = comment.text;",
+            "  list.append(el);",
+            "}",
+          ],
+          vulnerableMark: [2],
+          fixed: [
+            "function renderComment(comment) {",
+            '  const el = document.createElement("p");',
+            "  el.textContent = comment.text;",
+            "  list.append(el);",
+            "}",
+          ],
+          fixedMark: [2],
+          risk: "El comentario se inserta como HTML. Uno con un <script> se ejecuta en el navegador de cada persona que lo lee.",
+          fix: "textContent trata el contenido como texto, nunca como HTML.",
+          detect: "Análisis estático (SAST) y revisión de código.",
+        },
+        {
+          key: "secrets",
+          title: "Secretos en el código",
+          file: "payments.js",
+          vulnerable: [
+            'import Stripe from "stripe";',
+            "",
+            'const stripe = new Stripe("sk_live_xxxxxxxxxxxxxxxx");',
+          ],
+          vulnerableMark: [2],
+          fixed: [
+            'import Stripe from "stripe";',
+            "",
+            "const key = process.env.STRIPE_SECRET_KEY;",
+            'if (!key) throw new Error("STRIPE_SECRET_KEY is not set");',
+            "const stripe = new Stripe(key);",
+          ],
+          fixedMark: [2, 3, 4],
+          risk: "La clave queda en el repositorio y en cada copia del código. Quien la vea puede cobrar o reembolsar a tu nombre.",
+          fix: "La clave vive en el entorno o en una bóveda de secretos, y la app no arranca si falta.",
+          detect: "Escaneo de secretos en el repositorio.",
+        },
+        {
+          key: "ratelimit",
+          title: "Fuerza bruta en el login",
+          file: "auth.route.js",
+          vulnerable: [
+            'import { login } from "./auth.js";',
+            "",
+            'app.post("/login", login);',
+          ],
+          vulnerableMark: [2],
+          fixed: [
+            'import { login } from "./auth.js";',
+            'import rateLimit from "express-rate-limit";',
+            "",
+            "const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5 });",
+            'app.post("/login", loginLimiter, login);',
+          ],
+          fixedMark: [1, 3, 4],
+          risk: "Nada frena los intentos: un bot puede probar miles de contraseñas por minuto.",
+          fix: "Cinco intentos cada 15 minutos por IP. Los siguientes reciben HTTP 429.",
+          detect: "Revisión de la API y prueba de carga que confirma el 429.",
+        },
+      ],
+    },
+    projectsLabel: "Proyectos",
+    projectsHeading: "Construidos de punta a punta.",
+    projects: [
+      {
+        name: "MediAmigo",
+        meta: "2025 · Equipo RocketDuo",
+        award: "3.er lugar · ExpoCenfo 2025",
+        body: "Un familiar escribe en lenguaje natural y la IA lo convierte en un recordatorio que un dispositivo ESP32 reproduce en voz a la hora indicada, con botón de emergencia por SMS. Me encargué de las integraciones y la lógica de recordatorios, con las claves de API fuera del código.",
+        tags: "Python · Flask · OpenAI · Azure · Twilio · ESP32",
+        link: { href: "/es/work/mediamigo", label: "Ver el caso" },
+      },
+      {
+        name: "QuitSmoke",
+        meta: "2023 · Proyecto en equipo",
+        award: "3.er lugar · ExpoCenfo 2023",
+        body: "Plataforma para dejar de fumar conectada a un wearable con Arduino. Construí la autenticación y autorización con Spring Security y JWT, controles de privacidad para datos de salud y el procesamiento de las lecturas de los sensores.",
+        tags: "Spring Boot · Angular · Spring Security · JWT · AWS EC2 · Arduino",
+        link: { href: "/es/work/quitsmoke", label: "Ver el caso" },
+      },
+      {
+        name: "FinanzApp",
+        meta: "2026 · Proyecto personal",
+        body: "La app de finanzas que construí para mí, pensada también como laboratorio de seguridad de aplicaciones. El repositorio usa GitHub Advanced Security y el código crítico de seguridad lo escribí a mano, sin delegarlo a la IA.",
+        tags: "Java · Spring Boot · React · PostgreSQL · PWA · CodeQL",
+        link: { href: "/es/work/finanzas", label: "Ver el caso" },
+      },
+    ],
+    notesLabel: "Notas de ingeniería",
+    notesHeading: "Cómo resuelvo problemas.",
+    notesIntro:
+      "La IA es una de mis herramientas, como Snyk o GitHub Advanced Security, no la que hace el trabajo por mí: identifico el problema, decido qué hacer, reviso cada cambio y compruebo que funcione. Con ella implemento más rápido. Estos son casos reales.",
+    noteTerms: { problem: "Problema", solution: "Cómo lo resolví", check: "Cómo lo comprobé" },
+    notes: [
+      {
+        title: "Capturas reales sin datos reales",
+        problem:
+          "Quería mostrar mi app de finanzas en este sitio sin exponer mis datos personales.",
+        solution:
+          "Con IA como herramienta, levanté una base PostgreSQL aparte en Docker con datos ficticios y entré con una passkey virtual de Playwright (WebAuthn) que solo existió durante la sesión.",
+        check:
+          "Mi base de desarrollo nunca se tocó. Las capturas salieron en claro y oscuro, a tamaño de iPhone.",
+      },
+      {
+        title: "Correo con dominio propio por $0",
+        problem: "Necesitaba un correo profesional sin pagar un buzón aparte.",
+        solution:
+          "Siguiendo una guía paso a paso con IA, configuré Cloudflare Email Routing hacia Gmail, un registro SPF que autoriza a Cloudflare y a Google, y el envío desde Gmail con el dominio por SMTP con TLS.",
+        check:
+          "Consulté el SPF publicado con una consulta DNS y probé envío y recepción: llega a la bandeja de entrada. DMARC queda en p=none, porque el envío no firma DKIM con el dominio.",
+      },
+      {
+        title: "Auditar un sistema que otra persona construyó con IA",
+        problem:
+          "Alguien construyó con IA un sistema de planillas para varias empresas y me pidió revisarlo. En la auditoría apareció algo grave: el administrador de una empresa podía crear un usuario con el correo de alguien de otra y entrar como esa persona. Además, el login aceptaba intentos sin límite.",
+        solution:
+          "Encontré los hallazgos con Snyk, GitHub Advanced Security y una IA con skills de seguridad, y decidí qué cerrar primero. Usando la IA como herramienta, até la sesión a la empresa correcta, separé los permisos por rol, limité el login a 5 intentos cada 15 minutos (HTTP 429), actualicé una librería con dos CVE y dejé el contenedor Docker sin correr como root.",
+        check:
+          "Repetí el mismo ataque contra el ambiente de pruebas y quedó bloqueado. Se sumaron 38 pruebas de seguridad: hoy pasan 524 pruebas con 96.7 % de cobertura.",
+      },
+      {
+        title: "Un sitio que respeta tu tamaño de letra",
+        problem:
+          "Mi público incluye personas mayores que agrandan la letra del celular, y muchos sitios se rompen cuando lo hacen.",
+        solution:
+          "Definí las reglas de accesibilidad y las apliqué con IA: tamaños en rem, una fuente variable en un solo archivo y animaciones que se apagan con la preferencia de reducir movimiento.",
+        check:
+          "Pruebas con Playwright en celular y computadora, en claro y oscuro: sin desbordes, sin errores en consola y con contraste AA.",
+      },
+    ],
+    experienceLabel: "Experiencia",
+    experienceHeading: "Mi recorrido.",
+    awardLabel: "Premio",
+    milestones: [
+      { year: "2026", title: "Bachillerato en Ingeniería de Software", org: "Universidad Cenfotec" },
+      {
+        year: "2025",
+        title: "Ingeniero Full Stack · Seguridad de aplicaciones",
+        org: "Empresa de software · Cliente multinacional · Hasta hoy",
+        detail: "Más de 1,000 vulnerabilidades corregidas (SAST, SCA y contenedores), apoyado en IA.",
+      },
+      { year: "2025", title: "3.er lugar en ExpoCenfo con MediAmigo", org: "Universidad Cenfotec", award: true },
+      {
+        year: "2024",
+        title: "Ingeniero Full-Stack Freelance",
+        org: "Wyld Society · Marbella, España (remoto)",
+        detail: "Un MVP para iOS entregado de punta a punta y validado con el cliente en inglés.",
+      },
+      { year: "2023", title: "3.er lugar en ExpoCenfo con QuitSmoke", org: "Universidad Cenfotec", award: true },
+      { year: "2021", title: "Curso intensivo de inglés", org: "INTENSA", detail: "Hoy trabajo en inglés (B2+)." },
+    ],
+    jobs: [
+      {
+        period: "Sep 2025 · Presente",
+        role: "Ingeniero Full Stack · Hardening de aplicaciones (AppSec)",
+        org: "Empresa de software · Asignado a un cliente multinacional",
+        summary:
+          "Corregí más de 1,000 vulnerabilidades detectadas por análisis SAST, SCA y de contenedores en decenas de aplicaciones y servicios, principalmente en Node.js. Contribuí a security gates en CI/CD que bloquean builds con hallazgos críticos, apliqué TLS 1.2+, políticas de autenticación y límites de peticiones en APIs, y escribí guías de hardening que el equipo usa como referencia.",
+      },
+      {
+        period: "Mar 2024 · Dic 2024",
+        role: "Ingeniero Full-Stack Freelance",
+        org: "Wyld Society · Marbella, España (remoto)",
+        summary:
+          "Entregué de punta a punta un MVP para iOS de una empresa de eventos: descubrimiento, invitaciones y check-ins, con FlutterFlow, Firebase, APIs REST, autenticación segura y Google Maps. Diseñé, iteré y validé directamente con el cliente, en inglés.",
+      },
+    ],
+    education: {
+      label: "Educación",
+      items: [
+        "Bachillerato en Ingeniería de Software · Universidad Cenfotec · 2026",
+        "Curso intensivo de inglés · INTENSA · 2021",
+      ],
+    },
+    languages: {
+      label: "Idiomas",
+      value: "Español nativo · Inglés profesional (B2+) · Portugués (A2)",
+    },
+    toolsLabel: "Herramientas",
+    toolsHeading: "Con lo que trabajo.",
+    tools: [
+      {
+        title: "Seguridad de aplicaciones",
+        items: "Snyk (SAST, SCA, contenedores) · Apiiro · SonarQube · GitHub Advanced Security · Spring Security · JWT · TLS",
+        accent: true,
+      },
+      { title: "DevOps", items: "Security gates en CI/CD · Docker · Kubernetes · Git y GitHub · Grafana" },
+      { title: "APIs", items: "REST · GraphQL · OpenAPI 3.x · Políticas de autenticación · Límites de peticiones" },
+      {
+        title: "Lenguajes y frameworks",
+        items: "TypeScript · JavaScript · Node.js · Java · Spring Boot · React · Next.js · SQL",
+      },
+      { title: "Bases de datos", items: "PostgreSQL · SQL Server · MySQL · Oracle · MongoDB · Firebase" },
+    ],
+    contactHeading: "Hablemos de ingeniería.",
+    contactBody:
+      "Para posiciones, colaboraciones o revisar un problema de seguridad juntos. Te respondo en menos de 24 horas.",
+    contactEmail: "Escríbeme",
   },
   footer: {
+    techPrompt: "¿Eres de un equipo técnico?",
+    techLink: "Ver mi perfil técnico",
+
     builtWith: "Hecho con Next.js, Tailwind y GSAP",
     rights: "Todos los derechos reservados.",
   },
@@ -201,5 +405,15 @@ export const es: Dictionary = {
     recognition: "Reconocimiento",
     stack: "Stack",
     repo: "Ver repositorio",
+    project: "Proyecto",
+    backEngineering: "Perfil técnico",
+    techDetails: "Detalles técnicos",
+    myRole: "Mi papel",
+    learned: "Lo que aprendí",
+    ctaHeading: "¿Tu negocio necesita algo así?",
+    ctaBody: "Cuéntame qué te quita tiempo o qué te gustaría que tus clientes pudieran hacer. Lo vemos juntos.",
+    ctaButton: "Conversemos por WhatsApp",
+    techClose: "¿Quieres saber más de este proyecto o de cómo trabajo?",
+    writeMe: "Escríbeme",
   },
 };

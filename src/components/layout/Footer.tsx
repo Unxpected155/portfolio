@@ -1,55 +1,60 @@
+import Link from "next/link";
 import { Mail } from "lucide-react";
-import type { Dictionary } from "@/content/types";
+import type { Dictionary, Lang } from "@/content/types";
 import { site } from "@/lib/site";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
+import { Logo } from "@/components/ui/Logo";
 
-export function Footer({ dict }: { dict: Dictionary }) {
+const icon =
+  "grid size-11 place-items-center rounded-lg text-muted transition-colors duration-[120ms] hover:bg-surface hover:text-text";
+
+/**
+ * Footer (final pass): on the page's 1200 px wrap like every section, the
+ * logo, the three contact icons (44 px targets), the link for technical
+ * teams, and a quiet last line with the year and S.D.G. No monospace.
+ */
+export function Footer({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="font-display text-base font-semibold">
-            {dict.name}
-            <span className="text-accent">.</span>
-          </p>
-          <p className="mt-1 font-mono text-xs text-faint">
-            © {year} · {dict.footer.rights}
-          </p>
-        </div>
+      <div className="mx-auto max-w-[1200px] px-6 pt-12 pb-10">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <Link href={`/${lang}`} aria-label={dict.name} className="inline-flex w-fit rounded-lg">
+            <Logo className="h-8" />
+          </Link>
 
-        <div className="flex items-center gap-5">
-          <a
-            href={`mailto:${site.email}`}
-            aria-label="Email"
-            className="text-muted transition-colors hover:text-accent"
-          >
-            <Mail className="size-5" aria-hidden="true" />
-          </a>
-          {site.githubEnabled ? (
-            <a
-              href={site.social.github}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="GitHub"
-              className="text-muted transition-colors hover:text-accent"
+          <p className="text-base text-muted">
+            {dict.footer.techPrompt}{" "}
+            <Link
+              href={`/${lang}/ingenieria`}
+              className="inline-flex min-h-11 items-center font-semibold text-text underline decoration-accent decoration-2 underline-offset-[5px] transition-colors duration-[120ms] hover:text-accent"
             >
-              <GithubIcon className="size-5" />
+              {dict.footer.techLink}
+            </Link>
+          </p>
+
+          <div className="-ml-3 flex items-center gap-1 lg:ml-0">
+            <a href={`mailto:${site.email}`} aria-label={`Email: ${site.email}`} className={icon}>
+              <Mail className="size-5" aria-hidden="true" />
             </a>
-          ) : null}
-          <a
-            href={site.social.linkedin}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="LinkedIn"
-            className="text-muted transition-colors hover:text-accent"
-          >
-            <LinkedinIcon className="size-5" />
-          </a>
+            {site.githubEnabled ? (
+              <a href={site.social.github} target="_blank" rel="noreferrer noopener" aria-label="GitHub" className={icon}>
+                <GithubIcon className="size-5" />
+              </a>
+            ) : null}
+            <a href={site.social.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn" className={icon}>
+              <LinkedinIcon className="size-5" />
+            </a>
+          </div>
         </div>
 
-        <p className="font-mono text-xs text-faint">{dict.footer.builtWith}</p>
+        <p className="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-border pt-6 text-sm text-muted">
+          <span>
+            © {year} {dict.name} · {dict.footer.rights}
+          </span>
+          <span>S.D.G.</span>
+        </p>
       </div>
     </footer>
   );

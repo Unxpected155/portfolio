@@ -183,7 +183,7 @@ Portafolio de marca personal de Gabriel Porras, desarrollador de software a la m
 
 **Estrategia de color: sobrio con firma.** Crema y azul noche cargan casi todo. El rojo grana aparece en dosis pequeñas y siempre con intención: el botón "Conversemos", un subrayado, el aro de la foto, la piedra del logo. Si el rojo aparece en más de un lugar por pantalla, sobra uno.
 
-**La excepción a propósito: "Conversemos" inundado.** La sección final es la única donde el grana cubre todo el fondo, con texto crema (5.5:1) y un botón crema con texto grana. Es el cierre que más se recuerda (regla del pico y el final) y no rompe la regla del rojo único, porque en esa pantalla el rojo es la sección entera. No se repite en ninguna otra parte del sitio.
+**El cierre: "Conversemos" en azul noche.** La sección final es una banda azul noche con texto crema (14:1) y el botón grana con el ícono de WhatsApp como único punto cálido: por contraste, la mirada va directo a la acción. El azul noche transmite confianza y calma justo cuando la persona decide si escribir. Se probó el grana a sección completa y se descartó (2026-12-10): a esa escala se lee como alarma. La banda sigue en azul noche también en modo oscuro.
 
 **Estrella del norte:** que quien entre piense "Este muchacho hace las cosas excelentes". La excelencia se demuestra en la ejecución (alineación exacta, ritmo de espaciado, carga rápida, movimiento fluido), no con adjetivos.
 
@@ -280,7 +280,7 @@ Una marca sin imágenes se ve incompleta, pero una foto mala o falsa hace más d
 - **`panel-light` / `panel-dark`:** para proyectos y "Cómo te ayudo". No se anidan paneles dentro de paneles. Si son varios, varían de tamaño o de composición: nada de grillas de tarjetas idénticas con ícono, título y texto.
 - **Enlaces en texto:** azul noche con subrayado grana de 2 px; al pasar el cursor el subrayado se engrosa. Sobre azul noche o grafito, el texto es crema y el subrayado grana claro.
 - **Foco:** contorno de 2 px con 3 px de separación, visible siempre con teclado. Grana sobre crema y arena; grana claro sobre grafito; crema sobre azul noche y sobre la sección grana.
-- **`band-grana`:** la sección final "Conversemos", con el fondo totalmente en grana. Titular crema grande y `button-on-grana` (fondo crema, texto grana). Es la única vez que el grana cubre una sección.
+- **`band-cierre`:** la sección final "Conversemos": fondo azul noche, titular crema grande, `button-primary` grana con el ícono de WhatsApp, rombos y subrayados en grana claro (solo decorativos: 4.3:1 sobre azul noche no alcanza para texto). En celular las preguntas van debajo del botón.
 - **`button-secondary-dark`:** igual que el secundario, con borde crema sobre grafito.
 - **Pie de página:** logotipo horizontal, enlaces y "S.D.G." en texto secundario, pequeño.
 - **Logo en el sitio:** usar los SVG de `brand-identity/logo/kit/` (texto ya convertido a trazos). Espacio libre alrededor igual al ancho de la piedra; tamaño mínimo de 120 px para el horizontal.
@@ -347,3 +347,7 @@ Se pueden crear más si cumplen las cuatro reglas:
 - Bordes de color a un costado de tarjetas o avisos.
 - Más de un elemento grana compitiendo en la misma pantalla.
 - Rojo grana sobre negro puro (se acerca demasiado a Netflix).
+
+### Navegación
+
+- Enlaces del encabezado y selector de idioma: Atkinson Hyperlegible Next **600** (seminegrita), en el tono secundario; la sección activa pasa a azul noche con subrayado grana. Los botones se quedan en 700, para que la acción principal sea lo más fuerte del encabezado. Atkinson se carga como fuente variable (200 a 800).
