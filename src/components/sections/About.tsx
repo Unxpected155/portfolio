@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { InView } from "@/components/motion/InView";
 import { Signature } from "@/components/ui/Signature";
+import { WordHighlight } from "@/components/motion/WordHighlight";
 import type { Dictionary } from "@/content/types";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -42,13 +43,24 @@ export function About({ dict }: { dict: Dictionary }) {
           <InView as="figure" className="my-10 sm:my-12" threshold={0.6}>
             <blockquote className="rv font-display text-[length:var(--text-h1)] font-semibold leading-[1.1] tracking-[-0.025em] text-text">
               <p>
-                <span className="draw-underline">{about.quote}</span>
+                <span className="draw-underline">
+                  {about.quote}
+                  {/* A marker stroke, not a ruled line: a slight curve with round ends. */}
+                  <svg aria-hidden="true" viewBox="0 0 200 12" preserveAspectRatio="none">
+                    <path d="M3 8.5 C 45 4.5, 120 3.5, 197 6" pathLength={1} />
+                  </svg>
+                </span>
               </p>
             </blockquote>
           </InView>
 
           <InView>
-            <p className="rv text-lg text-text">{about.after}</p>
+            {/* The section's statement: lit word by word as it is read. "a tu manera" ends in grana. */}
+            <WordHighlight
+              text={about.after}
+              accentFrom={about.after.split(" ").length - 3}
+              className="font-display text-[length:var(--text-h3)] leading-[1.35] font-semibold tracking-[-0.01em] text-text"
+            />
             <Signature className="rv mt-8 h-14 w-auto text-accent sm:h-16" />
           </InView>
         </div>

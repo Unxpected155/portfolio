@@ -623,27 +623,39 @@ html[data-theme="dark"] .roof-plane {
    and press layer, and the dealt moments that draw once (the grana underline,
    the stair's 45° line, the career ladder). `.rv` stays as a harmless hook. */
 
-/* Grana moment: the underline draws left to right (700 ms), after the text lands. */
+/* Grana moment: a marker stroke draws under the quote, left to right, easing out (1.1 s). */
 .draw-underline {
   position: relative;
-  display: inline;
-  background-image: linear-gradient(var(--color-accent), var(--color-accent));
-  background-repeat: no-repeat;
-  background-position: 0 92%;
-  background-size: 100% 0.09em;
-  padding-bottom: 0.04em;
-  transition: background-size 700ms var(--ease-out-expo) 300ms;
+  display: inline-block;
+  padding-bottom: 0.12em;
 }
-html[data-js] .in-view-scope:not([data-inview]) .draw-underline {
-  background-size: 0% 0.09em;
+.draw-underline svg {
+  position: absolute;
+  left: -0.02em;
+  right: -0.02em;
+  bottom: -0.1em;
+  width: calc(100% + 0.04em);
+  height: 0.28em;
+  overflow: visible;
 }
-
+.draw-underline path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms cubic-bezier(0.33, 1, 0.68, 1) 250ms;
+}
+html[data-js] .in-view-scope:not([data-inview]) .draw-underline path {
+  stroke-dashoffset: 1;
+}
 @media (prefers-reduced-motion: reduce) {
-  .draw-underline {
+  .draw-underline path {
     transition: none;
   }
-  html[data-js] .in-view-scope:not([data-inview]) .draw-underline {
-    background-size: 100% 0.09em;
+  html[data-js] .in-view-scope:not([data-inview]) .draw-underline path {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -740,4 +752,265 @@ html[data-js] .in-view-scope:not([data-inview]) .draw-underline {
   left: auto;
   right: -6%;
   clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+/* ───────── Live phone: the finance app running in the hero (LivePhone.tsx) ───────── */
+.lp {
+  --lp-bg: #f2ede5;
+  --lp-ink: #21140d;
+  --lp-muted: #79675d;
+  --lp-line: #d9cfc3;
+  --lp-card: #3f281b;
+  --lp-card-ink: #f2ede5;
+  --lp-fab: #443020;
+  --lp-fab-ink: #f2ede5;
+  --lp-red: #b3383f;
+  container-type: inline-size;
+  background: var(--lp-bg);
+  color: var(--lp-ink);
+}
+html[data-theme="dark"] .lp {
+  --lp-bg: #221714;
+  --lp-ink: #eeece1;
+  --lp-muted: #a8988a;
+  --lp-line: #3a2c25;
+  --lp-card: #eeece1;
+  --lp-card-ink: #221714;
+  --lp-fab: #d7c6a3;
+  --lp-fab-ink: #221714;
+  --lp-red: #e07a78;
+}
+.lp-screen {
+  font-size: calc(100cqw / 24);
+  line-height: 1.35;
+  padding: 3.2em 1.5em 0;
+}
+.lp-serif {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+}
+.lp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.35em;
+}
+.lp-menu {
+  width: 1em;
+  height: 0.7em;
+  border-block: 0.12em solid currentColor;
+  position: relative;
+}
+.lp-menu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 0.12em;
+  background: currentColor;
+}
+.lp-month {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1.4em;
+  padding: 0 0.6em 0.5em;
+  border-bottom: 1px solid var(--lp-ink);
+  font-size: 1.1em;
+}
+.lp-month-name {
+  font-size: 2.4em;
+  line-height: 1;
+}
+.lp-month-name small {
+  font-size: 0.42em;
+  color: var(--lp-muted);
+}
+.lp-today {
+  margin-top: 1.2em;
+  white-space: nowrap;
+  font-size: 1.8em;
+  line-height: 1.15;
+}
+.lp-today b {
+  font-variant-numeric: tabular-nums;
+}
+.lp-link {
+  margin-top: 0.3em;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.lp-card {
+  margin-top: 1em;
+  padding: 1.1em;
+  border-radius: 1em;
+  background: var(--lp-card);
+  color: var(--lp-card-ink);
+}
+.lp-bar {
+  height: 0.45em;
+  border-radius: 1em;
+  background: color-mix(in oklab, var(--lp-card-ink) 22%, transparent);
+  overflow: hidden;
+}
+.lp-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lp-card-ink);
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+  margin-top: 0.9em;
+  font-size: 0.95em;
+}
+.lp-split b {
+  display: block;
+  margin-top: 0.15em;
+  font-size: 1.2em;
+  font-variant-numeric: tabular-nums;
+}
+.lp-dot {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 0.15em;
+  background: color-mix(in oklab, var(--lp-card-ink) 40%, transparent);
+}
+.lp-dot--on {
+  background: var(--lp-card-ink);
+}
+.lp-latest {
+  margin-top: 1.3em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--lp-line);
+  font-size: 1.25em;
+  font-style: italic;
+}
+.lp-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  padding: 0.7em 0;
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-row small {
+  display: block;
+  color: var(--lp-muted);
+  font-size: 0.85em;
+}
+.lp-row b {
+  flex: none;
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  color: var(--lp-red);
+  font-weight: 400;
+  font-size: 1.15em;
+  font-variant-numeric: tabular-nums;
+}
+.lp-row--in {
+  animation: lp-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lp-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.8em);
+    background: color-mix(in oklab, var(--lp-red) 12%, transparent);
+  }
+  60% {
+    background: color-mix(in oklab, var(--lp-red) 8%, transparent);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    background: transparent;
+  }
+}
+.lp-fab {
+  position: absolute;
+  right: 5%;
+  bottom: 11%;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0 1.1em;
+  border-radius: 999px;
+  background: var(--lp-fab);
+  color: var(--lp-fab-ink);
+  font-size: calc(100cqw / 18);
+  font-weight: 700;
+  box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.45);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-fab:hover {
+  transform: translateY(-2px);
+}
+.lp-fab:active {
+  transform: scale(0.96);
+}
+.lp-fab:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.lp-tabs {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.9em 0.4em 1.4em;
+  border-top: 1px solid var(--lp-line);
+  background: var(--lp-bg);
+  font-size: calc(100cqw / 30);
+  color: var(--lp-muted);
+}
+.lp-tab--on {
+  color: var(--lp-ink);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-bar span,
+  .lp-fab {
+    transition: none;
+  }
+}
+
+/* Hero headline waits for its line reveal (HeroHeadline.tsx); shown anyway after 1.5 s. */
+html[data-js] [data-hero-h1] {
+  visibility: hidden;
+  animation: hero-h1-fallback 0s 1.5s forwards;
+}
+@keyframes hero-h1-fallback {
+  to {
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] [data-hero-h1] {
+    visibility: visible;
+    animation: none;
+  }
+}
+
+/* The one pause switch (MotionToggle) also stills the CSS-driven bits. */
+html[data-paused] .lp-row--in,
+html[data-paused] .animate-pulse {
+  animation-play-state: paused;
+}
+
+/* Word highlight (WordHighlight.tsx): at rest the words wait in the muted tone. */
+.word-highlight [data-accent] {
+  color: var(--color-accent);
+}
+.word-highlight[data-live] [data-w] {
+  color: var(--color-muted);
 }

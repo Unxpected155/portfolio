@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { InView } from "@/components/motion/InView";
 import { PhonePreview } from "@/components/ui/PhonePreview";
+import { BeforeAfter, CyclingPhones, ScrollingSite } from "@/components/motion/WorkLive";
 import type { Dictionary, Lang, WorkStory } from "@/content/types";
 import { cn } from "@/lib/cn";
 
@@ -50,7 +51,7 @@ export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
 
         <div className="mt-16 space-y-24 sm:space-y-32 lg:mt-24">
           {work.stories.map((story, index) => (
-            <Story key={story.key} story={story} flip={index % 2 === 1} />
+            <Story key={story.key} lang={lang} story={story} flip={index % 2 === 1} />
           ))}
         </div>
 
@@ -79,14 +80,14 @@ export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   );
 }
 
-function Story({ story, flip }: { story: WorkStory; flip: boolean }) {
+function Story({ lang, story, flip }: { lang: Lang; story: WorkStory; flip: boolean }) {
   const shots = SHOTS[story.key];
 
   return (
     <InView as="article" className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16" threshold={0.2}>
       <div className={cn("rv relative", flip && "lg:order-2")} style={step(0)}>
         <div aria-hidden="true" className={cn("work-plane", flip && "work-plane--flip")} />
-        <Shots shots={shots} alts={story.alts} />
+        <LiveShots lang={lang} storyKey={story.key} shots={shots} alts={story.alts} />
       </div>
 
       <div className={cn("max-w-[34rem]", flip && "lg:order-1 lg:justify-self-end")}>
@@ -119,6 +120,62 @@ function Story({ story, flip }: { story: WorkStory; flip: boolean }) {
         ) : null}
       </div>
     </InView>
+  );
+}
+
+/** The live version of each story's picture (WorkLive). */
+function LiveShots({
+  lang,
+  storyKey,
+  shots,
+  alts,
+}: {
+  lang: Lang;
+  storyKey: WorkStory["key"];
+  shots: { browser?: string; phones: string[] };
+  alts: string[];
+}) {
+  if (storyKey === "alli") {
+    return (
+      <ScrollingSite
+        lang={lang}
+        strip="/proyectos/alli/recorrido-computadora.webp"
+        frames={8}
+        phone={shots.phones[0]}
+        alts={[
+          lang === "es"
+            ? "Recorrido por el portafolio de Alli: su nombre, sus proyectos, sobre ella, sus servicios y su contacto"
+            : "A walk through Alli's portfolio: her name, projects, about, services and contact",
+          alts[1],
+        ]}
+      />
+    );
+  }
+  if (storyKey === "dkolor") {
+    return (
+      <BeforeAfter
+        lang={lang}
+        before="/proyectos/dkolor/exterior-antes.webp"
+        after="/proyectos/dkolor/exterior-despues.webp"
+        phone={shots.phones[0]}
+        alts={[
+          lang === "es"
+            ? "Fachada de una casa pintada por D'Kolor, antes y después, con un control para comparar"
+            : "A house front painted by D'Kolor, before and after, with a control to compare",
+          alts[1],
+        ]}
+      />
+    );
+  }
+  return (
+    <CyclingPhones
+      lang={lang}
+      sets={[
+        ["/proyectos/finanzas/movimientos-claro.webp", "/proyectos/finanzas/inicio-claro.webp"],
+        ["/proyectos/finanzas/plan-claro.webp", "/proyectos/finanzas/historia-claro.webp"],
+      ]}
+      alts={alts}
+    />
   );
 }
 

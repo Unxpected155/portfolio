@@ -6,7 +6,7 @@ import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { themeInitScript } from "@/components/ui/ThemeToggle";
+import { motionInitScript, themeInitScript } from "@/lib/motionInit";
 import { BackToTop } from "@/components/motion/BackToTop";
 import { TransitionProvider } from "@/components/motion/TransitionProvider";
 import { RouteFrame } from "@/components/motion/RouteFrame";
@@ -69,7 +69,7 @@ export default async function LangLayout({
       className={`${figtree.variable} ${atkinson.variable} ${GeistMono.variable} h-full`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + motionInitScript }} />
       </head>
       <body className="flex min-h-full flex-col antialiased">
         <noscript>

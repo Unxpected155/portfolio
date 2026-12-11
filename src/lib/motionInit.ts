@@ -1,0 +1,10 @@
+/** Head scripts shared with the server layout, so this must not be a client module. */
+export const THEME_KEY = "theme";
+
+/** Runs before first paint (inlined in <head>) so the page never flashes the wrong theme. */
+export const themeInitScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}document.documentElement.dataset.js="1"})();`;
+
+export const MOTION_KEY = "motion-paused";
+
+/** Inlined in <head> beside the theme script: restores the pause switch before paint. */
+export const motionInitScript = `(function(){try{if(localStorage.getItem("${MOTION_KEY}")==="1")document.documentElement.dataset.paused="1"}catch(e){}})();`;

@@ -3,6 +3,7 @@ import { InView } from "@/components/motion/InView";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { ChatPreview } from "@/components/motion/ChatPreview";
 import type { Dictionary, Lang } from "@/content/types";
 import { site, whatsappHref } from "@/lib/site";
 
@@ -56,7 +57,8 @@ export function Contact({ lang, dict }: { lang: Lang; dict: Dictionary }) {
         </InView>
 
         <InView as="div" className="lg:pt-4" threshold={0.2}>
-          <dl className="divide-y divide-cream/15 border-y border-cream/15">
+          <ChatPreview lang={lang} />
+          <dl className="mt-10 divide-y divide-cream/15 border-y border-cream/15">
             {contact.faq.map((item, i) => (
               <div key={item.q} className="rv py-7" style={step(i + 1)}>
                 <dt className="flex gap-3 font-[family-name:var(--font-display)] text-[length:var(--text-h3)] leading-snug tracking-[-0.01em]">

@@ -20,7 +20,7 @@ export function Footer({ lang, dict }: { lang: Lang; dict: Dictionary }) {
     <footer className="border-t border-border">
       <div className="mx-auto max-w-[1200px] px-6 pt-12 pb-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <Link href={`/${lang}`} aria-label={dict.name} className="inline-flex w-fit rounded-lg">
+          <Link href={`/${lang}`} aria-label={dict.name} className="inline-flex min-h-11 w-fit items-center rounded-lg">
             <Logo className="h-8" />
           </Link>
 
