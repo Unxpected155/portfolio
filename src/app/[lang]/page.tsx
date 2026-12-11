@@ -6,6 +6,8 @@ import { Work } from "@/components/sections/Work";
 import { Contact } from "@/components/sections/Contact";
 import { getDictionary, isLang } from "@/content/dictionaries";
 import type { Lang } from "@/content/types";
+import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
+import { whatsappHref } from "@/lib/site";
 
 export default async function HomePage({
   params,
@@ -24,6 +26,7 @@ export default async function HomePage({
       <Help lang={typedLang} dict={dict} />
       <Work lang={typedLang} dict={dict} />
       <Contact lang={typedLang} dict={dict} />
+      <MobileCtaBar href={whatsappHref(typedLang)} label={dict.hero.cta} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { LinkedinIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 import type { Dictionary, Lang } from "@/content/types";
 import { site, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/cn";
@@ -64,6 +66,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
           end: "bottom 55%",
           onToggle: (self) => {
             if (self.isActive) setActive(id);
+            else setActive((current) => (current === id ? "" : current));
           },
         });
       })
@@ -212,6 +215,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             >
               {dict.nav.otherLang}
             </a>
+            <MotionToggle lang={lang} className="hidden sm:inline-flex" />
             <ThemeToggle lang={lang} className="hidden sm:inline-flex" />
 
             <div className="header-cta hidden lg:block" data-visible={ctaVisible}>
@@ -277,6 +281,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
 
           <div className="menu-item mt-6">
             <Button href={wa} external={waExternal} className="w-full sm:w-auto">
+              <WhatsAppIcon className="size-5" />
               {dict.hero.cta}
             </Button>
           </div>
@@ -293,6 +298,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
                 {dict.nav.otherLang}
               </a>
               <ThemeToggle lang={lang} />
+              <MotionToggle lang={lang} />
             </div>
             <div className="flex items-center gap-2">
               <a

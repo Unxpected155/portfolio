@@ -7,10 +7,7 @@ import { cn } from "@/lib/cn";
 
 type Theme = "light" | "dark";
 
-const STORAGE_KEY = "theme";
-
-/** Runs before first paint (inlined in <head>) so the page never flashes the wrong theme. */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}document.documentElement.dataset.js="1"})();`;
+import { THEME_KEY as STORAGE_KEY } from "@/lib/motionInit";
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;

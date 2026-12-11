@@ -1,8 +1,10 @@
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { PhonePreview } from "@/components/ui/PhonePreview";
+import { LivePhone } from "@/components/motion/LivePhone";
+import { HeroHeadline } from "@/components/motion/HeroHeadline";
 import type { Dictionary, Lang } from "@/content/types";
 import { whatsappHref } from "@/lib/site";
 
@@ -22,13 +24,10 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   return (
     <section className="relative overflow-hidden pt-[5.5rem] sm:pt-28 lg:flex lg:min-h-svh lg:items-center">
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-6 pb-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24">
-        <div className="max-w-[38rem]">
-          <h1
-            className="enter text-[2.5rem] leading-[1.04] tracking-[-0.03em] sm:text-[length:var(--text-display)] sm:leading-[1.02] sm:tracking-[-0.035em]"
-            style={step(0)}
-          >
+        <div data-hero-text className="max-w-[38rem]">
+          <HeroHeadline className="text-[2.5rem] leading-[1.04] tracking-[-0.03em] sm:text-[length:var(--text-display)] sm:leading-[1.02] sm:tracking-[-0.035em]">
             {hero.headline}
-          </h1>
+          </HeroHeadline>
 
           <p
             className="enter mt-4 max-w-[34ch] text-lg text-muted sm:mt-6 sm:text-xl"
@@ -45,6 +44,7 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             <div>
               <Magnetic strength={0.18}>
                 <Button href={wa} external={wa.startsWith("http")} id="hero-cta" dataPrimaryCta>
+                  <WhatsAppIcon className="size-5" />
                   {hero.cta}
                 </Button>
               </Magnetic>
@@ -74,7 +74,9 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
         <div className="enter relative mx-auto w-full max-w-[24rem] lg:max-w-[26rem]" style={step(4)}>
           {/* A square clipped on its diagonal: the edge is exactly the 45° roof. */}
           <div aria-hidden="true" className="roof-plane" />
-          <PhonePreview label={hero.phoneLabel} lang={lang} src="/proyectos/finanzas/inicio-claro.webp" />
+          <div data-hero-phone className="relative">
+            <LivePhone lang={lang} />
+          </div>
         </div>
       </div>
     </section>
