@@ -8,6 +8,7 @@ import { getDictionary, isLang } from "@/content/dictionaries";
 import type { Lang } from "@/content/types";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { whatsappHref } from "@/lib/site";
+import { StoneIntro } from "@/components/motion/StoneIntro";
 
 export default async function HomePage({
   params,
@@ -21,6 +22,7 @@ export default async function HomePage({
 
   return (
     <>
+      <StoneIntro lang={typedLang} />
       <Hero lang={typedLang} dict={dict} />
       <About dict={dict} />
       <Help lang={typedLang} dict={dict} />
