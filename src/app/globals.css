@@ -703,9 +703,101 @@ html[data-js] .in-view-scope:not([data-inview]) .draw-underline path {
 /* ───────── /ingenieria "Mi recorrido": milestones climbing a 45° ladder ───────── */
 .ladder {
   --tread: 9.5rem; /* one step right = one step up: square treads keep the guide at 45° */
-  --stone-y: 2.6rem; /* centre of the stone under each year */
+  --stone-y: 3.125rem; /* centre of the stone: 2 rem year + 0.75 rem gap + half the 0.75 rem stone */
 }
+
+/* "Mi recorrido" (LadderJourney.tsx): a line of light climbs the ladder on a night stage.
+   Without [data-live] (reduced motion, no JS) everything rests lit. */
+.ladder-yr {
+  transition: opacity 0.5s ease;
+}
+.ladder-body {
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+.ladder-mark {
+  background: var(--color-cream);
+  box-shadow: 0 0 8px rgb(250 246 241 / 0.45);
+  transition:
+    background-color 0.5s ease,
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
+}
+.ladder-mark.ladder-award {
+  background: var(--color-grana);
+  box-shadow:
+    0 0 10px 1px rgb(197 27 50 / 0.9),
+    0 0 24px 4px rgb(197 27 50 / 0.35);
+}
+.ladder-conn {
+  position: relative;
+  background: rgb(250 246 241 / 0.14);
+}
+.ladder-conn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--color-grana), #7a1426);
+  box-shadow: 0 0 8px rgb(197 27 50 / 0.7);
+  transform-origin: 50% 0;
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.ladder-journey[data-live] .ladder-step:not([data-lit]) .ladder-yr {
+  opacity: 0.28;
+}
+.ladder-journey[data-live] .ladder-step:not([data-lit]) .ladder-body {
+  opacity: 0.22;
+  transform: translateY(6px);
+}
+.ladder-journey[data-live] .ladder-step:not([data-lit]) .ladder-mark {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgb(250 246 241 / 0.35);
+}
+.ladder-journey[data-live] .ladder-step:not([data-lit]) .ladder-conn::after {
+  transform: scaleY(0);
+}
+.ladder-journey[data-live] .ladder-step[data-lit] .ladder-award {
+  animation: ladder-flash 900ms var(--ease-out-expo) 1;
+}
+@keyframes ladder-flash {
+  from {
+    box-shadow: 0 0 0 0 rgb(240 163 173 / 0.9), 0 0 24px 4px rgb(197 27 50 / 0.35);
+  }
+  to {
+    box-shadow: 0 0 0 18px rgb(240 163 173 / 0), 0 0 24px 4px rgb(197 27 50 / 0.35);
+  }
+}
+
 @media (min-width: 1024px) {
+  .ladder-journey[data-live] .ladder-stage {
+    position: relative;
+    height: 100svh;
+    padding-top: 6.75rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+  /* the title takes the empty corner under the climb, so the ladder gets the full height */
+  .ladder-journey[data-live] .ladder-intro {
+    position: absolute;
+    right: 0;
+    bottom: 3rem;
+    text-align: right;
+  }
+  .ladder-journey[data-live] .ladder-intro > * > p:first-child {
+    justify-content: flex-end;
+  }
+  .ladder-journey[data-live] .ladder-fit {
+    margin-top: 0;
+  }
+  .ladder-journey[data-live] .ladder {
+    transform: scale(var(--fit, 1));
+    transform-origin: 0 0;
+  }
+  .ladder-journey:not([data-live]) .ladder-stage {
+    padding: 8rem 0 0;
+  }
   .ladder-step {
     margin-left: calc(var(--n) * var(--tread));
     height: var(--tread);
@@ -715,27 +807,112 @@ html[data-js] .in-view-scope:not([data-inview]) .draw-underline path {
     top: var(--stone-y);
     width: calc(var(--steps) * var(--tread));
     height: calc(var(--steps) * var(--tread));
-    color: var(--color-border);
     overflow: visible;
   }
   .ladder-line line {
-    stroke: currentColor;
-    stroke-width: 0.3;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 900ms var(--ease-out-expo) 200ms;
+    stroke: rgb(250 246 241 / 0.16);
+    stroke-width: 0.16;
   }
-  html[data-js] .in-view-scope:not([data-inview]) .ladder-line line {
-    stroke-dashoffset: 1;
+  .ladder-light {
+    filter: drop-shadow(0 0 5px rgb(197 27 50 / 0.9)) drop-shadow(0 0 16px rgb(197 27 50 / 0.45));
+  }
+  .ladder-light line {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+    stroke-linecap: round;
+  }
+  .ladder-light .ladder-glow {
+    stroke: rgb(197 27 50 / 0.35);
+    stroke-width: 1.1;
+  }
+  .ladder-light .ladder-core {
+    stroke: url(#ladder-core);
+    stroke-width: 0.34;
+  }
+  .ladder-stone,
+  .ladder-halo {
+    left: 2.5rem;
+    top: var(--stone-y);
+  }
+  .ladder-stone {
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    rotate: 45deg;
+    background: radial-gradient(circle, var(--color-cream) 0 22%, #f0a3ad 38%, var(--color-grana) 62%);
+    box-shadow:
+      0 0 10px 2px rgb(197 27 50 / 0.95),
+      0 0 30px 10px rgb(197 27 50 / 0.4);
+    animation: ladder-breathe 2.2s ease-in-out infinite alternate;
+  }
+  .ladder-halo {
+    width: 32rem;
+    height: 32rem;
+    margin: -16rem 0 0 -16rem;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      rgb(197 27 50 / 0.2),
+      rgb(43 63 143 / 0.12) 55%,
+      transparent 78%
+    );
+  }
+  .ladder-journey:not([data-live]) .ladder-stone,
+  .ladder-journey:not([data-live]) .ladder-halo,
+  .ladder-journey:not([data-live]) .ladder-light {
+    display: none;
+  }
+  .ladder-journey:not([data-live]) .ladder-line line {
+    stroke: rgb(197 27 50 / 0.7);
+  }
+  .ladder-ghost {
+    left: -0.5rem;
+    top: -1.5rem;
+    font-family: var(--font-display), sans-serif;
+    font-size: 12rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    color: transparent;
+  }
+  .ladder-ghost-pre {
+    -webkit-text-stroke: 1.5px rgb(250 246 241 / 0.42);
+  }
+  /* the odometer window: one digit tall, edges softened so digits roll in and out */
+  .ladder-ghost-win {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
+  .ladder-ghost-strip {
+    transform: translateY(calc(var(--d) * -10%)); /* resting digit; GSAP takes over when live */
+    display: flex;
+    flex-direction: column;
+    -webkit-text-stroke: 1.5px var(--color-grana-light);
+    filter: drop-shadow(0 0 10px rgb(197 27 50 / 0.55));
+  }
+  .ladder-ghost-strip > span {
+    display: block;
+    height: 1em;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ladder-line line {
-    transition: none;
+@keyframes ladder-breathe {
+  from {
+    box-shadow:
+      0 0 10px 2px rgb(197 27 50 / 0.95),
+      0 0 26px 8px rgb(197 27 50 / 0.35);
   }
-  html[data-js] .in-view-scope:not([data-inview]) .ladder-line line {
-    stroke-dashoffset: 0;
+  to {
+    box-shadow:
+      0 0 14px 3px rgb(197 27 50 / 1),
+      0 0 40px 14px rgb(197 27 50 / 0.5);
   }
+}
+html[data-paused] .ladder-stone {
+  animation: none;
 }
 
 /* ───────── "Proyectos": the arena plane behind each story's work (section 5/8) ───────── */
