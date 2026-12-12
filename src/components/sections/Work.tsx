@@ -25,18 +25,19 @@ const SHOTS: Record<WorkStory["key"], { browser?: string; phones: string[] }> = 
 };
 
 /**
- * "Proyectos" (option A, alternating stories; order Alli, D'Kolor, finance app).
- * Each story is a full-width band: the work on one side, sitting on an arena
- * plane cut at the 45° roof angle, and the result told in plain words on the
- * other. Sides alternate. The track record closes the section.
+ * "Proyectos" (order Alli, D'Kolor, finance app). The title stays in a left
+ * column (sticky) while the stories pass on the right: the work first, on an
+ * arena plane cut at the 45° roof angle, then the result in plain words. The
+ * track record closes the column.
  */
 export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   const { work } = dict;
 
   return (
-    <section id="work" className="scroll-mt-20 overflow-x-clip py-24 sm:py-32 lg:py-40">
-      <div className="mx-auto max-w-[1200px] px-6">
-        <InView>
+    <section id="work" className="scroll-mt-20 py-[var(--space-section)]">
+      <div className="mx-auto grid max-w-[1200px] gap-16 px-6 lg:grid-cols-[4fr_8fr] lg:gap-16">
+        {/* The title stays in its column while the stories pass on the right. */}
+        <InView className="lg:sticky lg:top-32 lg:self-start">
           <p className="rv flex items-center gap-3 text-base font-semibold text-muted" style={step(0)}>
             <span aria-hidden="true" className="size-2 rotate-45 bg-accent" />
             {work.label}
@@ -49,14 +50,15 @@ export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
           </h2>
         </InView>
 
-        <div className="mt-16 space-y-24 sm:space-y-32 lg:mt-24">
-          {work.stories.map((story, index) => (
-            <Story key={story.key} lang={lang} story={story} flip={index % 2 === 1} />
+        <div className="min-w-0">
+        <div className="space-y-[var(--space-tight)] overflow-x-clip lg:overflow-visible">
+          {work.stories.map((story) => (
+            <Story key={story.key} lang={lang} story={story} />
           ))}
         </div>
 
-        <InView className="mt-24 border-t border-border pt-10 sm:mt-32">
-          <div className="grid gap-4 text-lg text-muted lg:grid-cols-2 lg:gap-16">
+        <InView className="mt-[var(--space-tight)] border-t border-border pt-10">
+          <div className="grid gap-4 text-lg text-muted xl:grid-cols-2 xl:gap-12">
             {work.backing.map((line, i) => (
               <p key={line} className="rv flex gap-3" style={step(i)}>
                 <span aria-hidden="true" className="mt-[0.6em] size-2 flex-none rotate-45 bg-accent" />
@@ -75,22 +77,23 @@ export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             </Link>
           </p>
         </InView>
+        </div>
       </div>
     </section>
   );
 }
 
-function Story({ lang, story, flip }: { lang: Lang; story: WorkStory; flip: boolean }) {
+function Story({ lang, story }: { lang: Lang; story: WorkStory }) {
   const shots = SHOTS[story.key];
 
   return (
-    <InView as="article" className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16" threshold={0.2}>
-      <div className={cn("rv relative", flip && "lg:order-2")} style={step(0)}>
-        <div aria-hidden="true" className={cn("work-plane", flip && "work-plane--flip")} />
+    <InView as="article" className="grid gap-8 sm:gap-10" threshold={0.2}>
+      <div className="rv relative" style={step(0)}>
+        <div aria-hidden="true" className="work-plane" />
         <LiveShots lang={lang} storyKey={story.key} shots={shots} alts={story.alts} />
       </div>
 
-      <div className={cn("max-w-[34rem]", flip && "lg:order-1 lg:justify-self-end")}>
+      <div className="max-w-[34rem]">
         <p className="rv text-base font-semibold text-muted" style={step(1)}>
           {story.meta}
         </p>

@@ -3,8 +3,8 @@ import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { LivePhone } from "@/components/motion/LivePhone";
 import { HeroHeadline } from "@/components/motion/HeroHeadline";
+import { HeroLight } from "@/components/motion/HeroLight";
 import type { Dictionary, Lang } from "@/content/types";
 import { whatsappHref } from "@/lib/site";
 
@@ -12,8 +12,9 @@ import { whatsappHref } from "@/lib/site";
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /**
- * First screen (option "B refinada"): the promise and the WhatsApp button on the
- * left, real work on the right. The navy plane behind the phone is the 45° roof
+ * First screen on a night stage: the promise and the WhatsApp button over the
+ * intro's curtains of light (HeroLight), which are the picture. The app lives in
+ * Proyectos, where it is shown as a project. The navy plane behind the phone is the 45° roof
  * of the logo. The entrance is CSS only, so it runs before hydration and never
  * flashes; reduced motion shows everything at once.
  */
@@ -22,8 +23,13 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   const wa = whatsappHref(lang);
 
   return (
-    <section className="relative overflow-hidden pt-[5.5rem] sm:pt-28 lg:flex lg:min-h-svh lg:items-center">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-6 pb-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24">
+    <section
+      data-hero-night
+      className="hero-night relative flex min-h-svh items-center overflow-hidden pt-[5.5rem] sm:pt-28"
+    >
+      {/* the intro's curtains of light, still alive behind the night hero */}
+      <HeroLight className="hero-light pointer-events-none absolute inset-0 h-full w-full" />
+      <div className="relative mx-auto w-full max-w-[1200px] px-6 pb-16 lg:pb-24">
         <div data-hero-text className="max-w-[38rem]">
           <HeroHeadline className="text-[2.5rem] leading-[1.04] tracking-[-0.03em] sm:text-[length:var(--text-display)] sm:leading-[1.02] sm:tracking-[-0.035em]">
             {hero.headline}
@@ -69,14 +75,6 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             <span aria-hidden="true" className="size-2.5 flex-none rotate-45 bg-accent" />
             {hero.proof}
           </p>
-        </div>
-
-        <div className="enter relative mx-auto w-full max-w-[24rem] lg:max-w-[26rem]" style={step(4)}>
-          {/* A square clipped on its diagonal: the edge is exactly the 45° roof. */}
-          <div aria-hidden="true" className="roof-plane" />
-          <div data-hero-phone className="relative">
-            <LivePhone lang={lang} />
-          </div>
         </div>
       </div>
     </section>

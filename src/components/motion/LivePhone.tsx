@@ -245,6 +245,7 @@ export function LivePhone({ lang }: { lang: Lang }) {
       {/* Says what can be touched; leaves once the visitor has tried. */}
       <p
         aria-hidden="true"
+        data-live-hint
         className={`mx-auto mt-4 flex w-fit items-center gap-2 rounded-full border border-border bg-bg px-4 py-2 text-sm font-semibold text-text transition-opacity duration-300 ${
           tried ? "opacity-0" : "opacity-100"
         }`}

@@ -4,6 +4,7 @@ import { Download, Mail } from "lucide-react";
 import { InView } from "@/components/motion/InView";
 import { CodeLab } from "@/components/sections/CodeLab";
 import { MethodCore } from "@/components/motion/MethodCore";
+import { LadderJourney } from "@/components/motion/LadderJourney";
 import { Button } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import type { Dictionary, Lang } from "@/content/types";
@@ -240,63 +241,58 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
         </div>
       </section>
 
-      {/* 5 · Experiencia */}
-      <section className="py-24 sm:py-32">
-        <div className="mx-auto max-w-[1200px] px-6">
-          <InView>
-            <Label>{e.experienceLabel}</Label>
-            <Heading>{e.experienceHeading}</Heading>
-          </InView>
-          <InView as="div" className="ladder relative mt-14 lg:mt-20" threshold={0.15}>
-            {/* 45° guide from the oldest stone (bottom left) up to the newest (top right). */}
-            <svg
-              aria-hidden="true"
-              className="ladder-line pointer-events-none absolute hidden lg:block"
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              style={{ "--steps": e.milestones.length - 1 } as CSSProperties}
-            >
-              <line x1="0" y1="100" x2="100" y2="0" pathLength={1} />
-            </svg>
+      {/* 5 · Experiencia: a line of light climbs the ladder (LadderJourney) */}
+      <section className="on-navy bg-navy text-cream">
+        <div className="mx-auto max-w-[1200px] px-6 pt-24 sm:pt-32 lg:pt-0">
+          <LadderJourney
+            steps={e.milestones.length - 1}
+            years={[...e.milestones].reverse().map((m) => m.year)}
+            intro={
+              <InView>
+                <Label onNavy>{e.experienceLabel}</Label>
+                <Heading>{e.experienceHeading}</Heading>
+              </InView>
+            }
+          >
             <ol className="relative">
               {e.milestones.map((m, i) => {
                 const fromBottom = e.milestones.length - 1 - i;
                 return (
                   <li
                     key={`${m.year}-${m.title}`}
-                    className="ladder-step rv relative grid grid-cols-[auto_1fr] gap-x-5 pb-10 last:pb-0 sm:gap-x-7 lg:pb-0"
-                    style={{ ...step(fromBottom + 1), "--n": fromBottom } as CSSProperties}
+                    className="ladder-step relative grid grid-cols-[auto_1fr] gap-x-5 pb-10 last:pb-0 sm:gap-x-7 lg:pb-0"
+                    style={{ "--n": fromBottom } as CSSProperties}
                   >
                     <div className="flex w-16 flex-col items-center sm:w-20">
-                      <span className="font-display text-[1.75rem] leading-none font-semibold tracking-[-0.02em] sm:text-[2rem]">
+                      <span className="ladder-yr font-display text-[1.75rem] leading-none font-semibold tracking-[-0.02em] sm:text-[2rem]">
                         {m.year}
                       </span>
                       <span
                         aria-hidden="true"
-                        className={`mt-3 size-3 rotate-45 ${m.award ? "bg-accent" : "border-2 border-text bg-bg"}`}
+                        className={`ladder-mark mt-3 size-3 rotate-45 ${m.award ? "ladder-award" : ""}`}
                       />
                       {i < e.milestones.length - 1 ? (
-                        <span aria-hidden="true" className="mt-3 w-px flex-1 bg-border lg:hidden" />
+                        <span aria-hidden="true" className="ladder-conn mt-3 w-px flex-1 lg:hidden" />
                       ) : null}
                     </div>
-                    <div className="max-w-[26rem] pt-0.5">
+                    <div className="ladder-body max-w-[26rem] pt-0.5">
                       {m.award ? (
-                        <p className="mb-1 text-sm font-bold uppercase tracking-[0.06em] text-accent">
+                        <p className="mb-1 text-sm font-bold uppercase tracking-[0.06em] text-grana-light">
                           {e.awardLabel}
                         </p>
                       ) : null}
                       <h3 className="text-xl leading-snug font-semibold">{m.title}</h3>
-                      <p className="mt-1 text-base text-muted">{m.org}</p>
-                      {m.detail ? <p className="mt-2 text-base leading-relaxed">{m.detail}</p> : null}
+                      <p className="mt-1 text-base text-cream/75">{m.org}</p>
+                      {m.detail ? <p className="mt-2 text-base leading-relaxed text-cream/90">{m.detail}</p> : null}
                     </div>
                   </li>
                 );
               })}
             </ol>
-          </InView>
-          <InView className="mt-16 lg:mt-20" threshold={0.2}>
+          </LadderJourney>
+          <InView className="pt-16 pb-24 sm:pb-32 lg:pt-12" threshold={0.2}>
             <div className="rv" style={step(0)}>
-              <h3 className="text-sm font-bold uppercase tracking-[0.06em] text-muted">
+              <h3 className="text-sm font-bold uppercase tracking-[0.06em] text-cream/75">
                 {e.languages.label}
               </h3>
               <p className="mt-3 text-lg leading-snug">{e.languages.value}</p>

@@ -22,17 +22,20 @@ export function Contact({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   return (
     <section
       id="contact"
-      className="on-navy scroll-mt-16 bg-navy py-24 text-cream sm:py-32 lg:py-40"
+      className="on-navy scroll-mt-16 bg-navy pt-[var(--space-pause)] pb-[var(--space-section)] text-cream"
     >
-      <div className="mx-auto grid max-w-[1200px] gap-16 px-6 lg:grid-cols-[7fr_5fr] lg:gap-20">
+      {/* The invitation alone first, with silence around it; the details come after. */}
+      <InView className="mx-auto max-w-[1200px] px-6">
+        <h2
+          className="rv text-[length:var(--text-invite)] leading-[0.95] tracking-[-0.045em]"
+          style={step(0)}
+        >
+          {contact.heading}
+        </h2>
+      </InView>
+      <div className="mx-auto mt-[var(--space-tight)] grid max-w-[1200px] gap-16 px-6 lg:grid-cols-[7fr_5fr] lg:gap-20">
         <InView>
-          <h2
-            className="rv text-[3rem] leading-[1] tracking-[-0.035em] sm:text-[length:var(--text-display)]"
-            style={step(0)}
-          >
-            {contact.heading}
-          </h2>
-          <p className="rv mt-6 max-w-[32rem] text-xl leading-relaxed" style={step(1)}>
+          <p className="rv max-w-[32rem] text-xl leading-relaxed" style={step(1)}>
             {contact.body}
           </p>
 
