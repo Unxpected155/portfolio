@@ -12,8 +12,9 @@ import { Signature } from "@/components/ui/Signature";
  * grows in its place in grana while the stone settles as the full stop. A small flash marks
  * the landing; then "A tu manera." and the signature.
  *
- * Played, not scrubbed, so a fast scroll never leaves it half-way; it plays back
- * quickly on the way up. Positions are measured when it plays. Without the
+ * Played, not scrubbed, so a fast scroll never leaves it half-way. The first time
+ * it plays, the page holds still until "ti" has landed (Escape lets go). It plays
+ * back quickly on the way up. Positions are measured when it plays. Without the
  * script, and under reduced motion, the finished line shows.
  */
 export function PauseSwap({
@@ -48,6 +49,50 @@ export function PauseSwap({
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         el.dataset.live = "";
         let tl: gsap.core.Timeline | null = null;
+
+        // ── Hold: the first time the line plays, the page stays put until "ti"
+        // has landed. The pause is brought to the middle, then wheel, touch and
+        // scroll keys are swallowed (before the smooth scroll sees them). No
+        // overflow change, so the scrollbar never jumps. Escape lets go early;
+        // a safety timer always lets go.
+        type LenisLike = { scrollTo: (t: number, o?: object) => void };
+        const box = el.closest<HTMLElement>("[data-pause-box]") ?? el;
+        const KEYS = new Set([" ", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"]);
+        let held = false;
+        let heldOnce = false;
+        let safety = 0;
+        const block = (event: Event) => {
+          event.preventDefault();
+          event.stopPropagation();
+        };
+        const onKey = (event: KeyboardEvent) => {
+          if (event.key === "Escape") {
+            tl?.progress(1);
+            release();
+            return;
+          }
+          if (KEYS.has(event.key)) block(event);
+        };
+        const release = () => {
+          if (!held) return;
+          held = false;
+          window.clearTimeout(safety);
+          window.removeEventListener("wheel", block, { capture: true });
+          window.removeEventListener("touchmove", block, { capture: true });
+          window.removeEventListener("keydown", onKey, { capture: true });
+        };
+        const hold = () => {
+          if (heldOnce) return;
+          heldOnce = held = true;
+          const top = box.getBoundingClientRect().top + window.scrollY;
+          const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
+          if (lenis) lenis.scrollTo(top, { duration: 0.6, lock: true, force: true });
+          else window.scrollTo({ top, behavior: "smooth" });
+          window.addEventListener("wheel", block, { capture: true, passive: false });
+          window.addEventListener("touchmove", block, { capture: true, passive: false });
+          window.addEventListener("keydown", onKey, { capture: true });
+          safety = window.setTimeout(release, 5000);
+        };
 
         const rest = () => {
           gsap.set(fromEl, { clearProps: "transform,opacity,visibility" });
@@ -112,18 +157,23 @@ export function PauseSwap({
             .to(stone, { x: dotX, y: dotY, rotation: 45, scale: dotScale, duration: 0.75, ease: "expo.out" }, "grow")
             .set(dot, { autoAlpha: 1 }, "grow+=0.75")
             .set(stone, { autoAlpha: 0 }, "grow+=0.75")
+            .call(release, [], "grow+=0.75")
             .to(after, { autoAlpha: 1, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.14 }, "grow+=0.5");
         };
 
         const st = ScrollTrigger.create({
           trigger: el,
           start: "center 58%",
-          onEnter: build,
+          onEnter: () => {
+            hold();
+            build();
+          },
           onLeaveBack: () => {
             if (tl) tl.timeScale(2.2).reverse();
           },
         });
         return () => {
+          release();
           st.kill();
           tl?.kill();
           gsap.set([fromEl, toEl, dot, stone, flash, ...after], { clearProps: "all" });
