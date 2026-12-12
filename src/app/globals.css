@@ -35,6 +35,14 @@
   --text-h1: clamp(2.25rem, 5vw, 3.25rem);
   --text-h2: clamp(1.75rem, 3.6vw, 2.25rem);
   --text-h3: clamp(1.25rem, 2.2vw, 1.5rem);
+  --text-pause: clamp(1.75rem, 4vw, 3rem);
+  --text-invite: clamp(3.5rem, 13vw, 10rem);
+
+  /* Ritmo: tres medidas de espacio entre bloques. Corto entre partes de una misma
+     idea, normal entre secciones, pausa antes de los momentos clave. */
+  --space-tight: clamp(4rem, 7vw, 6rem);
+  --space-section: clamp(6rem, 11vw, 10rem);
+  --space-pause: clamp(8rem, 17vw, 15rem);
 
   /* Movimiento (DESIGN.md, sección Motion) */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -590,6 +598,57 @@ html.booting body {
 }
 html[data-theme="dark"] .roof-plane {
   background-color: #1b2a4d;
+}
+
+/* ───────── Night hero: the first screen on azul noche, over the curtains of light ───────── */
+.hero-night {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+  --color-text: var(--color-cream);
+  --color-muted: rgb(250 246 241 / 0.78);
+  --color-border: rgb(250 246 241 / 0.18);
+}
+/* the light fades toward the copy so the promise always reads first */
+.hero-light {
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.22) 10%, rgb(0 0 0 / 0.35) 50%, #000 85%);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.22) 10%, rgb(0 0 0 / 0.35) 50%, #000 85%);
+}
+@media (min-width: 1024px) {
+  .hero-light {
+    -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.35) 10%, #000 60%);
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.35) 10%, #000 60%);
+  }
+}
+.hero-light[data-failed] {
+  display: none;
+}
+body:has([data-hero-night]) .site-header[data-tint]:not([data-solid]):not(:has([data-open="true"])) {
+  background-color: rgb(24 37 68 / 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+.hero-night [data-live-hint] {
+  background-color: rgb(250 246 241 / 0.08);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* the roof becomes a pane of lit glass on the night stage */
+.hero-night .roof-plane,
+html[data-theme="dark"] .hero-night .roof-plane {
+  background: linear-gradient(160deg, rgb(250 246 241 / 0.09), rgb(250 246 241 / 0.02) 70%);
+}
+
+/* Header: transparent with cream type while the night hero is under it; solid once it leaves
+   (HeroLight sets data-solid) or while the menu is open. */
+.site-header {
+  transition: background-color 0.3s ease;
+}
+body:has([data-hero-night]) .site-header:not([data-solid]):not(:has([data-open="true"])) {
+  background-color: transparent;
+  color: var(--color-cream);
+  --color-text: var(--color-cream);
+  --color-muted: rgb(250 246 241 / 0.78);
+  --color-border: rgb(250 246 241 / 0.2);
 }
 
 /* Header "Conversemos" appears only once the hero button has scrolled away (one grana button per screen). */
