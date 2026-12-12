@@ -56,7 +56,7 @@ export function About({ dict }: { dict: Dictionary }) {
       </div>
 
       {/* The pause: one line alone on a whole screen; "mí" turns into "ti". */}
-      <div className="flex min-h-[100svh] items-center px-6 py-[var(--space-tight)]">
+      <div className="flex min-h-[100svh] items-center overflow-x-clip px-6 py-[var(--space-tight)]">
         <InView className="mx-auto w-full max-w-[1200px]">
           <div className="mx-auto w-fit max-w-full">
             <PauseSwap {...about.pause} />
