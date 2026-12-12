@@ -32,7 +32,8 @@ export type AboutCopy = {
   /** What friends and family said: the section's grana moment. */
   quote: string;
   /** Paragraph after the quote. */
-  after: string;
+  /** The pause: one word turns from the builder to the visitor ("mí" → "ti"). */
+  pause: { lead: string; from: string; to: string; close: string; sr: string };
 };
 
 export type HelpStep = {

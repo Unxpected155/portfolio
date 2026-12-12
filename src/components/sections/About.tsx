@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { InView } from "@/components/motion/InView";
-import { Signature } from "@/components/ui/Signature";
-import { WordHighlight } from "@/components/motion/WordHighlight";
+import { PauseSwap } from "@/components/motion/PauseSwap";
 import type { Dictionary } from "@/content/types";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -10,8 +9,7 @@ const step = (i: number) => ({ "--i": i }) as CSSProperties;
  * "Mi historia" (option A, editorial): the title on the left, the story in a
  * narrow reading column, and what friends said as a large quote whose grana
  * underline draws itself once. The title stays beside the story while it is read
- * (sticky), and the closing statement gets a screen of its own: a pause, lit word
- * by word.
+ * (sticky), and the story closes on a screen of its own (PauseSwap).
  */
 export function About({ dict }: { dict: Dictionary }) {
   const { about } = dict;
@@ -57,16 +55,11 @@ export function About({ dict }: { dict: Dictionary }) {
         </div>
       </div>
 
-      {/* The pause: the statement alone on a whole screen, lit word by word. */}
+      {/* The pause: one line alone on a whole screen; "mí" turns into "ti". */}
       <div className="flex min-h-[100svh] items-center px-6 py-[var(--space-tight)]">
         <InView className="mx-auto w-full max-w-[1200px]">
-          <div className="mx-auto max-w-[46rem]">
-            <WordHighlight
-              text={about.after}
-              accentFrom={about.after.split(" ").length - 3}
-              className="font-display text-[length:var(--text-pause)] leading-[1.18] font-semibold tracking-[-0.025em] text-text"
-            />
-            <Signature className="rv mt-10 h-14 w-auto text-accent sm:h-20" />
+          <div className="mx-auto w-fit max-w-full">
+            <PauseSwap {...about.pause} />
           </div>
         </InView>
       </div>

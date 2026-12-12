@@ -1244,6 +1244,38 @@ html[data-paused] .animate-pulse {
 }
 
 /* Word highlight (WordHighlight.tsx): at rest the words wait in the muted tone. */
+/* ───────── The pause after "Mi historia" (PauseSwap.tsx): "mí" rolls into "ti" ───────── */
+.ps-line,
+.ps-close {
+  font-size: clamp(2.5rem, 7.5vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.ps-close {
+  color: var(--color-muted);
+}
+/* a window one line tall; the strip holds both words and is as wide as the widest */
+.ps-win {
+  display: inline-block;
+  height: 1.02em;
+  overflow: hidden;
+  vertical-align: top;
+}
+.ps-strip {
+  display: inline-grid;
+}
+.ps-word {
+  display: block;
+  height: 1.02em;
+}
+.ps-to {
+  color: var(--color-accent);
+}
+/* before the script runs and under reduced motion: the finished state, "ti." in place */
+.pause-swap:not([data-live]) .ps-strip {
+  transform: translateY(-50%);
+}
+
 .word-highlight [data-accent] {
   color: var(--color-accent);
 }
