@@ -1244,6 +1244,72 @@ html[data-paused] .animate-pulse {
 }
 
 /* Word highlight (WordHighlight.tsx): at rest the words wait in the muted tone. */
+/* ───────── The pause after "Mi historia" (PauseSwap.tsx): "mí" rolls into "ti" ───────── */
+.ps-line,
+.ps-close {
+  font-size: clamp(2.5rem, 7.5vw, 6.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.ps-close {
+  color: var(--color-muted);
+}
+/* the slot holds "mí." in the flow; "ti", the stone and its flash sit on top of it */
+.ps-slot {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.ps-from {
+  display: inline-block;
+}
+.ps-to {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--color-accent);
+}
+/* the full stop is the logo's stone */
+.ps-dot {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-left: 0.09em;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+}
+.ps-stone {
+  position: absolute;
+  left: 0;
+  bottom: 0.14em;
+  width: 0.34em;
+  height: 0.34em;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+  box-shadow: 0 0.06em 0.3em color-mix(in oklab, var(--color-accent) 45%, transparent);
+  pointer-events: none;
+}
+.ps-flash {
+  position: absolute;
+  left: -0.15em;
+  bottom: -0.02em;
+  width: 0.64em;
+  height: 0.64em;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-accent) 55%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+/* without the script and under reduced motion: the finished line, "ti◆" in place */
+.pause-swap:not([data-live]) .ps-from {
+  visibility: hidden;
+}
+.pause-swap:not([data-live]) .ps-stone {
+  display: none;
+}
+
 .word-highlight [data-accent] {
   color: var(--color-accent);
 }

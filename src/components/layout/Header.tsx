@@ -169,7 +169,25 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
     <>
       <header className="site-header fixed inset-x-0 top-0 z-50 bg-bg">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-6 sm:h-20">
-          <Link href={`/${lang}`} className="inline-flex min-h-12 items-center" aria-label={dict.name}>
+          <Link
+            href={`/${lang}`}
+            onClick={(event) => {
+              // Already home: Next keeps the scroll on a same-page link, so go to the top ourselves.
+              if (!isHome) return;
+              event.preventDefault();
+              setOpen(false);
+              history.replaceState(null, "", `/${lang}`);
+              const lenis = getLenis();
+              if (lenis) {
+                lenis.start();
+                lenis.scrollTo(0);
+              } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className="inline-flex min-h-12 items-center"
+            aria-label={dict.name}
+          >
             <Logo className="h-[22px] sm:h-7" title={dict.name} />
           </Link>
 
