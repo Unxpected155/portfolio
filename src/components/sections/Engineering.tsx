@@ -4,6 +4,7 @@ import { Download, Mail } from "lucide-react";
 import { InView } from "@/components/motion/InView";
 import { CodeLab } from "@/components/sections/CodeLab";
 import { MethodCore } from "@/components/motion/MethodCore";
+import { NoteMore } from "@/components/ui/NoteMore";
 import { LadderJourney } from "@/components/motion/LadderJourney";
 import { Button } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
@@ -191,7 +192,7 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       </section>
 
       {/* 4 · Notas de ingeniería */}
-      <section id="notas" className="scroll-mt-20 bg-surface py-24 sm:py-32">
+      <section id="notas" className="scroll-mt-20 bg-surface py-16 sm:py-32">
         <div className="mx-auto max-w-[1200px] px-6">
           <InView>
             <Label>{e.notesLabel}</Label>
@@ -203,38 +204,51 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               {e.notesIntro}
             </p>
           </InView>
-          <ol className="mt-14 grid gap-x-14 lg:grid-cols-2">
+          <ol className="mt-10 grid gap-x-14 sm:mt-14 lg:grid-cols-2">
             {e.notes.map((note, i) => (
               <InView
                 as="li"
                 key={note.title}
                 threshold={0.2}
-                className="border-t border-text/20 py-10"
+                className="border-t border-text/20 py-7 sm:py-10"
               >
                 <div className="rv flex items-baseline gap-4" style={step(0)}>
-                  <span className="font-display text-[2rem] leading-none font-semibold tracking-[-0.03em] text-accent">
+                  <span className="font-display text-[1.5rem] leading-none font-semibold tracking-[-0.03em] text-accent sm:text-[2rem]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-[length:var(--text-h3)] leading-snug">
                     {note.title}
                   </h3>
                 </div>
-                <dl className="rv mt-6 space-y-4" style={step(1)}>
-                  {(
-                    [
-                      [e.noteTerms.problem, note.problem],
-                      [e.noteTerms.solution, note.solution],
-                      [e.noteTerms.check, note.check],
-                    ] as const
-                  ).map(([term, text]) => (
-                    <div key={term}>
-                      <dt className="text-sm font-bold uppercase tracking-[0.06em] text-muted">
-                        {term}
-                      </dt>
-                      <dd className="mt-1 text-lg leading-relaxed">{text}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <div className="rv mt-4 space-y-4 sm:mt-6" style={step(1)}>
+                  <dl>
+                    <dt className="text-sm font-bold uppercase tracking-[0.06em] text-muted">
+                      {e.noteTerms.problem}
+                    </dt>
+                    <dd className="mt-1 text-base leading-relaxed sm:text-lg">
+                      {note.problem}
+                    </dd>
+                  </dl>
+                  <NoteMore label={e.noteMore}>
+                    <dl className="space-y-4">
+                      {(
+                        [
+                          [e.noteTerms.solution, note.solution],
+                          [e.noteTerms.check, note.check],
+                        ] as const
+                      ).map(([term, text]) => (
+                        <div key={term}>
+                          <dt className="text-sm font-bold uppercase tracking-[0.06em] text-muted">
+                            {term}
+                          </dt>
+                          <dd className="mt-1 text-base leading-relaxed sm:text-lg">
+                            {text}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </NoteMore>
+                </div>
               </InView>
             ))}
           </ol>
@@ -254,13 +268,14 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               </InView>
             }
           >
-            <ol className="relative">
+            {/* Phones read the timeline downward, oldest first; the desktop ladder climbs to the newest. */}
+            <ol className="relative flex flex-col-reverse lg:block">
               {e.milestones.map((m, i) => {
                 const fromBottom = e.milestones.length - 1 - i;
                 return (
                   <li
                     key={`${m.year}-${m.title}`}
-                    className="ladder-step relative grid grid-cols-[auto_1fr] gap-x-5 pb-10 last:pb-0 sm:gap-x-7 lg:pb-0"
+                    className="ladder-step relative grid grid-cols-[auto_1fr] gap-x-5 pb-10 first:pb-0 sm:gap-x-7 lg:pb-0"
                     style={{ "--n": fromBottom } as CSSProperties}
                   >
                     <div className="flex w-16 flex-col items-center sm:w-20">
@@ -271,8 +286,12 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
                         aria-hidden="true"
                         className={`ladder-mark mt-3 size-3 rotate-45 ${m.award ? "ladder-award" : ""}`}
                       />
-                      {i < e.milestones.length - 1 ? (
-                        <span aria-hidden="true" className="ladder-conn mt-3 w-px flex-1 lg:hidden" />
+                      {/* the line runs down to the next (newer) step; the newest closes the column */}
+                      {i > 0 ? (
+                        <span
+                          aria-hidden="true"
+                          className="ladder-conn mt-3 w-px flex-1 lg:hidden"
+                        />
                       ) : null}
                     </div>
                     <div className="ladder-body max-w-[26rem] pt-0.5">
@@ -281,9 +300,15 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
                           {e.awardLabel}
                         </p>
                       ) : null}
-                      <h3 className="text-xl leading-snug font-semibold">{m.title}</h3>
+                      <h3 className="text-xl leading-snug font-semibold">
+                        {m.title}
+                      </h3>
                       <p className="mt-1 text-base text-cream/75">{m.org}</p>
-                      {m.detail ? <p className="mt-2 text-base leading-relaxed text-cream/90">{m.detail}</p> : null}
+                      {m.detail ? (
+                        <p className="mt-2 text-base leading-relaxed text-cream/90">
+                          {m.detail}
+                        </p>
+                      ) : null}
                     </div>
                   </li>
                 );

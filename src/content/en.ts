@@ -259,6 +259,7 @@ export const en: Dictionary = {
       },
     ],
     notesLabel: "Engineering notes",
+    noteMore: { open: "See how I solved it", close: "Hide" },
     notesHeading: "How I solve problems.",
     notesIntro:
       "AI is one of my tools, like Snyk or GitHub Advanced Security, not something that does the work for me: I identify the problem, decide what to do, review every change and verify that it works. With it I implement faster. These are real cases.",

@@ -264,6 +264,7 @@ export const es: Dictionary = {
       },
     ],
     notesLabel: "Notas de ingeniería",
+    noteMore: { open: "Ver cómo lo resolví", close: "Ocultar" },
     notesHeading: "Cómo resuelvo problemas.",
     notesIntro:
       "La IA es una de mis herramientas, como Snyk o GitHub Advanced Security, no la que hace el trabajo por mí: identifico el problema, decido qué hacer, reviso cada cambio y compruebo que funcione. Con ella implemento más rápido. Estos son casos reales.",
