@@ -251,6 +251,8 @@ export type EngineeringCopy = {
     link?: { href: string; label: string; external?: boolean };
   }[];
   notesLabel: string;
+  /** Phones: the button that opens a note's solution and check. */
+  noteMore: { open: string; close: string };
   notesHeading: string;
   notesIntro: string;
   noteTerms: { problem: string; solution: string; check: string };
