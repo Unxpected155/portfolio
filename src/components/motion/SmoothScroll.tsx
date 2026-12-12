@@ -21,6 +21,27 @@ export function SmoothScroll() {
     });
     (window as LenisWindow).__lenis = lenis;
 
+    // Mark scrolls the page does on its own (menu links, back to top, "go to
+    // step"), so moments that hold the page (PauseSwap) let them pass.
+    const scrollTo = lenis.scrollTo.bind(lenis);
+    lenis.scrollTo = ((target, options = {}) => {
+      // Lenis also routes wheel input through scrollTo, flagged programmatic: false
+      if (options.programmatic === false) return scrollTo(target, options);
+      document.documentElement.dataset.autoScroll = "";
+      const done = () => {
+        delete document.documentElement.dataset.autoScroll;
+      };
+      scrollTo(target, {
+        ...options,
+        onComplete: (l) => {
+          done();
+          options.onComplete?.(l);
+        },
+      });
+      // a scroll that never completes (interrupted) must not leave the mark
+      window.setTimeout(done, ((options.duration ?? 1.1) + 0.4) * 1000);
+    }) as typeof lenis.scrollTo;
+
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
