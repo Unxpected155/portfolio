@@ -1659,3 +1659,132 @@ html[data-intro="1"] .si-root {
 .si-root[data-phase="lift"] .si-skip {
   opacity: 0;
 }
+
+/* ───────── Conversemos: the FAQ as a chat (ContactChat.tsx) ───────── */
+.cc-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cc-stage {
+    min-height: 100svh;
+    padding-top: 5.5rem;
+  }
+}
+.cc-window {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 40rem);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--color-cream);
+  color: var(--color-navy);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.6);
+}
+/* the thread piles up from the bottom; older messages leave from the top */
+.cc-thread {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cc-thread {
+    height: min(26rem, 48svh);
+  }
+}
+.cc-msg {
+  display: flex;
+}
+.cc-msg p {
+  max-width: 85%;
+  padding: 0.7rem 1rem;
+  border-radius: 1.1rem;
+}
+.cc-msg[data-from="you"] {
+  justify-content: flex-end;
+}
+.cc-msg[data-from="you"] p {
+  background: var(--color-navy);
+  color: var(--color-cream);
+  border-bottom-right-radius: 0.3rem;
+}
+.cc-msg[data-from="me"] p {
+  background: var(--color-sand);
+  border-bottom-left-radius: 0.3rem;
+}
+/* with motion: hidden until their turn, then they rise in */
+@media (prefers-reduced-motion: no-preference) {
+  .cc-msg:not([data-on]) {
+    display: none;
+  }
+  .cc-msg[data-on] p {
+    animation: cc-in 450ms var(--ease-out-expo) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-typing {
+    display: none;
+  }
+}
+@keyframes cc-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.97);
+  }
+}
+.cc-typing p {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+}
+.cc-typing span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-navy) 55%, transparent);
+  animation: cc-dot 1s ease-in-out infinite;
+}
+.cc-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.cc-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes cc-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-0.25rem);
+    opacity: 1;
+  }
+}
+/* the composer: the button is the next message */
+.cc-composer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-navy) 12%, transparent);
+  transition:
+    opacity 450ms var(--ease-out-expo),
+    transform 450ms var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cc-composer:not([data-on]) {
+    opacity: 0.25;
+    transform: translateY(0.5rem);
+    pointer-events: none;
+  }
+}

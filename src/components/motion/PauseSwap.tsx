@@ -73,18 +73,36 @@ export function PauseSwap({
           }
           if (KEYS.has(event.key)) block(event);
         };
+        // Phones: a flick keeps the page gliding after the finger lifts, which no
+        // touch listener can stop. There the page itself is frozen (overflow
+        // hidden on html and body, which also halts the glide); phone
+        // scrollbars float, so nothing shifts.
+        const touch = window.matchMedia("(pointer: coarse)").matches;
+        const freeze = (on: boolean) => {
+          const v = on ? "hidden" : "";
+          document.documentElement.style.overflow = v;
+          document.body.style.overflow = v;
+          document.documentElement.style.touchAction = on ? "none" : "";
+        };
         const release = () => {
           if (!held) return;
           held = false;
           window.clearTimeout(safety);
+          if (touch) freeze(false);
           window.removeEventListener("wheel", block, { capture: true });
           window.removeEventListener("touchmove", block, { capture: true });
           window.removeEventListener("keydown", onKey, { capture: true });
         };
         const hold = () => {
           if (heldOnce) return;
+          const rect = box.getBoundingClientRect();
+          // Only a visitor scrolling by hand is held: not a menu link or "back
+          // to top" passing through, nor a jump that already left the pause.
+          if (document.documentElement.dataset.autoScroll !== undefined) return;
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
           heldOnce = held = true;
-          const top = box.getBoundingClientRect().top + window.scrollY;
+          if (touch) freeze(true);
+          const top = rect.top + window.scrollY;
           const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
           if (lenis) lenis.scrollTo(top, { duration: 0.6, lock: true, force: true });
           else window.scrollTo({ top, behavior: "smooth" });
