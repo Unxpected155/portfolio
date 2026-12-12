@@ -28,8 +28,13 @@ export const es: Dictionary = {
       "Se la enseñé a amigos y familia, y más de uno me dijo:",
     ],
     quote: "«Eso me serviría»",
-    after:
-      "Desde entonces hago lo mismo para otras personas: escucho cómo trabajas, entiendo qué te estorba y construyo una herramienta que funciona a tu manera.",
+    pause: {
+      lead: "Software hecho para",
+      from: "mí.",
+      to: "ti.",
+      close: "A tu manera.",
+      sr: "Primero hice software para mí. Ahora lo hago para ti, a tu manera.",
+    },
   },
   help: {
     label: "Cómo te ayudo",

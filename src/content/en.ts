@@ -28,8 +28,13 @@ export const en: Dictionary = {
       "I showed it to friends and family, and more than one of them told me:",
     ],
     quote: "“I could use that”",
-    after:
-      "Since then I do the same for other people: I listen to how you work, understand what gets in your way, and build a tool that works your way.",
+    pause: {
+      lead: "Software built for",
+      from: "me.",
+      to: "you.",
+      close: "Your way.",
+      sr: "First I built software for myself. Now I build it for you, your way.",
+    },
   },
   help: {
     label: "How I help",
