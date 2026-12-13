@@ -122,7 +122,7 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       </section>
 
       {/* 2 · Lab */}
-      <section id="lab" className="scroll-mt-20 bg-surface py-24 sm:py-32">
+      <section id="lab" className="border-t border-border scroll-mt-20 py-24 sm:py-32">
         <div className="mx-auto max-w-[1200px] px-6">
           <InView>
             <Label>{e.codeLab.label}</Label>
@@ -192,7 +192,7 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       </section>
 
       {/* 4 · Notas de ingeniería */}
-      <section id="notas" className="scroll-mt-20 bg-surface py-16 sm:py-32">
+      <section id="notas" className="border-t border-border scroll-mt-20 py-16 sm:py-32">
         <div className="mx-auto max-w-[1200px] px-6">
           <InView>
             <Label>{e.notesLabel}</Label>
@@ -256,7 +256,7 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       </section>
 
       {/* 5 · Experiencia: a line of light climbs the ladder (LadderJourney) */}
-      <section className="on-navy bg-navy text-cream">
+      <section className="border-t border-border text-cream">
         <div className="mx-auto max-w-[1200px] px-6 pt-24 sm:pt-32 lg:pt-0">
           <LadderJourney
             steps={e.milestones.length - 1}
@@ -327,7 +327,7 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       </section>
 
       {/* 6 · Herramientas */}
-      <section className="bg-surface py-24 sm:py-32">
+      <section className="border-t border-border py-24 sm:py-32">
         <div className="mx-auto max-w-[1200px] px-6">
           <InView>
             <Label>{e.toolsLabel}</Label>
@@ -365,7 +365,7 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       </section>
 
       {/* 7 · Contacto (sin WhatsApp) */}
-      <section className="on-navy bg-navy py-24 text-cream sm:py-32">
+      <section className="border-t border-border py-24 text-cream sm:py-32">
         <InView className="mx-auto max-w-[1200px] px-6">
           <Label onNavy>{e.label}</Label>
           <h2

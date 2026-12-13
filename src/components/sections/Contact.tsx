@@ -23,7 +23,7 @@ export function Contact({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   return (
     <section
       id="contact"
-      className="on-navy scroll-mt-16 bg-navy pt-[var(--space-pause)] pb-[var(--space-tight)] text-cream"
+      className="border-t border-border scroll-mt-16 pt-[var(--space-pause)] pb-[var(--space-tight)] text-cream"
     >
       {/* The invitation alone first, with silence around it; the details come after. */}
       <InView className="mx-auto max-w-[1200px] px-6">

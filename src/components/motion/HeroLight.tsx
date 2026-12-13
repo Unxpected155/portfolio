@@ -56,8 +56,8 @@ uniform float uExposure;
 uniform float uGrain;
 #define PI 3.14159265
 #define TAU 6.28318531
-const vec3 BG = vec3(0.075, 0.071, 0.071);
-const vec3 BLUE = vec3(0.22, 0.2, 0.2);
+const vec3 BG = vec3(0.067, 0.047, 0.051);
+const vec3 BLUE = vec3(0.22, 0.15, 0.16);
 const vec3 VIOLET = vec3(0.478, 0.078, 0.149);
 const vec3 GRANA = vec3(0.773, 0.106, 0.196);
 const vec3 CREAM = vec3(0.98, 0.965, 0.945);

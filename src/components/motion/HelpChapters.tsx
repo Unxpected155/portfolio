@@ -112,7 +112,7 @@ export function HelpChapters({
             return (
               <li key={item.title}>
                 <Step i={i} item={item} on />
-                <div className="mt-6 flex min-h-[22rem] flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-[0_24px_48px_-32px_rgb(0_0_0/0.45)] [&>*]:flex-1">
+                <div className="mt-6 flex min-h-[22rem] flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_24px_48px_-32px_rgb(0_0_0/0.45)] [&>*]:flex-1">
                   <Panel lang={lang} running={live} />
                 </div>
               </li>
@@ -150,7 +150,7 @@ export function HelpChapters({
         <p className="mb-3 text-sm font-semibold text-muted" aria-live="polite">
           {lang === "es" ? `Paso ${active + 1} de 3` : `Step ${active + 1} of 3`}
         </p>
-        <div className="relative h-[30rem] overflow-hidden rounded-2xl border border-border bg-bg shadow-[0_30px_60px_-36px_rgb(0_0_0/0.5)]">
+        <div className="relative h-[30rem] overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_30px_60px_-36px_rgb(0_0_0/0.5)]">
           {PANELS.map((Panel, i) => (
             <div
               key={i}

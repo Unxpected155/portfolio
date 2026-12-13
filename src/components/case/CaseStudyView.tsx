@@ -212,7 +212,7 @@ function OwnerBody({ project, lang, dict }: { project: Project; lang: Lang; dict
   return (
     <>
       {cs.showcase ? (
-        <section className="overflow-x-clip bg-surface py-16 sm:py-24">
+        <section className="border-t border-border overflow-x-clip py-16 sm:py-24">
           <InView className="mx-auto max-w-[1000px] px-6">
             <div className="rv" style={step(0)}>
               <Shots
@@ -225,7 +225,7 @@ function OwnerBody({ project, lang, dict }: { project: Project; lang: Lang; dict
       ) : null}
 
       {c.story ? (
-        <section className="py-24 sm:py-32">
+        <section className="border-t border-border py-24 sm:py-32">
           <div className="mx-auto max-w-[1200px] px-6">
             <Rows items={c.story} />
           </div>
@@ -259,7 +259,7 @@ function OwnerBody({ project, lang, dict }: { project: Project; lang: Lang; dict
         </div>
       </section>
 
-      <section className="on-navy bg-navy py-24 text-cream sm:py-32">
+      <section className="border-t border-border py-24 text-cream sm:py-32">
         <InView className="mx-auto max-w-[1200px] px-6">
           <h2
             className="rv max-w-[18ch] text-[length:var(--text-h1)] leading-[1.06] tracking-[-0.03em] text-cream"
@@ -304,7 +304,7 @@ function TechBody({ project, lang, dict }: { project: Project; lang: Lang; dict:
       </section>
 
       {c.myRole || c.learned ? (
-        <section className="bg-surface py-24 sm:py-32">
+        <section className="border-t border-border py-24 sm:py-32">
           <InView className="mx-auto grid max-w-[1200px] gap-14 px-6 lg:grid-cols-2 lg:gap-16">
             {c.myRole ? (
               <div className="rv" style={step(0)}>
@@ -329,7 +329,7 @@ function TechBody({ project, lang, dict }: { project: Project; lang: Lang; dict:
       ) : null}
 
       {cs.flow === "mediamigo" ? (
-        <section className="py-24 sm:py-32">
+        <section className="border-t border-border py-24 sm:py-32">
           <InView className="mx-auto max-w-[1200px] px-6">
             <Label>{copy.howItWorks}</Label>
             <p className="rv mt-4 max-w-[55ch] text-lg text-muted" style={step(1)}>
@@ -356,7 +356,7 @@ function TechBody({ project, lang, dict }: { project: Project; lang: Lang; dict:
 
       <Gallery project={project} lang={lang} label={copy.gallery} />
 
-      <section className="on-navy bg-navy py-20 text-cream sm:py-24">
+      <section className="border-t border-border py-20 text-cream sm:py-24">
         <InView className="mx-auto flex max-w-[1200px] flex-col gap-8 px-6 lg:flex-row lg:items-center lg:justify-between">
           <p className="rv max-w-[30ch] text-2xl leading-snug text-cream" style={step(0)}>
             {copy.techClose}

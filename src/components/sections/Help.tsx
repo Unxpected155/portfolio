@@ -19,7 +19,7 @@ export function Help({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   return (
     <section
       id="ayuda"
-      className="scroll-mt-20 bg-surface py-24 sm:py-32 lg:pt-0 lg:pb-32"
+      className="border-t border-border scroll-mt-20 py-24 sm:py-32 lg:pt-0 lg:pb-32"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <HelpChapters

@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 /* ---------- Design tokens: identidad Grana (ver DESIGN.md) ----------
-   Un solo tema: oscuro, con tres negros neutros (apenas cálidos), texto crema
-   y el grana como único acento. Sin fondos azules. */
+   Un solo tema: oscuro, en negro vino (negro con un toque mínimo de grana),
+   texto crema y el grana como único acento. Un solo fondo para toda la
+   página: las secciones se separan con espacio y líneas, no con franjas. */
 @theme {
   /* Superficies y texto (los nombres se mantienen para los componentes) */
-  --color-bg: #131212; /* negro base */
-  --color-surface: #1b1a1a; /* negro elevado */
-  --color-surface-2: #242222;
-  --color-border: #2e2b2b;
-  --color-text: #f3f0ec; /* crema */
-  --color-muted: #b0aba5; /* 7.9:1 sobre el negro base */
-  --color-faint: #97928c;
+  --color-bg: #110c0d; /* negro vino */
+  --color-surface: #1a1314; /* vino elevado (tarjetas) */
+  --color-surface-2: #241a1b;
+  --color-border: #2e2324;
+  --color-text: #f4eeea; /* crema */
+  --color-muted: #b3a7a5; /* 8.2:1 sobre el negro vino */
+  --color-faint: #9a8d8b;
 
   /* Firma grana (versión clara para fondo oscuro) */
   --color-accent: #e85856;
   --color-accent-hover: #f07170;
   --color-accent-soft: rgb(232 88 86 / 0.14);
-  --color-on-accent: #131212;
+  --color-on-accent: #110c0d;
 
   /* Colores fijos de marca. "navy" ya no es azul: es el negro elevado de las
      bandas y de los textos oscuros sobre crema (el nombre se conserva). */
-  --color-navy: #1b1a1a;
+  --color-navy: #1a1314;
   --color-cream: #faf6f1;
   --color-sand: #ede3d6;
   --color-grana: #c51b32;
@@ -118,7 +119,7 @@ html {
   :root {
     --color-muted: var(--color-text);
     --color-faint: var(--color-text);
-    --color-border: #6e6862;
+    --color-border: #6e5f5e;
   }
 }
 
@@ -592,7 +593,7 @@ html.booting body {
   display: none;
 }
 body:has([data-hero-night]) .site-header[data-tint]:not([data-solid]):not(:has([data-open="true"])) {
-  background-color: rgb(19 18 18 / 0.72);
+  background-color: rgb(17 12 13 / 0.72);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
 }
@@ -1429,7 +1430,7 @@ html[data-intro="1"] .si-root {
   justify-content: flex-end;
 }
 .cc-msg[data-from="you"] p {
-  background: #2c2828;
+  background: #2a1f20;
   color: var(--color-text);
   border-bottom-right-radius: 0.3rem;
 }
