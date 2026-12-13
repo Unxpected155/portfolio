@@ -206,7 +206,7 @@ export function Shots({ shots, alts }: { shots: { browser?: string; phones: stri
 
 function BrowserFrame({ src, alt }: { src: string; alt: string }) {
   return (
-    <figure className="relative overflow-hidden rounded-xl bg-bg shadow-[0_30px_60px_-30px_rgb(24_37_68/0.45)] ring-1 ring-border">
+    <figure className="relative overflow-hidden rounded-xl bg-bg shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] ring-1 ring-border">
       <div className="flex h-7 items-center gap-1.5 border-b border-border bg-surface px-3 sm:h-8" aria-hidden="true">
         <span className="size-2 rounded-full bg-border" />
         <span className="size-2 rounded-full bg-border" />

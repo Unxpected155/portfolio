@@ -18,14 +18,28 @@ export function HeroHeadline({ children, className }: { children: string; classN
       gsap.set(el, { autoAlpha: 1 });
       return;
     }
-    const split = SplitText.create(el, { type: "lines", mask: "lines", autoSplit: true });
-    gsap.set(el, { autoAlpha: 1 });
-    gsap.from(split.lines, {
-      yPercent: 105,
-      duration: 0.9,
-      ease: "expo.out",
-      stagger: 0.09,
-      delay: 0.1,
+    let played = false;
+    const split = SplitText.create(el, {
+      type: "lines",
+      mask: "lines",
+      autoSplit: true,
+      onSplit(self) {
+        // The masks clip each line; give them room for descenders (the g of "negocio").
+        self.masks.forEach((m) => {
+          (m as HTMLElement).style.paddingBottom = "0.14em";
+          (m as HTMLElement).style.marginBottom = "-0.14em";
+        });
+        gsap.set(el, { autoAlpha: 1 });
+        if (played) return;
+        played = true;
+        return gsap.from(self.lines, {
+          yPercent: 105,
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: 0.09,
+          delay: 0.1,
+        });
+      },
     });
     return () => split.revert();
   });
