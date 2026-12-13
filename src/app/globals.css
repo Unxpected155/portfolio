@@ -953,7 +953,7 @@ html[data-paused] .ladder-stone {
 .work-plane {
   position: absolute;
   left: -6%;
-  bottom: -10%;
+  bottom: -1.25rem; /* ends inside the gap above the story's text */
   width: 78%;
   aspect-ratio: 1; /* square + diagonal clip = the 45° roof */
   background-color: var(--color-surface);

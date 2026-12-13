@@ -93,7 +93,7 @@ function Story({ lang, story }: { lang: Lang; story: WorkStory }) {
         <LiveShots lang={lang} storyKey={story.key} shots={shots} alts={story.alts} />
       </div>
 
-      <div className="max-w-[34rem]">
+      <div className="relative max-w-[34rem]">
         <p className="rv text-base font-semibold text-muted" style={step(1)}>
           {story.meta}
         </p>

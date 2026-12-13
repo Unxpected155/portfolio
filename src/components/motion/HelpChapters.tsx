@@ -112,7 +112,7 @@ export function HelpChapters({
             return (
               <li key={item.title}>
                 <Step i={i} item={item} on />
-                <div className="mt-6 h-[22rem] overflow-hidden rounded-2xl border border-border bg-bg shadow-[0_24px_48px_-32px_rgb(24_37_68/0.45)]">
+                <div className="mt-6 flex min-h-[22rem] flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-[0_24px_48px_-32px_rgb(24_37_68/0.45)] [&>*]:flex-1">
                   <Panel lang={lang} running={live} />
                 </div>
               </li>
@@ -131,18 +131,9 @@ export function HelpChapters({
       <div>
         {head}
         <ol className="relative mt-12">
-          {/* The guide: the progress of the three steps. */}
-          <span
-            aria-hidden="true"
-            className="absolute top-2 bottom-2 left-[1.95rem] w-px bg-border"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute top-2 left-[1.95rem] w-px bg-accent transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{ height: `calc(${(active / 2) * 100}% - 1rem)` }}
-          />
           {steps.map((item, i) => (
             <li key={item.title} className="relative pb-10 last:pb-0">
+              {i < steps.length - 1 ? <Connector lit={active > i} /> : null}
               <button
                 type="button"
                 onClick={() => goTo(i)}
@@ -175,12 +166,32 @@ export function HelpChapters({
   );
 }
 
+/**
+ * The guide between two steps: it starts under one step's diamond and stops
+ * above the next number, so it never crosses a digit. When the step is done
+ * the grana light runs down it from the top, with a soft glow.
+ */
+function Connector({ lit }: { lit: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute top-[6.4rem] bottom-3 left-8 w-[3px] -translate-x-1/2 overflow-hidden rounded-full bg-border"
+    >
+      <span
+        className={`block h-full w-full origin-top rounded-full bg-accent shadow-[0_0_10px_rgb(197_27_50/0.55)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          lit ? "scale-y-100" : "scale-y-0"
+        }`}
+      />
+    </span>
+  );
+}
+
 function Step({ i, item, on }: { i: number; item: HelpStep; on: boolean }) {
   return (
     <div className="grid grid-cols-[4rem_1fr] gap-x-5">
       <div className="flex flex-col items-center">
         <span
-          className={`font-display text-[3.25rem] leading-none font-semibold tracking-[-0.03em] transition-colors duration-300 sm:text-[4rem] ${
+          className={`block w-full text-center font-display text-[3.25rem] leading-none font-semibold tabular-nums transition-colors duration-300 sm:text-[4rem] ${
             on ? "text-text" : "text-muted"
           }`}
         >
@@ -188,7 +199,11 @@ function Step({ i, item, on }: { i: number; item: HelpStep; on: boolean }) {
         </span>
         <span
           aria-hidden="true"
-          className={`relative mt-3 size-3 rotate-45 transition-colors duration-300 ${on ? "bg-accent" : "bg-border"}`}
+          className={`relative mt-3 size-3.5 rotate-45 rounded-[2px] transition-[background-color,box-shadow,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            on
+              ? "scale-110 bg-accent shadow-[0_0_0_5px_rgb(197_27_50/0.14),0_0_14px_rgb(197_27_50/0.5)]"
+              : "bg-border"
+          }`}
         />
       </div>
       <div className="max-w-[30rem] pt-1.5">
