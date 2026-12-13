@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { Signature } from "@/components/ui/Signature";
 
 /**
  * The pause after "Mi historia": "Software hecho para mí." alone on the screen.
@@ -10,7 +9,7 @@ import { Signature } from "@/components/ui/Signature";
  * drops into the gap (squashing as it lands), winds up and rolls into "mí.",
  * which is knocked out of the line (it flies up, turns and falls away); "ti"
  * grows in its place in grana while the stone settles as the full stop. A small flash marks
- * the landing; then "A tu manera." and the signature.
+ * the landing; then "A tu manera."
  *
  * Played, not scrubbed, so a fast scroll never leaves it half-way. The first time
  * it plays, the page holds still until "ti" has landed (Escape lets go). It plays
@@ -221,7 +220,6 @@ export function PauseSwap({
       <p aria-hidden="true" className="ps-after ps-close font-display font-semibold">
         {close}
       </p>
-      <Signature className="ps-after mt-10 h-14 w-auto text-accent sm:h-20" />
     </div>
   );
 }
