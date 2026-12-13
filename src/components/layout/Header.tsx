@@ -10,7 +10,6 @@ import { useViewTransition } from "@/components/motion/TransitionProvider";
 import { Button } from "@/components/ui/Button";
 import { LinkedinIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MotionToggle } from "@/components/ui/MotionToggle";
 import type { Dictionary, Lang } from "@/content/types";
 import { site, whatsappHref } from "@/lib/site";
@@ -234,7 +233,6 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               {dict.nav.otherLang}
             </a>
             <MotionToggle lang={lang} className="hidden sm:inline-flex" />
-            <ThemeToggle lang={lang} className="hidden sm:inline-flex" />
 
             <div className="header-cta hidden lg:block" data-visible={ctaVisible}>
               <Button href={wa} external={waExternal} className="min-h-12 px-5 py-3">
@@ -315,7 +313,6 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               >
                 {dict.nav.otherLang}
               </a>
-              <ThemeToggle lang={lang} />
               <MotionToggle lang={lang} />
             </div>
             <div className="flex items-center gap-2">

@@ -6,7 +6,7 @@ export const es: Dictionary = {
     story: "Mi historia",
     help: "Cómo te ayudo",
     work: "Proyectos",
-    contact: "Conversemos",
+    contact: "Hablemos",
     otherLang: "English",
     tech: "Perfil técnico",
   },
@@ -14,7 +14,7 @@ export const es: Dictionary = {
     headline: "Software hecho a la medida de tu negocio.",
     subhead:
       "Escucho cómo trabajas hoy, construyo la solución que necesitas y te acompaño cuando empiezas a usarla.",
-    cta: "Conversemos por WhatsApp",
+    cta: "Hablemos",
     secondary: "Ver lo que he construido",
     reassurance: "La primera conversación es sin costo.",
     proof: "Clientes en Costa Rica, España y Estados Unidos",
@@ -98,9 +98,9 @@ export const es: Dictionary = {
     ],
   },
   contact: {
-    heading: "Conversemos.",
+    heading: "Hablemos.",
     body: "Cuéntame qué te quita tiempo en tu trabajo. Lo vemos juntos y te digo cómo lo resolvería.",
-    cta: "Conversemos por WhatsApp",
+    cta: "Hablemos",
     response: "Te respondo en menos de 24 horas.",
     emailPrompt: "¿Prefieres correo?",
     faq: [
@@ -127,7 +127,7 @@ export const es: Dictionary = {
     facts: [
       "Más de 1,000 vulnerabilidades corregidas",
       "Dos premios en ExpoCenfo",
-      "Inglés profesional (B2+)",
+      "Inglés profesional",
     ],
     codeLab: {
       label: "Lab",
@@ -325,7 +325,7 @@ export const es: Dictionary = {
         detail: "Un MVP para iOS entregado de punta a punta y validado con el cliente en inglés.",
       },
       { year: "2023", title: "3.er lugar en ExpoCenfo con QuitSmoke", org: "Universidad Cenfotec", award: true },
-      { year: "2021", title: "Curso intensivo de inglés", org: "INTENSA", detail: "Hoy trabajo en inglés (B2+)." },
+      { year: "2021", title: "Curso intensivo de inglés", org: "INTENSA", detail: "Hoy trabajo en inglés." },
     ],
     jobs: [
       {
@@ -352,7 +352,7 @@ export const es: Dictionary = {
     },
     languages: {
       label: "Idiomas",
-      value: "Español nativo · Inglés profesional (B2+) · Portugués (A2)",
+      value: "Español · Inglés",
     },
     toolsLabel: "Herramientas",
     toolsHeading: "Con lo que trabajo.",
@@ -418,7 +418,7 @@ export const es: Dictionary = {
     learned: "Lo que aprendí",
     ctaHeading: "¿Tu negocio necesita algo así?",
     ctaBody: "Cuéntame qué te quita tiempo o qué te gustaría que tus clientes pudieran hacer. Lo vemos juntos.",
-    ctaButton: "Conversemos por WhatsApp",
+    ctaButton: "Hablemos",
     techClose: "¿Quieres saber más de este proyecto o de cómo trabajo?",
     writeMe: "Escríbeme",
   },

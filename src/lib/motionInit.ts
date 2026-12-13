@@ -1,8 +1,8 @@
 /** Head scripts shared with the server layout, so this must not be a client module. */
 export const THEME_KEY = "theme";
 
-/** Runs before first paint (inlined in <head>) so the page never flashes the wrong theme. */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}document.documentElement.dataset.js="1"})();`;
+/** Runs before first paint: the site has one theme (dark); this only marks that JS runs. */
+export const themeInitScript = `(function(){var d=document.documentElement;d.dataset.theme="dark";d.dataset.js="1";try{localStorage.removeItem("${THEME_KEY}")}catch(e){}})();`;
 
 export const MOTION_KEY = "motion-paused";
 

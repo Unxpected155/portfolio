@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 /* ---------- Design tokens: identidad Grana (ver DESIGN.md) ----------
-   Claro es el tema por defecto; el oscuro (grafito azulado) se activa con
-   html[data-theme="dark"], que fija un script antes de pintar la página. */
+   Un solo tema: oscuro, con tres negros neutros (apenas cálidos), texto crema
+   y el grana como único acento. Sin fondos azules. */
 @theme {
   /* Superficies y texto (los nombres se mantienen para los componentes) */
-  --color-bg: #faf6f1; /* crema */
-  --color-surface: #ede3d6; /* arena */
-  --color-surface-2: #e4d8c8;
-  --color-border: #d9cebf;
-  --color-text: #182544; /* azul noche */
-  --color-muted: #4a5470; /* 7.0:1 sobre crema */
-  --color-faint: #4a5470;
+  --color-bg: #131212; /* negro base */
+  --color-surface: #1b1a1a; /* negro elevado */
+  --color-surface-2: #242222;
+  --color-border: #2e2b2b;
+  --color-text: #f3f0ec; /* crema */
+  --color-muted: #b0aba5; /* 7.9:1 sobre el negro base */
+  --color-faint: #97928c;
 
-  /* Firma grana */
-  --color-accent: #c51b32;
-  --color-accent-hover: #a0172b;
-  --color-accent-soft: rgb(197 27 50 / 0.1);
-  --color-on-accent: #faf6f1;
+  /* Firma grana (versión clara para fondo oscuro) */
+  --color-accent: #e85856;
+  --color-accent-hover: #f07170;
+  --color-accent-soft: rgb(232 88 86 / 0.14);
+  --color-on-accent: #131212;
 
-  /* Colores fijos de marca (no cambian con el tema) */
-  --color-navy: #182544;
+  /* Colores fijos de marca. "navy" ya no es azul: es el negro elevado de las
+     bandas y de los textos oscuros sobre crema (el nombre se conserva). */
+  --color-navy: #1b1a1a;
   --color-cream: #faf6f1;
   --color-sand: #ede3d6;
   --color-grana: #c51b32;
@@ -50,18 +51,7 @@
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
 }
 
-html[data-theme="dark"] {
-  --color-bg: #13161c; /* grafito azulado */
-  --color-surface: #1e2229;
-  --color-surface-2: #272c35;
-  --color-border: #2e3440;
-  --color-text: #faf6f1;
-  --color-muted: #bbb7b0;
-  --color-faint: #9f9b94;
-  --color-accent: #e85856; /* grana claro */
-  --color-accent-hover: #f07170;
-  --color-accent-soft: rgb(232 88 86 / 0.14);
-  --color-on-accent: #13161c;
+html {
   color-scheme: dark;
 }
 
@@ -75,19 +65,15 @@ html[data-theme="dark"] {
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
   }
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body), system-ui, sans-serif;
     font-size: 1.125rem; /* 18 px: texto base de la marca */
-    line-height: 1.65;
+    line-height: 1.7; /* texto claro sobre oscuro necesita más aire */
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-  html[data-theme="dark"] body {
-    line-height: 1.7; /* texto claro sobre oscuro necesita más aire */
   }
   h1,
   h2,
@@ -132,10 +118,7 @@ html[data-theme="dark"] {
   :root {
     --color-muted: var(--color-text);
     --color-faint: var(--color-text);
-    --color-border: #8a7f70;
-  }
-  html[data-theme="dark"] {
-    --color-border: #6b7280;
+    --color-border: #6e6862;
   }
 }
 
@@ -588,7 +571,7 @@ html.booting body {
 
 /* ───────── Night hero: the first screen on azul noche, over the curtains of light ───────── */
 .hero-night {
-  background-color: var(--color-navy);
+  background-color: var(--color-bg);
   color: var(--color-cream);
   --color-text: var(--color-cream);
   --color-muted: rgb(250 246 241 / 0.78);
@@ -1411,9 +1394,12 @@ html[data-intro="1"] .si-root {
   width: min(100%, 40rem);
   overflow: hidden;
   border-radius: 1.25rem;
-  background: var(--color-cream);
-  color: var(--color-navy);
-  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.6);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow:
+    0 40px 80px -40px rgb(0 0 0 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+  outline: 1px solid var(--color-border);
 }
 /* the thread piles up from the bottom; older messages leave from the top */
 .cc-thread {
@@ -1443,12 +1429,13 @@ html[data-intro="1"] .si-root {
   justify-content: flex-end;
 }
 .cc-msg[data-from="you"] p {
-  background: var(--color-navy);
-  color: var(--color-cream);
+  background: #2c2828;
+  color: var(--color-text);
   border-bottom-right-radius: 0.3rem;
 }
 .cc-msg[data-from="me"] p {
-  background: var(--color-sand);
+  background: var(--color-bg);
+  outline: 1px solid var(--color-border);
   border-bottom-left-radius: 0.3rem;
 }
 /* with motion: hidden until their turn, then they rise in */
@@ -1480,7 +1467,7 @@ html[data-intro="1"] .si-root {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 9999px;
-  background: color-mix(in oklab, var(--color-navy) 55%, transparent);
+  background: var(--color-muted);
   animation: cc-dot 1s ease-in-out infinite;
 }
 .cc-typing span:nth-child(2) {
@@ -1508,7 +1495,7 @@ html[data-intro="1"] .si-root {
   align-items: center;
   gap: 0.75rem 1.25rem;
   padding: 1rem 1.25rem 1.25rem;
-  border-top: 1px solid color-mix(in oklab, var(--color-navy) 12%, transparent);
+  border-top: 1px solid var(--color-border);
   transition:
     opacity 450ms var(--ease-out-expo),
     transform 450ms var(--ease-out-expo);

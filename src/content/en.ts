@@ -14,7 +14,7 @@ export const en: Dictionary = {
     headline: "Software built around your business.",
     subhead:
       "I listen to how you work today, build the solution you need, and stay with you as you start using it.",
-    cta: "Let's talk on WhatsApp",
+    cta: "Let's talk",
     secondary: "See what I've built",
     reassurance: "The first conversation is free.",
     proof: "Clients in Costa Rica, Spain and the United States",
@@ -100,7 +100,7 @@ export const en: Dictionary = {
   contact: {
     heading: "Let's talk.",
     body: "Tell me what eats up your time at work. We'll look at it together and I'll tell you how I'd solve it.",
-    cta: "Let's talk on WhatsApp",
+    cta: "Let's talk",
     response: "I reply within 24 hours.",
     emailPrompt: "Prefer email?",
     faq: [
@@ -124,7 +124,7 @@ export const en: Dictionary = {
       "I fix vulnerabilities in enterprise applications using security scanning and AI, and help CI/CD pipelines stop insecure builds before production. My background is full-stack in Node.js, TypeScript and Java, so I understand the code I review and explain every finding in terms a team can act on.",
     cv: "Download CV",
     cvNote: "PDF · 1 page",
-    facts: ["1,000+ vulnerabilities fixed", "Two ExpoCenfo awards", "Professional English (B2+)"],
+    facts: ["1,000+ vulnerabilities fixed", "Two ExpoCenfo awards", "Professional English"],
     codeLab: {
       label: "Lab",
       heading: "Vulnerable and fixed, in code.",
@@ -316,7 +316,7 @@ export const en: Dictionary = {
         detail: "An iOS MVP delivered end to end and validated with the client in English.",
       },
       { year: "2023", title: "3rd place at ExpoCenfo with QuitSmoke", org: "Universidad Cenfotec", award: true },
-      { year: "2021", title: "Intensive English course", org: "INTENSA", detail: "I now work in English (B2+)." },
+      { year: "2021", title: "Intensive English course", org: "INTENSA", detail: "I now work in English." },
     ],
     jobs: [
       {
@@ -341,7 +341,7 @@ export const en: Dictionary = {
         "Intensive English Course · INTENSA · 2021",
       ],
     },
-    languages: { label: "Languages", value: "Spanish (native) · English (B2+, professional) · Portuguese (A2)" },
+    languages: { label: "Languages", value: "Spanish · English" },
     toolsLabel: "Tools",
     toolsHeading: "What I work with.",
     tools: [
@@ -402,7 +402,7 @@ export const en: Dictionary = {
     learned: "What I learned",
     ctaHeading: "Does your business need something like this?",
     ctaBody: "Tell me what takes up your time or what you'd like your clients to be able to do. We'll look at it together.",
-    ctaButton: "Let's talk on WhatsApp",
+    ctaButton: "Let's talk",
     techClose: "Want to know more about this project or how I work?",
     writeMe: "Email me",
   },
