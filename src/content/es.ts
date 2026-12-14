@@ -401,9 +401,9 @@ export const es: Dictionary = {
     rights: "Todos los derechos reservados.",
   },
   meta: {
-    title: "Gabriel Porras — Ingeniero de Software · Seguridad de Aplicaciones",
+    title: "Gabriel Porras · Páginas web y software en Costa Rica",
     description:
-      "Ingeniero de software enfocado en seguridad de aplicaciones (AppSec). Construyo y aseguro productos de punta a punta, con foco en calidad y rendimiento.",
+      "Páginas web que Google encuentra, sistemas a la medida y automatizaciones con IA para negocios en Costa Rica. La primera conversación es gratis.",
   },
   a11y: {
     skipToContent: "Saltar al contenido",

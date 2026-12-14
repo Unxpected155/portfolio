@@ -36,9 +36,9 @@ export type AutomationServiceCopy = {
 
 export const automationService: Record<Lang, AutomationServiceCopy> = {
   es: {
-    metaTitle: "Automatizaciones con IA para tu negocio en Costa Rica · Gabriel Porras",
+    metaTitle: "Automatizaciones con IA para negocios en Costa Rica",
     metaDescription:
-      "Un asistente que responde las preguntas de siempre por WhatsApp y tareas que se hacen solas: recordatorios, pedidos, avisos y resúmenes. Costos claros desde el inicio.",
+      "Un asistente que responde por WhatsApp y tareas que se hacen solas: recordatorios, pedidos, avisos y resúmenes. Costos claros desde el inicio.",
     label: "Servicios · Automatizaciones con IA",
     title: "Automatizaciones con IA para tu negocio",
     pain: "«Pierdo horas en tareas que se repiten.»",
@@ -150,9 +150,9 @@ export const automationService: Record<Lang, AutomationServiceCopy> = {
     },
   },
   en: {
-    metaTitle: "AI automations for your business in Costa Rica · Gabriel Porras",
+    metaTitle: "AI automations for businesses in Costa Rica",
     metaDescription:
-      "An assistant that answers the usual questions on WhatsApp, and tasks that run on their own: reminders, orders, notices and summaries. Clear costs from the start.",
+      "An assistant that answers on WhatsApp and tasks that run on their own: reminders, orders, notices and summaries. Clear costs from the start.",
     label: "Services · AI automations",
     title: "AI automations for your business",
     pain: "«I lose hours on tasks that repeat.»",

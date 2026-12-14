@@ -22,12 +22,12 @@ export function About({ dict }: { dict: Dictionary }) {
             <span aria-hidden="true" className="size-2 rotate-45 bg-accent" />
             {about.label}
           </p>
-          <h2
+          <h1
             className="rv mt-4 max-w-[12ch] text-[length:var(--text-h1)] leading-[1.06] tracking-[-0.03em]"
             style={step(1)}
           >
             {about.heading}
-          </h2>
+          </h1>
         </InView>
 
         <div className="max-w-[36rem]">

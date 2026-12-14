@@ -385,9 +385,9 @@ export const en: Dictionary = {
     rights: "All rights reserved.",
   },
   meta: {
-    title: "Gabriel Porras — Software Engineer · Application Security",
+    title: "Gabriel Porras · Websites and software in Costa Rica",
     description:
-      "Software engineer focused on application security (AppSec). I build and secure products end to end, with a focus on quality and performance.",
+      "Websites that Google finds, custom systems and AI automations for businesses in Costa Rica. The first conversation is free.",
   },
   a11y: {
     skipToContent: "Skip to content",

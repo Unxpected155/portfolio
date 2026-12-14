@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
+import { historiaMeta } from "@/content/seo";
 import { notFound } from "next/navigation";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
@@ -15,11 +17,11 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  const dict = getDictionary((isLang(lang) ? lang : "es") as Lang);
+  const meta = historiaMeta[isLang(lang) ? lang : "es"];
   return {
-    title: `${dict.about.label} · Gabriel Porras`,
-    description: dict.about.before[0],
-    alternates: { languages: { es: "/es/historia", en: "/en/historia" } },
+    title: meta.title,
+    description: meta.description,
+    alternates: alternatesFor(isLang(lang) ? lang : "es", "/historia"),
   };
 }
 

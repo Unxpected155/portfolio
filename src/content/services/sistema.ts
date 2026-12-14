@@ -31,9 +31,9 @@ export type SystemServiceCopy = {
 
 export const systemService: Record<Lang, SystemServiceCopy> = {
   es: {
-    metaTitle: "Sistema a la medida para tu negocio en Costa Rica · Gabriel Porras",
+    metaTitle: "Sistema a la medida para negocios en Costa Rica",
     metaDescription:
-      "Pedidos, inventario, citas o clientes en un solo lugar, hecho a la forma en que trabajas y usable desde el celular. Empieza con un diagnóstico con precio y fecha cerrados.",
+      "Pedidos, inventario, citas o clientes en un solo lugar, a la forma en que trabajas y desde el celular. Empieza con un diagnóstico de precio y fecha cerrados.",
     label: "Servicios · Sistema a la medida",
     title: "Sistema a la medida de tu negocio",
     pain: "«Llevo todo en Excel, cuadernos o WhatsApp.»",
@@ -134,9 +134,9 @@ export const systemService: Record<Lang, SystemServiceCopy> = {
     },
   },
   en: {
-    metaTitle: "A custom system for your business in Costa Rica · Gabriel Porras",
+    metaTitle: "Custom systems for businesses in Costa Rica",
     metaDescription:
-      "Orders, inventory, appointments or customers in one place, built around how you work and usable from your phone. It starts with an assessment with a fixed price and date.",
+      "Orders, inventory, appointments or customers in one place, built around how you work, on your phone. It starts with an assessment at a fixed price and date.",
     label: "Services · A custom system",
     title: "A system built around your business",
     pain: "«I run everything on spreadsheets, notebooks or WhatsApp.»",

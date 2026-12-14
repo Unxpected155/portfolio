@@ -12,6 +12,7 @@ import { TransitionProvider } from "@/components/motion/TransitionProvider";
 import { RouteFrame } from "@/components/motion/RouteFrame";
 import { getDictionary, isLang, locales } from "@/content/dictionaries";
 import type { Lang } from "@/content/types";
+import { SITE_URL } from "@/lib/seo";
 
 // Titulares: Figtree (la misma letra del logotipo). Texto: Atkinson Hyperlegible Next.
 const figtree = Figtree({
@@ -40,11 +41,19 @@ export async function generateMetadata({
   const { lang } = await params;
   const dict = getDictionary(isLang(lang) ? lang : "es");
   return {
+    metadataBase: new URL(SITE_URL),
     title: dict.meta.title,
     description: dict.meta.description,
-    alternates: {
-      languages: { es: "/es", en: "/en" },
+    applicationName: "Gabriel Porras",
+    authors: [{ name: "Gabriel Porras", url: SITE_URL }],
+    openGraph: {
+      type: "website",
+      siteName: "Gabriel Porras",
+      locale: lang === "en" ? "en_US" : "es_CR",
+      alternateLocale: lang === "en" ? ["es_CR"] : ["en_US"],
     },
+    twitter: { card: "summary_large_image" },
+    formatDetection: { telephone: false },
   };
 }
 

@@ -1,0 +1,5 @@
+# The share images are saved without an extension; tell browsers and social apps they are PNG.
+/es/opengraph-image
+  Content-Type: image/png
+/en/opengraph-image
+  Content-Type: image/png

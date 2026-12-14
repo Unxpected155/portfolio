@@ -16,13 +16,13 @@ const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 function Label({ children, onNavy = false }: { children: ReactNode; onNavy?: boolean }) {
   return (
-    <p
-      className={`rv flex items-center gap-3 text-base font-semibold ${onNavy ? "text-cream/80" : "text-muted"}`}
+    <h2
+      className={`rv flex items-center gap-3 text-base font-semibold [font-family:var(--font-body)] ${onNavy ? "text-cream/80" : "text-muted"}`}
       style={step(0)}
     >
       <span aria-hidden="true" className={`size-2 rotate-45 ${onNavy ? "bg-grana-light" : "bg-accent"}`} />
       {children}
-    </p>
+    </h2>
   );
 }
 
@@ -136,7 +136,8 @@ function RepoLink({ href, label }: { href: string; label: string }) {
 }
 
 /** Editorial rows: a short title on the left, the text on the right. */
-function Rows({ items }: { items: { title: string; body: string }[] }) {
+function Rows({ items, level = 3 }: { items: { title: string; body: string }[]; level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   return (
     <InView as="ol" className="mt-12 border-t border-border">
       {items.map((item, i) => (
@@ -145,12 +146,12 @@ function Rows({ items }: { items: { title: string; body: string }[] }) {
           className="rv grid gap-3 border-b border-border py-8 lg:grid-cols-[4fr_8fr] lg:gap-12 lg:py-10"
           style={step(i)}
         >
-          <h3 className="flex items-baseline gap-4 text-2xl leading-tight tracking-[-0.015em]">
+          <H className="flex items-baseline gap-4 text-2xl leading-tight tracking-[-0.015em]">
             <span aria-hidden="true" className="font-display text-xl text-accent">
               {String(i + 1).padStart(2, "0")}
             </span>
             {item.title}
-          </h3>
+          </H>
           <p className="max-w-[60ch] text-lg text-muted text-pretty">{item.body}</p>
         </li>
       ))}
@@ -227,7 +228,7 @@ function OwnerBody({ project, lang, dict }: { project: Project; lang: Lang; dict
       {c.story ? (
         <section className="border-t border-border py-24 sm:py-32">
           <div className="mx-auto max-w-[1200px] px-6">
-            <Rows items={c.story} />
+            <Rows items={c.story} level={2} />
           </div>
         </section>
       ) : null}
@@ -238,10 +239,10 @@ function OwnerBody({ project, lang, dict }: { project: Project; lang: Lang; dict
         <div className="mx-auto max-w-[1200px] px-6">
           <details className="group rounded-lg border border-border">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-              <span className="flex items-center gap-3">
+              <h2 className="flex items-center gap-3 text-lg font-semibold [font-family:var(--font-body)]">
                 <span aria-hidden="true" className="size-2 rotate-45 bg-accent" />
                 {copy.techDetails}
-              </span>
+              </h2>
               <span
                 aria-hidden="true"
                 className="text-2xl leading-none text-muted transition-transform duration-200 group-open:rotate-45"
