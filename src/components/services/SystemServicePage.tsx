@@ -25,7 +25,7 @@ import { whatsappHref } from "@/lib/site";
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 const ICONS = [Package, Boxes, CalendarDays, Users, Wallet];
 
-function H2({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function H2({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <h2 className={`rv text-[length:var(--text-h1)] leading-[1.06] tracking-[-0.03em] ${className}`} style={step(0)}>
       {children}
@@ -34,7 +34,7 @@ function H2({ children, className = "" }: { children: ReactNode; className?: str
 }
 
 /** Numbered list with the care-plan entrance (hairline, numeral that fills grana, words). */
-function Numbered({ items, terms }: { items: { title: string; body: string }[]; terms: string }) {
+export function Numbered({ items, terms }: { items: { title: string; body: string }[]; terms: string }) {
   return (
     <InView className="care-list" threshold={0.25}>
       <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2">

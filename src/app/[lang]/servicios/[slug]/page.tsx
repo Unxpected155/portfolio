@@ -11,6 +11,8 @@ import { WebServicePage } from "@/components/services/WebServicePage";
 import { webService } from "@/content/services/pagina-web";
 import { SystemServicePage } from "@/components/services/SystemServicePage";
 import { systemService } from "@/content/services/sistema";
+import { AutomationServicePage } from "@/components/services/AutomationServicePage";
+import { automationService } from "@/content/services/automatizaciones";
 
 const SITE_URL = "https://gabrielporrasdev.com";
 
@@ -35,6 +37,14 @@ export async function generateMetadata({
   const { lang, slug } = await params;
   const found = find(lang, slug);
   if (!found) return {};
+  if (slug === "automatizaciones-ia") {
+    const c = automationService[found.lang];
+    return {
+      title: c.metaTitle,
+      description: c.metaDescription,
+      alternates: { languages: { es: "/es/servicios/automatizaciones-ia", en: "/en/servicios/automatizaciones-ia" } },
+    };
+  }
   if (slug === "sistema-a-la-medida") {
     const c = systemService[found.lang];
     return {
@@ -71,6 +81,49 @@ export default async function ServicePage({
   if (!found) notFound();
   const { dict, item } = found;
   const wa = whatsappHref(found.lang);
+
+  if (slug === "automatizaciones-ia") {
+    const c = automationService[found.lang];
+    const jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: c.title,
+        description: c.metaDescription,
+        serviceType: c.title,
+        areaServed: { "@type": "Country", name: "Costa Rica" },
+        url: `${SITE_URL}/${found.lang}/servicios/automatizaciones-ia`,
+        provider: { "@type": "Person", name: dict.name, url: `${SITE_URL}/${found.lang}` },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: c.packages.heading,
+          itemListElement: c.packages.items.map((pk) => ({
+            "@type": "Offer",
+            name: `${c.title} · ${pk.name}`,
+            description: pk.features.join(" "),
+          })),
+        },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: c.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ];
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        <AutomationServicePage lang={found.lang} c={c} back={dict.services.back} />
+      </>
+    );
+  }
 
   if (slug === "sistema-a-la-medida") {
     const c = systemService[found.lang];
