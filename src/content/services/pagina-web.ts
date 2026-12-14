@@ -10,13 +10,16 @@ export type WebServiceCopy = {
   lead: string;
   reassurance: string;
   contrast: { heading: string; body: string };
-  get: { heading: string; items: { title: string; body: string }[]; optionalLabel: string; optional: { title: string; body: string }[] };
+  /** The four promises; animation B lights each one as its part appears in the phone. */
+  get: { heading: string; pillars: { title: string; body: string }[]; optionalLabel: string; optional: { title: string; body: string }[] };
+  /** The example business used by both animations (illustrative, not a client). */
+  demo: { query: string; business: string; tagline: string; domain: string; cta: string; message: string; found: string; care: string; result: string; replay: string };
   proof: {
     heading: string;
     alli: { meta: string; name: string; body: string; link: string };
     dkolor: { meta: string; name: string; body: string; link: string };
   };
-  steps: { heading: string; items: { title: string; body: string }[]; capacity: string };
+  steps: { heading: string; items: string[]; capacity: string };
   faq: { heading: string; items: { q: string; a: string }[] };
   close: { heading: string; body: string; response: string };
 };
@@ -33,18 +36,27 @@ export const webService: Record<Lang, WebServiceCopy> = {
     reassurance: "La primera conversación es gratis y sin compromiso. Antes de empezar te doy un precio cerrado.",
     contrast: {
       heading: "¿Qué aparece hoy cuando alguien busca lo que haces?",
-      body: "Si la respuesta es nada, o el negocio de otro, ese cliente ya se fue. Una página propia hace que te encuentren a ti, vean tu trabajo y te escriban en un toque.",
+      body: "Así se ve cuando la respuesta eres tú.",
+    },
+    demo: {
+      query: "pastelería en Heredia",
+      business: "Tu negocio",
+      tagline: "Pasteles por encargo en Heredia",
+      domain: "tunegocio.com",
+      cta: "Escríbenos por WhatsApp",
+      message: "Hola, vi tu página. ¿Me hacen un pastel para el sábado?",
+      found: "Aparece en búsquedas",
+      care: "En línea · segura · con respaldo",
+      result: "Pasteles por encargo, entregas en Heredia. Escríbenos y cotiza en minutos.",
+      replay: "Ver de nuevo",
     },
     get: {
       heading: "Lo que recibes",
-      items: [
-        { title: "Tu estilo, no una plantilla.", body: "Diseñada para tu negocio y pensada primero para el celular." },
+      pillars: [
+        { title: "Te encuentran en internet.", body: "La dejo preparada para que Google entienda qué haces y dónde estás." },
         { title: "Te escriben en un toque.", body: "Un botón directo a tu WhatsApp, con el mensaje ya escrito." },
-        { title: "Google te encuentra.", body: "La dejo preparada para que Google entienda qué haces y dónde estás." },
-        { title: "Tu nombre en internet.", body: "Tu dominio (tunegocio.com) y un correo con ese dominio, a tu nombre." },
-        { title: "Los textos, escritos por mí.", body: "Si no los tienes, no importa: me cuentas tu negocio en una conversación y yo los escribo." },
-        { title: "15 días de ajustes sin costo.", body: "Si después de la entrega algo no funciona como esperabas, lo ajustamos sin cobrarte." },
-        { title: "Primer mes de cuidado incluido.", body: "Tu página en línea, segura, con respaldos y cambios pequeños. Luego decides si lo mantienes." },
+        { title: "Es tuya, con tu nombre.", body: "Tu dominio y tu correo, a tu nombre, con tu estilo." },
+        { title: "Yo me encargo de todo.", body: "Escribo los textos, ajusto lo que haga falta por 15 días sin costo y el primer mes de cuidado va incluido." },
       ],
       optionalLabel: "Si lo quieres",
       optional: [
@@ -70,12 +82,7 @@ export const webService: Record<Lang, WebServiceCopy> = {
     },
     steps: {
       heading: "Así trabajamos",
-      items: [
-        { title: "Me cuentas tu negocio.", body: "Qué haces, a quién le vendes y qué quieres que haga tu cliente al ver tu página." },
-        { title: "Te doy precio y fecha.", body: "Un precio cerrado y una fecha de entrega, antes de empezar." },
-        { title: "La construyo contigo.", body: "Te muestro avances y la ajustamos juntos." },
-        { title: "Te la entrego y te acompaño.", body: "Te enseño a usarla y sigo disponible." },
-      ],
+      items: ["Me cuentas tu negocio.", "Te doy precio y fecha.", "La construyo contigo.", "Te la entrego y te acompaño."],
       capacity: "Tomo pocos proyectos a la vez para dedicarle a cada uno el tiempo que necesita.",
     },
     faq: {
@@ -109,18 +116,27 @@ export const webService: Record<Lang, WebServiceCopy> = {
     reassurance: "The first conversation is free, with no commitment. Before we start, I give you a fixed price.",
     contrast: {
       heading: "What shows up today when someone searches for what you do?",
-      body: "If the answer is nothing, or someone else's business, that customer is already gone. A site of your own means they find you, see your work and message you in one tap.",
+      body: "This is what it looks like when the answer is you.",
+    },
+    demo: {
+      query: "bakery in Heredia",
+      business: "Your business",
+      tagline: "Custom cakes in Heredia",
+      domain: "yourbusiness.com",
+      cta: "Message us on WhatsApp",
+      message: "Hi, I saw your site. Could you make a cake for Saturday?",
+      found: "Shows up in searches",
+      care: "Online · secure · backed up",
+      result: "Custom cakes, delivered around Heredia. Message us for a quote in minutes.",
+      replay: "Watch again",
     },
     get: {
       heading: "What you get",
-      items: [
-        { title: "Your style, not a template.", body: "Designed for your business, phone first." },
+      pillars: [
+        { title: "People find you online.", body: "I set it up so Google understands what you do and where you are." },
         { title: "They message you in one tap.", body: "A button straight to your WhatsApp, with the message already written." },
-        { title: "Google can find you.", body: "I set it up so Google understands what you do and where you are." },
-        { title: "Your name online.", body: "Your domain (yourbusiness.com) and an email on it, in your name." },
-        { title: "I write the copy.", body: "No texts yet? No problem: you tell me about your business in one conversation and I write them." },
-        { title: "15 days of free adjustments.", body: "If something doesn't work the way you expected after launch, we fix it at no charge." },
-        { title: "First month of care included.", body: "Your site online, secure, backed up, with small changes. Then you decide whether to keep it." },
+        { title: "It's yours, in your name.", body: "Your domain and email in your name, in your own style." },
+        { title: "I take care of everything.", body: "I write the copy, adjust anything you need for 15 days at no charge, and the first month of care is included." },
       ],
       optionalLabel: "If you want it",
       optional: [
@@ -146,12 +162,7 @@ export const webService: Record<Lang, WebServiceCopy> = {
     },
     steps: {
       heading: "How we work",
-      items: [
-        { title: "You tell me about your business.", body: "What you do, who you sell to and what you want customers to do when they see your site." },
-        { title: "I give you a price and a date.", body: "A fixed price and a delivery date, before we start." },
-        { title: "I build it with you.", body: "I show you progress and we adjust it together." },
-        { title: "I hand it over and stay with you.", body: "I teach you how to use it and stay available." },
-      ],
+      items: ["You tell me about your business.", "I give you a price and a date.", "I build it with you.", "I hand it over and stay with you."],
       capacity: "I take on a few projects at a time, so each one gets the time it needs.",
     },
     faq: {

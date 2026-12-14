@@ -5,6 +5,7 @@ import { InView } from "@/components/motion/InView";
 import { InviteHeading } from "@/components/motion/InviteHeading";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { BeforeAfter, ScrollingSite } from "@/components/motion/WorkLive";
+import { BuildPhone, SearchDemo } from "@/components/services/WebDemo";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import type { Lang } from "@/content/types";
@@ -75,43 +76,40 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
         </div>
       </section>
 
-      {/* 2 · The contrast: what a customer finds today */}
-      <section className="border-t border-border py-[var(--space-section)]">
-        <InView className="mx-auto max-w-[1200px] px-6">
-          <h2
-            className="rv max-w-[20ch] text-[length:var(--text-h1)] leading-[1.08] tracking-[-0.03em]"
-            style={step(0)}
-          >
-            {c.contrast.heading}
-          </h2>
-          <p className="rv mt-6 max-w-[52ch] text-base text-muted sm:text-lg" style={step(1)}>
-            {c.contrast.body}
-          </p>
-        </InView>
+      {/* 2 · The contrast, shown: someone searches, finds the business and writes */}
+      <section className="border-t border-border pt-[var(--space-tight)] pb-[calc(var(--space-tight)+2rem)]">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <InView>
+            <h2
+              className="rv max-w-[22ch] text-[length:var(--text-h1)] leading-[1.08] tracking-[-0.03em]"
+              style={step(0)}
+            >
+              {c.contrast.heading}
+            </h2>
+            <p className="rv mt-4 text-base text-muted sm:text-lg" style={step(1)}>
+              {c.contrast.body}
+            </p>
+          </InView>
+          <div className="mt-10 sm:mt-12">
+            <SearchDemo d={c.demo} />
+          </div>
+        </div>
       </section>
 
-      {/* 3 · What you get, as outcomes; the options below a quiet rule */}
-      <section className="border-t border-border py-[var(--space-section)]">
+      {/* 3 · What you get: the four promises build the phone, one by one */}
+      <section className="border-t border-border pt-[var(--space-tight)] pb-[var(--space-tight)]">
         <div className="mx-auto max-w-[1200px] px-6">
           <InView>
             <H2>{c.get.heading}</H2>
           </InView>
-          <InView as="ul" className="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-            {c.get.items.map((item, i) => (
-              <li key={item.title} className="rv flex gap-4" style={step(i)}>
-                <span aria-hidden="true" className="mt-[0.55em] size-2 flex-none rotate-45 bg-accent" />
-                <span>
-                  <span className="block text-lg font-semibold text-text">{item.title}</span>
-                  <span className="mt-1 block text-base text-muted">{item.body}</span>
-                </span>
-              </li>
-            ))}
-          </InView>
-          <InView className="mt-14 border-t border-border pt-10">
+          <div className="mt-8 lg:mt-0">
+            <BuildPhone d={c.demo} pillars={c.get.pillars} />
+          </div>
+          <InView className="mt-12 border-t border-border pt-8">
             <p className="rv text-sm font-semibold tracking-[0.08em] text-muted uppercase" style={step(0)}>
               {c.get.optionalLabel}
             </p>
-            <ul className="mt-6 grid gap-6 lg:grid-cols-3">
+            <ul className="mt-5 grid gap-5 lg:grid-cols-3">
               {c.get.optional.map((item, i) => (
                 <li key={item.title} className="rv flex gap-3" style={step(i + 1)}>
                   <Plus className="mt-1 size-4 flex-none text-accent" aria-hidden="true" />
@@ -127,7 +125,7 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
       </section>
 
       {/* 4 · Proof: real clients, live */}
-      <section className="border-t border-border py-[var(--space-section)]">
+      <section className="border-t border-border py-[var(--space-tight)]">
         <div className="mx-auto max-w-[1200px] px-6">
           <InView>
             <H2>{c.proof.heading}</H2>
@@ -179,26 +177,25 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
         </div>
       </section>
 
-      {/* 5 · How we work */}
-      <section className="border-t border-border py-[var(--space-section)]">
+      {/* 5 · How we work, in one line */}
+      <section className="border-t border-border py-[var(--space-tight)]">
         <div className="mx-auto max-w-[1200px] px-6">
           <InView>
             <H2>{c.steps.heading}</H2>
           </InView>
-          <InView as="ol" className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <InView as="ol" className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {c.steps.items.map((item, i) => (
-              <li key={item.title} className="rv" style={step(i)}>
+              <li key={item} className="rv" style={step(i)}>
                 <span className="text-sm font-semibold tabular-nums text-muted" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="mt-3 block h-px w-full bg-border" aria-hidden="true" />
-                <span className="mt-5 block text-lg font-semibold text-text">{item.title}</span>
-                <span className="mt-2 block text-base text-muted">{item.body}</span>
+                <span className="mt-4 block text-lg font-semibold text-text">{item}</span>
               </li>
             ))}
           </InView>
           <InView>
-            <p className="rv mt-12 flex max-w-[52ch] gap-3 text-base text-muted" style={step(0)}>
+            <p className="rv mt-10 flex max-w-[52ch] gap-3 text-base text-muted" style={step(0)}>
               <span aria-hidden="true" className="mt-[0.55em] size-2 flex-none rotate-45 bg-accent" />
               {c.steps.capacity}
             </p>
@@ -207,7 +204,7 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
       </section>
 
       {/* 6 · Questions */}
-      <section className="border-t border-border py-[var(--space-section)]">
+      <section className="border-t border-border py-[var(--space-tight)]">
         <div className="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-[4fr_8fr] lg:gap-16">
           <InView className="lg:sticky lg:top-32 lg:self-start">
             <H2>{c.faq.heading}</H2>
