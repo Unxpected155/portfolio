@@ -1696,3 +1696,18 @@ html[data-js] .in-view-scope[data-inview] .invite-glow {
   html[data-js] .in-view-scope .invite-stone { opacity: 1; transform: rotate(45deg); }
   html[data-js] .in-view-scope .invite-glow { opacity: 0.25; }
 }
+
+/* Header entrance (option B): logo, links, ES · EN and the menu arrive one after another,
+   a short rise and fade, just after the hero headline starts. Plays once: the header
+   lives in the layout, so client navigation does not replay it. */
+html[data-js] .nav-enter {
+  animation: nav-enter 600ms var(--ease-out-expo) both;
+  animation-delay: calc(450ms + var(--n, 0) * 60ms);
+}
+@keyframes nav-enter {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] .nav-enter { animation: none; }
+}

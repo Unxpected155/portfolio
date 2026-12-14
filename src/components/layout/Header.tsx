@@ -15,6 +15,9 @@ import type { Dictionary, Lang } from "@/content/types";
 import { site, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
+/** Position in the header's entrance stagger (see `.nav-enter` in globals.css). */
+const navStep = (i: number) => ({ "--n": i }) as React.CSSProperties;
+
 type LenisLike = {
   start: () => void;
   stop: () => void;
@@ -253,7 +256,8 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className="inline-flex min-h-12 items-center"
+            className="nav-enter inline-flex min-h-12 items-center"
+            style={navStep(0)}
             aria-label={dict.name}
           >
             <Logo className="h-5 sm:h-6" title={dict.name} />
@@ -262,8 +266,8 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
           <div className="header-links hidden items-center gap-1 xl:flex" data-collapsed={collapsed} inert={collapsed}>
             <nav aria-label={lang === "es" ? "Principal" : "Main"}>
               <ul className="flex items-center">
-                {nav.map((item) => (
-                  <li key={item.id}>
+                {nav.map((item, i) => (
+                  <li key={item.id} className="nav-enter" style={navStep(i + 1)}>
                     {item.href.startsWith("/") && !item.href.includes("#") ? (
                       <Link href={item.href} aria-current={item.current ? "page" : undefined} className={linkClass(item.current)}>
                         {item.label}
@@ -282,12 +286,16 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
                 ))}
               </ul>
             </nav>
-            <span aria-hidden="true" className="mx-2 h-5 w-px bg-border" />
-            {langSwitch()}
-            <MotionToggle lang={lang} className="inline-flex" />
+            <span aria-hidden="true" className="nav-enter mx-2 h-5 w-px bg-border" style={navStep(nav.length + 1)} />
+            <span className="nav-enter" style={navStep(nav.length + 1)}>
+              {langSwitch()}
+            </span>
+            <span className="nav-enter" style={navStep(nav.length + 2)}>
+              <MotionToggle lang={lang} className="inline-flex" />
+            </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="nav-enter flex items-center gap-2 sm:gap-3" style={navStep(nav.length + 3)}>
             <div className="header-cta hidden lg:block" data-visible={ctaVisible}>
               <Button href={wa} external={waExternal} className="min-h-11 px-5 py-2.5">
                 {dict.nav.contact}
