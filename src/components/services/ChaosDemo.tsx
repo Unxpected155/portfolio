@@ -52,8 +52,8 @@ export function ChaosDemo({ c }: { c: Chaos }) {
     if (!started || still) return;
     const t = [
       window.setTimeout(() => setPhase(0), 0),
-      window.setTimeout(() => setPhase(1), 3400), // pulled together, after time to read the "before"
-      window.setTimeout(() => setPhase(2), 4100), // the app appears
+      window.setTimeout(() => setPhase(1), 2000), // pulled together, after time to read the "before"
+      window.setTimeout(() => setPhase(2), 2700), // the app appears
     ];
     return () => t.forEach(clearTimeout);
   }, [started, still, run]);
