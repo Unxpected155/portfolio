@@ -7,6 +7,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { getDictionary, isLang, locales } from "@/content/dictionaries";
 import type { Lang } from "@/content/types";
 import { whatsappHref } from "@/lib/site";
+import { SITE_URL, alternatesFor } from "@/lib/seo";
 import { WebServicePage } from "@/components/services/WebServicePage";
 import { webService } from "@/content/services/pagina-web";
 import { SystemServicePage } from "@/components/services/SystemServicePage";
@@ -14,7 +15,6 @@ import { systemService } from "@/content/services/sistema";
 import { AutomationServicePage } from "@/components/services/AutomationServicePage";
 import { automationService } from "@/content/services/automatizaciones";
 
-const SITE_URL = "https://gabrielporrasdev.com";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) =>
@@ -42,7 +42,7 @@ export async function generateMetadata({
     return {
       title: c.metaTitle,
       description: c.metaDescription,
-      alternates: { languages: { es: "/es/servicios/automatizaciones-ia", en: "/en/servicios/automatizaciones-ia" } },
+      alternates: alternatesFor(found.lang, "/servicios/automatizaciones-ia"),
     };
   }
   if (slug === "sistema-a-la-medida") {
@@ -50,7 +50,7 @@ export async function generateMetadata({
     return {
       title: c.metaTitle,
       description: c.metaDescription,
-      alternates: { languages: { es: "/es/servicios/sistema-a-la-medida", en: "/en/servicios/sistema-a-la-medida" } },
+      alternates: alternatesFor(found.lang, "/servicios/sistema-a-la-medida"),
     };
   }
   if (slug === "pagina-web") {
@@ -58,7 +58,7 @@ export async function generateMetadata({
     return {
       title: c.metaTitle,
       description: c.metaDescription,
-      alternates: { languages: { es: "/es/servicios/pagina-web", en: "/en/servicios/pagina-web" } },
+      alternates: alternatesFor(found.lang, "/servicios/pagina-web"),
     };
   }
   return {

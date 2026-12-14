@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Engineering } from "@/components/sections/Engineering";
 import { getDictionary, isLang, locales } from "@/content/dictionaries";
@@ -18,7 +19,7 @@ export async function generateMetadata({
   return {
     title: dict.engineering.metaTitle,
     description: dict.engineering.metaDescription,
-    alternates: { languages: { es: "/es/ingenieria", en: "/en/ingenieria" } },
+    alternates: alternatesFor(isLang(lang) ? lang : "es", "/ingenieria"),
   };
 }
 

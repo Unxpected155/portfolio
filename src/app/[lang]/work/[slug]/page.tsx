@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { CaseStudyView } from "@/components/case/CaseStudyView";
 import { getDictionary, isLang, locales } from "@/content/dictionaries";
@@ -24,8 +25,9 @@ export async function generateMetadata({
   if (!project) return {};
   const t = project.i18n[typedLang];
   return {
-    title: `${project.name} — ${t.tagline}`,
+    title: `${project.name} · ${t.tagline}`,
     description: project.caseStudy?.i18n[typedLang].summary,
+    alternates: alternatesFor(typedLang, `/work/${slug}`),
   };
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternatesFor } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
@@ -19,7 +20,7 @@ export async function generateMetadata({
   return {
     title: `${dict.about.label} · Gabriel Porras`,
     description: dict.about.before[0],
-    alternates: { languages: { es: "/es/historia", en: "/en/historia" } },
+    alternates: alternatesFor(isLang(lang) ? lang : "es", "/historia"),
   };
 }
 

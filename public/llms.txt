@@ -1,0 +1,27 @@
+# Gabriel Porras
+
+> Gabriel Porras Brenes es ingeniero de software en San José, Costa Rica. Hace páginas web, sistemas a la medida y automatizaciones con inteligencia artificial para negocios en Costa Rica, en español o inglés. La primera conversación es gratis y el precio se da cerrado antes de empezar; no publica precios.
+
+Trabaja con dueños de negocio que no son técnicos. Atiende por WhatsApp (+506 7205 2488) y por correo (hola@gabrielporrasdev.com). Responde en menos de 24 horas. Construye con apoyo de inteligencia artificial como herramienta: él identifica el problema, decide la solución y verifica el resultado.
+
+## Servicios
+
+- [Página web para tu negocio](https://gabrielporrasdev.com/es/servicios/pagina-web): para negocios que nadie encuentra en internet. Dos paquetes: Esencial (una página con todo) y Completa (hasta 5 páginas, panel para cambiar fotos y precios, ficha de Google Maps). Ambos incluyen diseño propio pensado para celular, botón a WhatsApp, preparación para Google, dominio y correo a nombre del cliente, textos escritos por él, 15 días de ajustes sin costo y el primer mes de cuidado. Dos idiomas sin costo extra. Extras: citas en línea, menú o catálogo, más reseñas en Google.
+- [Sistema a la medida](https://gabrielporrasdev.com/es/servicios/sistema-a-la-medida): para negocios que llevan todo en Excel, cuadernos o WhatsApp. Pedidos, inventario, citas, clientes o finanzas en un solo lugar, usable desde el celular. Empieza con un diagnóstico pagado que se descuenta del proyecto si el cliente sigue; se construye por fases.
+- [Automatizaciones con IA](https://gabrielporrasdev.com/es/servicios/automatizaciones-ia): para negocios que pierden horas en tareas repetidas. Dos paquetes: Respuestas automáticas (un asistente en WhatsApp que responde preguntas frecuentes, agenda citas y pasa a una persona cuando hace falta) y Tareas que se hacen solas (recordatorios, pedidos guardados en una hoja, avisos de pago, resúmenes). Los costos de uso de WhatsApp para empresas y del servicio de IA los paga el cliente y se explican antes de empezar.
+- Plan mensual de cuidado (opcional, en los tres servicios): sitio o sistema en línea, seguro y con respaldos; aviso y solución si algo falla; reporte mensual; hasta 3 cambios pequeños al mes. Se cancela cuando el cliente quiera, sin multa, y el sitio, el dominio y los datos siguen siendo del cliente.
+
+## Clientes y proyectos
+
+- [Portafolio de Alli, diseñadora gráfica en Costa Rica](https://allidisgraf.com): sitio que ella misma actualiza; su primer reel, preparado con Gabriel, llegó a 1,278 vistas.
+- [D'Kolor Painting](https://gabrielporrasdev.com/es/work/dkolor): empresa familiar de pintura en Jacksonville, Estados Unidos; sitio bilingüe con antes y después y presupuesto por WhatsApp.
+- [App de finanzas del hogar](https://gabrielporrasdev.com/es/work/finanzas): sistema propio en uso diario; entrada con passkeys, datos aislados por espacio, análisis de seguridad en cada cambio.
+- [MediAmigo](https://gabrielporrasdev.com/es/work/mediamigo): recordatorios para adultos mayores con OpenAI, Twilio y un ESP32; proyecto en equipo de 3, tercer lugar en ExpoCenfo 2025.
+
+## Más
+
+- [Mi historia](https://gabrielporrasdev.com/es/historia)
+- [Perfil técnico, CV y proyectos de ingeniería](https://gabrielporrasdev.com/es/ingenieria)
+- [English version](https://gabrielporrasdev.com/en)
+- [LinkedIn](https://www.linkedin.com/in/gabriel-porras-brenes)
+- [GitHub](https://github.com/Unxpected155)
