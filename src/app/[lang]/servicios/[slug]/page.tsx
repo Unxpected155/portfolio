@@ -7,6 +7,10 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { getDictionary, isLang, locales } from "@/content/dictionaries";
 import type { Lang } from "@/content/types";
 import { whatsappHref } from "@/lib/site";
+import { WebServicePage } from "@/components/services/WebServicePage";
+import { webService } from "@/content/services/pagina-web";
+
+const SITE_URL = "https://gabrielporrasdev.com";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) =>
@@ -29,6 +33,14 @@ export async function generateMetadata({
   const { lang, slug } = await params;
   const found = find(lang, slug);
   if (!found) return {};
+  if (slug === "pagina-web") {
+    const c = webService[found.lang];
+    return {
+      title: c.metaTitle,
+      description: c.metaDescription,
+      alternates: { languages: { es: "/es/servicios/pagina-web", en: "/en/servicios/pagina-web" } },
+    };
+  }
   return {
     title: `${found.item.title} · Gabriel Porras`,
     description: found.item.body,
@@ -49,6 +61,41 @@ export default async function ServicePage({
   if (!found) notFound();
   const { dict, item } = found;
   const wa = whatsappHref(found.lang);
+
+  if (slug === "pagina-web") {
+    const c = webService[found.lang];
+    // Structured data for Google and AI answers: the service and its questions.
+    const jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: c.title,
+        description: c.metaDescription,
+        serviceType: c.title,
+        areaServed: { "@type": "Country", name: "Costa Rica" },
+        url: `${SITE_URL}/${found.lang}/servicios/pagina-web`,
+        provider: { "@type": "Person", name: dict.name, url: `${SITE_URL}/${found.lang}` },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: c.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ];
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        <WebServicePage lang={found.lang} c={c} back={dict.services.back} />
+      </>
+    );
+  }
 
   return (
     <section className="flex min-h-svh items-center pt-24 pb-16 sm:pt-28">

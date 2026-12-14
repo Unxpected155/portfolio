@@ -1711,3 +1711,14 @@ html[data-js] .nav-enter {
 @media (prefers-reduced-motion: reduce) {
   html[data-js] .nav-enter { animation: none; }
 }
+
+/* Service FAQ: no native marker; the answer slides open. */
+.faq summary::-webkit-details-marker { display: none; }
+.faq[open] > p { animation: faq-open 400ms var(--ease-out-expo) both; }
+@keyframes faq-open {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq[open] > p { animation: none; }
+}
