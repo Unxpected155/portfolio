@@ -39,6 +39,13 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   const [ctasInView, setCtasInView] = useState(() => (pathname === `/${lang}` ? 1 : 0));
   const { navigate } = useViewTransition();
   const overlayRef = useRef<HTMLDivElement>(null);
+  // Where the menu grows from and folds back into: the centre of the button that opened it.
+  const originRef = useRef({ x: 0, y: 0 });
+  const toggleMenu = (event: React.MouseEvent<HTMLElement>) => {
+    const r = event.currentTarget.getBoundingClientRect();
+    originRef.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    setOpen((value) => !value);
+  };
 
   const otherLang: Lang = lang === "es" ? "en" : "es";
   const otherPath = pathname.replace(/^\/(es|en)(?=\/|$)/, `/${otherLang}`);
@@ -130,7 +137,8 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Menu: opens downward from the header and closes the same way (450 ms in, 250 ms out).
+  // Menu: a circle of night grows out of the button that opened it and folds back into
+  // it on close (one shape transforming, never a cut). The links rise in after it.
   useGSAP(
     () => {
       const overlay = overlayRef.current;
@@ -139,27 +147,34 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (reduced) {
-        gsap.set(overlay, { autoAlpha: open ? 1 : 0, clipPath: "none" });
-        gsap.set(items, { autoAlpha: 1, y: 0 });
+        gsap.to(overlay, { autoAlpha: open ? 1 : 0, clipPath: "none", duration: 0.2 });
+        gsap.set(items, { autoAlpha: 1, y: 0, filter: "none" });
         return;
       }
+      const { x, y } = originRef.current;
+      const ox = x || window.innerWidth - 40;
+      const oy = y || 40;
+      const radius = Math.hypot(Math.max(ox, window.innerWidth - ox), Math.max(oy, window.innerHeight - oy));
+      gsap.killTweensOf([overlay, items]);
       if (open) {
         gsap.set(overlay, { autoAlpha: 1 });
         gsap.fromTo(
           overlay,
-          { clipPath: "inset(0 0 100% 0)" },
-          { clipPath: "inset(0 0 0% 0)", duration: 0.45, ease: "expo.out" },
+          { clipPath: `circle(0px at ${ox}px ${oy}px)` },
+          { clipPath: `circle(${radius}px at ${ox}px ${oy}px)`, duration: 0.9, ease: "expo.inOut" },
         );
         gsap.fromTo(
           items,
-          { autoAlpha: 0, y: 16 },
-          { autoAlpha: 1, y: 0, duration: 0.45, ease: "expo.out", stagger: 0.06, delay: 0.08 },
+          { autoAlpha: 0, y: 28, filter: "blur(6px)" },
+          { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out", stagger: 0.06, delay: 0.38 },
         );
       } else {
+        gsap.to(items, { autoAlpha: 0, y: -12, filter: "blur(4px)", duration: 0.3, ease: "power2.in", stagger: 0.03 });
         gsap.to(overlay, {
-          clipPath: "inset(0 0 100% 0)",
-          duration: 0.25,
-          ease: "power2.in",
+          clipPath: `circle(0px at ${ox}px ${oy}px)`,
+          duration: 0.7,
+          ease: "expo.inOut",
+          delay: 0.12,
           onComplete: () => gsap.set(overlay, { autoAlpha: 0 }),
         });
       }
@@ -281,7 +296,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
 
             <button
               type="button"
-              onClick={() => setOpen((value) => !value)}
+              onClick={toggleMenu}
               aria-expanded={open}
               aria-controls="site-menu"
               className="inline-flex min-h-12 cursor-pointer items-center gap-3 pl-2 xl:hidden"
@@ -299,7 +314,7 @@ export function Header({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       {/* Wide screens: the links gathered into a narrow vertical pill in the middle of the right edge, in the page margin. */}
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={toggleMenu}
         aria-expanded={open}
         aria-controls="site-menu"
         data-shown={collapsed || open}

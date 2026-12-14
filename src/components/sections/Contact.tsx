@@ -4,6 +4,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { ContactChat } from "@/components/motion/ContactChat";
+import { InviteHeading } from "@/components/motion/InviteHeading";
 import type { Dictionary, Lang } from "@/content/types";
 import { site, whatsappHref } from "@/lib/site";
 
@@ -26,13 +27,11 @@ export function Contact({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       className="border-t border-border scroll-mt-16 pt-[var(--space-pause)] pb-[var(--space-tight)] text-cream"
     >
       {/* The invitation alone first, with silence around it; the details come after. */}
-      <InView className="mx-auto max-w-[1200px] px-6">
-        <h2
-          className="rv text-[length:var(--text-invite)] leading-[0.95] tracking-[-0.045em]"
-          style={step(0)}
-        >
-          {contact.heading}
-        </h2>
+      <InView className="mx-auto max-w-[1200px] px-6" threshold={0.5}>
+        <InviteHeading
+          text={contact.heading}
+          className="text-[length:var(--text-invite)] leading-[0.95] tracking-[-0.045em]"
+        />
       </InView>
       <div className="mx-auto mt-10 max-w-[1200px] px-6 sm:mt-12">
         <InView className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">

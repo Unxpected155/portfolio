@@ -1590,3 +1590,86 @@ html[data-intro="1"] .si-root {
   .header-links[data-collapsed="true"] { transform: none; filter: none; }
   .menu-pill { transform: translate(0, -50%); }
 }
+
+/* ───────── "Hablemos." entrance: letters rise, the stone lands as the full stop ───────── */
+.invite {
+  position: relative;
+  isolation: isolate;
+}
+.invite-mask {
+  display: inline-block;
+  /* room for the descenders and the stone's drop, without moving the layout */
+  padding: 0.12em 0.08em 0.12em 0;
+  margin: -0.12em -0.08em -0.12em 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.invite-char {
+  display: inline-block;
+  will-change: transform;
+}
+.invite-stone {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin-left: 0.07em;
+  background: var(--color-grana);
+  transform: rotate(45deg);
+  transform-origin: 50% 100%;
+}
+.invite-glow {
+  position: absolute;
+  z-index: -1;
+  left: -10%;
+  top: -40%;
+  width: 90%;
+  height: 180%;
+  background: radial-gradient(closest-side, rgb(197 27 50 / 0.32), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-js] .in-view-scope:not([data-inview]) .invite-char {
+  transform: translateY(110%) rotate(4deg);
+}
+html[data-js] .in-view-scope:not([data-inview]) .invite-stone {
+  opacity: 0;
+}
+html[data-js] .in-view-scope[data-inview] .invite-char {
+  animation: invite-rise 1000ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--c) * 45ms);
+}
+html[data-js] .in-view-scope[data-inview] .invite-stone {
+  animation: invite-stone 900ms both;
+  animation-delay: calc(var(--c) * 45ms + 380ms);
+}
+html[data-js] .in-view-scope[data-inview] .invite-glow {
+  animation: invite-glow 1800ms ease-out both;
+  animation-delay: calc(8 * 45ms + 560ms);
+}
+@keyframes invite-rise {
+  from { transform: translateY(110%) rotate(4deg); }
+  to { transform: translateY(0) rotate(0deg); }
+}
+@keyframes invite-stone {
+  0% { opacity: 0; transform: translateY(-1.1em) rotate(45deg); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  8% { opacity: 1; }
+  55% { transform: translateY(0) rotate(45deg) scale(1.25, 0.7); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  75% { transform: translateY(-0.06em) rotate(45deg) scale(0.95, 1.05); }
+  100% { opacity: 1; transform: translateY(0) rotate(45deg) scale(1); }
+}
+@keyframes invite-glow {
+  0% { opacity: 0; transform: scale(0.7); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] .in-view-scope .invite-char,
+  html[data-js] .in-view-scope .invite-stone,
+  html[data-js] .in-view-scope .invite-glow {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
+  html[data-js] .in-view-scope .invite-stone { transform: rotate(45deg); }
+  html[data-js] .in-view-scope .invite-glow { opacity: 0; }
+}
