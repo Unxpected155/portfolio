@@ -375,19 +375,39 @@ export const es: Dictionary = {
     },
     toolsLabel: "Herramientas",
     toolsHeading: "Con lo que trabajo.",
+    toolsIntro: "Por dónde pasa un cambio, de la primera línea de código hasta que alguien lo usa. La seguridad va en medio, no al final.",
     tools: [
       {
-        title: "Seguridad de aplicaciones",
-        items: "Snyk (SAST, SCA, contenedores) · Apiiro · SonarQube · GitHub Advanced Security · Spring Security · JWT · TLS",
-        accent: true,
+        verb: "Escribo",
+        caption: "La lógica y las pantallas.",
+        items: ["TypeScript", "JavaScript", "Node.js", "Java", "Spring Boot", "React", "Next.js", "SQL"],
       },
-      { title: "DevOps", items: "Security gates en CI/CD · Docker · Kubernetes · Git y GitHub · Grafana" },
-      { title: "APIs", items: "REST · GraphQL · OpenAPI 3.x · Políticas de autenticación · Límites de peticiones" },
       {
-        title: "Lenguajes y frameworks",
-        items: "TypeScript · JavaScript · Node.js · Java · Spring Boot · React · Next.js · SQL",
+        verb: "Guardo",
+        caption: "Los datos del negocio.",
+        items: ["PostgreSQL", "SQL Server", "MySQL", "Oracle", "MongoDB", "Firebase"],
       },
-      { title: "Bases de datos", items: "PostgreSQL · SQL Server · MySQL · Oracle · MongoDB · Firebase" },
+      {
+        verb: "Conecto",
+        caption: "Cómo se hablan los sistemas.",
+        items: ["REST", "GraphQL", "OpenAPI 3.x", "Políticas de autenticación", "Límites de peticiones"],
+      },
+      {
+        verb: "Reviso seguridad",
+        caption: "Antes de que llegue a producción.",
+        items: ["Snyk (SAST, SCA, contenedores)", "Apiiro", "SonarQube", "GitHub Advanced Security", "Spring Security", "JWT", "TLS"],
+        gate: "Pasa la revisión",
+      },
+      {
+        verb: "Entrego",
+        caption: "Empaquetado y desplegado.",
+        items: ["Security gates en CI/CD", "Git y GitHub", "Docker", "Kubernetes"],
+      },
+      {
+        verb: "Vigilo",
+        caption: "Qué pasa cuando ya está en uso.",
+        items: ["Grafana"],
+      },
     ],
     contactHeading: "Hablemos de ingeniería.",
     contactBody:

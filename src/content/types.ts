@@ -290,7 +290,9 @@ export type EngineeringCopy = {
   languages: { label: string; value: string };
   toolsLabel: string;
   toolsHeading: string;
-  tools: { title: string; items: string; accent?: boolean }[];
+  toolsIntro: string;
+  /** "El camino de un cambio": the stages a change goes through, in order. */
+  tools: { verb: string; caption: string; items: string[]; gate?: string }[];
   contactHeading: string;
   contactBody: string;
   contactEmail: string;

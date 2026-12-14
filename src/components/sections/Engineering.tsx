@@ -6,6 +6,7 @@ import { CodeLab } from "@/components/sections/CodeLab";
 import { MethodCore } from "@/components/motion/MethodCore";
 import { NoteMore } from "@/components/ui/NoteMore";
 import { LadderJourney } from "@/components/motion/LadderJourney";
+import { ChangePath } from "@/components/motion/ChangePath";
 import { Button } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import type { Dictionary, Lang } from "@/content/types";
@@ -333,34 +334,14 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             <Label>{e.toolsLabel}</Label>
             <Heading>{e.toolsHeading}</Heading>
           </InView>
-          <dl className="mt-14 border-t border-text/20">
-            {e.tools.map((group, i) => (
-              <InView
-                key={group.title}
-                threshold={0.2}
-                className="grid gap-2 border-b border-text/20 py-6 lg:grid-cols-[4fr_8fr] lg:gap-12"
-              >
-                <dt
-                  className="rv flex items-center gap-3 text-lg font-semibold"
-                  style={step(0)}
-                >
-                  {group.accent ? (
-                    <span
-                      aria-hidden="true"
-                      className="size-2 rotate-45 bg-accent"
-                    />
-                  ) : null}
-                  {group.title}
-                </dt>
-                <dd
-                  className="rv text-lg leading-relaxed text-muted"
-                  style={step(Math.min(i, 1))}
-                >
-                  {group.items}
-                </dd>
-              </InView>
-            ))}
-          </dl>
+          <InView>
+            <p className="rv mt-6 max-w-[40rem] text-lg leading-relaxed text-muted" style={step(2)}>
+              {e.toolsIntro}
+            </p>
+          </InView>
+          <div className="mt-16 sm:mt-20">
+            <ChangePath stages={e.tools} />
+          </div>
         </div>
       </section>
 
