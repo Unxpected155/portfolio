@@ -91,7 +91,7 @@ export const en: Dictionary = {
         key: "alli",
         name: "Alli's portfolio",
         meta: "Graphic designer · Costa Rica",
-        body: "Alli was starting her design business and had nowhere to show her work. We built allidisgraf.com in her own style, and she updates it herself. With that in place she opened her social accounts, and today she shares her work so more clients can find her.",
+        body: "Alli was starting her design business and had nowhere to show her work. We built allidisgraf.com in her own style, and she updates it herself. With that in place she opened her social accounts, and her first reel, which we made together, reached 1,278 views.",
         link: { href: "https://allidisgraf.com", label: "Visit allidisgraf.com", external: true },
         alts: [
           "Home page of Alli's portfolio on a computer: her name in large type over watercolor stains",

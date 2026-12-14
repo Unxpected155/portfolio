@@ -91,7 +91,7 @@ export const es: Dictionary = {
         key: "alli",
         name: "El portafolio de Alli",
         meta: "Diseñadora gráfica · Costa Rica",
-        body: "Alli empezaba su emprendimiento de diseño y no tenía dónde mostrar su trabajo. Construimos allidisgraf.com con su estilo, y ella misma lo actualiza. Con esa base abrió sus redes y hoy comparte su trabajo para que más clientes la encuentren.",
+        body: "Alli empezaba su emprendimiento de diseño y no tenía dónde mostrar su trabajo. Construimos allidisgraf.com con su estilo, y ella misma lo actualiza. Con esa base abrió sus redes, y su primer reel, que preparamos juntos, llegó a 1,278 vistas.",
         link: { href: "https://allidisgraf.com", label: "Ver allidisgraf.com", external: true },
         alts: [
           "Página de inicio del portafolio de Alli en computadora: su nombre grande sobre manchas de acuarela",
