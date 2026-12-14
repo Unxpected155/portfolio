@@ -93,6 +93,10 @@ export const en: Dictionary = {
         meta: "Graphic designer · Costa Rica",
         body: "Alli was starting her design business and had nowhere to show her work. We built allidisgraf.com in her own style, and she updates it herself. With that in place she opened her social accounts, and her first reel, which we made together, reached 1,278 views.",
         link: { href: "https://allidisgraf.com", label: "Visit allidisgraf.com", external: true },
+        testimonial: {
+          quote: "Gabriel listens, gets involved and makes sure the result truly represents each client. Seeing my finished site motivated me to take my project more seriously.",
+          author: "Alli · Graphic designer",
+        },
         alts: [
           "Home page of Alli's portfolio on a computer: her name in large type over watercolor stains",
           "The same portfolio on a phone, with buttons to see her projects and message her",

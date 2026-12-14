@@ -93,6 +93,10 @@ export const es: Dictionary = {
         meta: "Diseñadora gráfica · Costa Rica",
         body: "Alli empezaba su emprendimiento de diseño y no tenía dónde mostrar su trabajo. Construimos allidisgraf.com con su estilo, y ella misma lo actualiza. Con esa base abrió sus redes, y su primer reel, que preparamos juntos, llegó a 1,278 vistas.",
         link: { href: "https://allidisgraf.com", label: "Ver allidisgraf.com", external: true },
+        testimonial: {
+          quote: "Gabriel escucha, se involucra y busca que el resultado realmente represente a cada cliente. Ver mi página terminada me motivó a tomar mi proyecto más en serio.",
+          author: "Alli · Diseñadora gráfica",
+        },
         alts: [
           "Página de inicio del portafolio de Alli en computadora: su nombre grande sobre manchas de acuarela",
           "El mismo portafolio en el celular, con los botones para ver proyectos y escribirle",

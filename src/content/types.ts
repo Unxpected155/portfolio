@@ -69,6 +69,8 @@ export type WorkStory = {
   meta: string;
   body: string;
   link?: { href: string; label: string; external?: boolean };
+  /** The client's own words, only with their approval. */
+  testimonial?: { quote: string; author: string };
   /** Alt text for the screenshots, in order: browser, then phones. */
   alts: string[];
 };

@@ -26,7 +26,7 @@ export type WebServiceCopy = {
   care: { heading: string; lead: string; items: { title: string; body: string }[]; terms: string };
   proof: {
     heading: string;
-    alli: { meta: string; name: string; body: string; link: string };
+    alli: { meta: string; name: string; body: string; link: string; testimonial: { quote: string; author: string } };
     dkolor: { meta: string; name: string; body: string; link: string };
   };
   steps: { heading: string; items: string[]; capacity: string };
@@ -116,6 +116,10 @@ export const webService: Record<Lang, WebServiceCopy> = {
         name: "El portafolio de Alli",
         body: "Alli empezaba su emprendimiento de diseño y no tenía dónde mostrar su trabajo. Le hice su portafolio, allidisgraf.com, con su estilo, y ella misma lo actualiza. Con esa base abrió sus redes, y su primer reel, que preparamos juntos, llegó a 1,278 vistas.",
         link: "Ver allidisgraf.com",
+        testimonial: {
+          quote: "No solo se enfocó en que todo se viera bonito, sino en que cada elemento tuviera un propósito y transmitiera lo que quería comunicar. Recomiendo su trabajo por su creatividad, compromiso y dedicación.",
+          author: "Alli · Diseñadora gráfica",
+        },
       },
       dkolor: {
         meta: "Pintura y remodelación · Jacksonville, Estados Unidos",
@@ -230,6 +234,10 @@ export const webService: Record<Lang, WebServiceCopy> = {
         name: "Alli's portfolio",
         body: "Alli was starting her design business and had nowhere to show her work. I built her portfolio, allidisgraf.com, in her own style, and she updates it herself. With that in place she opened her social accounts, and her first reel, which we made together, reached 1,278 views.",
         link: "Visit allidisgraf.com",
+        testimonial: {
+          quote: "He didn't just make everything look nice; he made sure every element had a purpose and conveyed what I wanted to say. I recommend his work for his creativity, commitment and dedication.",
+          author: "Alli · Graphic designer",
+        },
       },
       dkolor: {
         meta: "Painting and remodeling · Jacksonville, United States",
