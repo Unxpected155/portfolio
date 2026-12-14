@@ -2,7 +2,8 @@
   // Cloudflare Worker that serves the static export in out/ at gabrielporrasdev.com.
   "name": "gabrielporrasdev",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./out" },
+  // A missing path gets the nearest 404.html with a 404 status: /en/... the English one, anything else the Spanish one.
+  "assets": { "directory": "./out", "not_found_handling": "404-page" },
   // Only the custom domain: no *.workers.dev address and no preview links.
   // Without these, every deploy turns workers.dev back on even if it was switched off in the dashboard.
   "workers_dev": false,

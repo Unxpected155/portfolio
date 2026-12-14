@@ -419,9 +419,11 @@ export const en: Dictionary = {
     closeMenu: "Close menu",
   },
   notFound: {
-    title: "Page not found",
-    body: "The page you're looking for doesn't exist or was moved.",
+    title: "This page isn't where it should be.",
+    body: "The link may be mistyped or the page may no longer exist. From here I can take you to what does.",
     cta: "Back to home",
+    elsewhere: "Or go straight to",
+    talk: "Looking for something specific? Message me",
   },
   caseStudy: {
     back: "Work",
