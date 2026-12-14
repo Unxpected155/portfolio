@@ -385,9 +385,9 @@ export const en: Dictionary = {
     rights: "All rights reserved.",
   },
   meta: {
-    title: "Gabriel Porras · Websites and systems for businesses in Costa Rica",
+    title: "Gabriel Porras · Websites and software in Costa Rica",
     description:
-      "I build websites that Google finds, custom systems and AI automations for businesses in Costa Rica. Free first conversation and a fixed price before we start.",
+      "Websites that Google finds, custom systems and AI automations for businesses in Costa Rica. The first conversation is free.",
   },
   a11y: {
     skipToContent: "Skip to content",

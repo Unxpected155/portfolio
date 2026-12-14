@@ -401,9 +401,9 @@ export const es: Dictionary = {
     rights: "Todos los derechos reservados.",
   },
   meta: {
-    title: "Gabriel Porras · Páginas web y sistemas para negocios en Costa Rica",
+    title: "Gabriel Porras · Páginas web y software en Costa Rica",
     description:
-      "Hago páginas web que Google encuentra, sistemas a la medida y automatizaciones con IA para negocios en Costa Rica. Primera conversación gratis y precio cerrado antes de empezar.",
+      "Páginas web que Google encuentra, sistemas a la medida y automatizaciones con IA para negocios en Costa Rica. La primera conversación es gratis.",
   },
   a11y: {
     skipToContent: "Saltar al contenido",
