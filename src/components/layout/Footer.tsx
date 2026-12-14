@@ -4,6 +4,7 @@ import type { Dictionary, Lang } from "@/content/types";
 import { site } from "@/lib/site";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
+import { TechPrompt } from "@/components/layout/TechPrompt";
 
 const icon =
   "grid size-11 place-items-center rounded-lg text-muted transition-colors duration-[120ms] hover:bg-surface hover:text-text";
@@ -24,15 +25,7 @@ export function Footer({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             <Logo className="h-8" />
           </Link>
 
-          <p className="text-base text-muted">
-            {dict.footer.techPrompt}{" "}
-            <Link
-              href={`/${lang}/ingenieria`}
-              className="inline-flex min-h-11 items-center font-semibold text-text underline decoration-accent decoration-2 underline-offset-[5px] transition-colors duration-[120ms] hover:text-accent"
-            >
-              {dict.footer.techLink}
-            </Link>
-          </p>
+          <TechPrompt lang={lang} dict={dict} />
 
           <div className="-ml-3 flex items-center gap-1 lg:ml-0">
             <a href={`mailto:${site.email}`} aria-label={`Email: ${site.email}`} className={icon}>

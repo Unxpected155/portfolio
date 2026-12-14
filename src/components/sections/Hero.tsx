@@ -31,12 +31,12 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       <HeroLight className="hero-light pointer-events-none absolute inset-0 h-full w-full" />
       <div className="relative mx-auto w-full max-w-[1200px] px-6 pb-16 lg:pb-24">
         <div data-hero-text className="max-w-[38rem]">
-          <HeroHeadline className="text-[2.5rem] leading-[1.04] tracking-[-0.03em] sm:text-[length:var(--text-display)] sm:leading-[1.02] sm:tracking-[-0.035em]">
+          <HeroHeadline className="text-[2.25rem] leading-[1.04] tracking-[-0.03em] sm:text-[length:var(--text-display)] sm:leading-[1.02] sm:tracking-[-0.035em]">
             {hero.headline}
           </HeroHeadline>
 
           <p
-            className="enter mt-4 max-w-[34ch] text-lg text-muted sm:mt-6 sm:text-xl"
+            className="enter mt-4 max-w-[34ch] text-base text-muted sm:mt-6 sm:text-lg"
             style={step(1)}
           >
             {hero.subhead}
@@ -57,7 +57,7 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               <p className="mt-2 text-base text-muted">{hero.reassurance}</p>
             </div>
             <a
-              href="#work"
+              href="#servicios"
               className="group inline-flex min-h-12 items-center gap-2 font-bold text-text underline decoration-accent decoration-2 underline-offset-[6px] transition-colors duration-[120ms] hover:text-accent sm:min-h-14"
             >
               {hero.secondary}

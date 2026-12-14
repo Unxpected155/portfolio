@@ -58,7 +58,7 @@ export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
         </div>
 
         <InView className="mt-[var(--space-tight)] border-t border-border pt-10">
-          <div className="grid gap-4 text-lg text-muted xl:grid-cols-2 xl:gap-12">
+          <div className="grid gap-4 text-base text-muted xl:grid-cols-2 xl:gap-12">
             {work.backing.map((line, i) => (
               <p key={line} className="rv flex gap-3" style={step(i)}>
                 <span aria-hidden="true" className="mt-[0.6em] size-2 flex-none rotate-45 bg-accent" />
@@ -66,7 +66,7 @@ export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               </p>
             ))}
           </div>
-          <p className="rv mt-10 text-lg" style={step(work.backing.length)}>
+          <p className="rv mt-10 text-base" style={step(work.backing.length)}>
             <span className="text-muted">{dict.footer.techPrompt}</span>{" "}
             <Link
               href={`/${lang}/ingenieria`}
@@ -93,7 +93,7 @@ function Story({ lang, story }: { lang: Lang; story: WorkStory }) {
         <LiveShots lang={lang} storyKey={story.key} shots={shots} alts={story.alts} />
       </div>
 
-      <div className="max-w-[34rem]">
+      <div className="relative max-w-[34rem]">
         <p className="rv text-base font-semibold text-muted" style={step(1)}>
           {story.meta}
         </p>
@@ -103,7 +103,7 @@ function Story({ lang, story }: { lang: Lang; story: WorkStory }) {
         >
           {story.name}
         </h3>
-        <p className="rv mt-5 text-lg text-muted" style={step(2)}>
+        <p className="rv mt-5 text-base text-muted" style={step(2)}>
           {story.body}
         </p>
         {story.link ? (
@@ -206,7 +206,7 @@ export function Shots({ shots, alts }: { shots: { browser?: string; phones: stri
 
 function BrowserFrame({ src, alt }: { src: string; alt: string }) {
   return (
-    <figure className="relative overflow-hidden rounded-xl bg-bg shadow-[0_30px_60px_-30px_rgb(24_37_68/0.45)] ring-1 ring-border">
+    <figure className="relative overflow-hidden rounded-xl bg-bg shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] ring-1 ring-border">
       <div className="flex h-7 items-center gap-1.5 border-b border-border bg-surface px-3 sm:h-8" aria-hidden="true">
         <span className="size-2 rounded-full bg-border" />
         <span className="size-2 rounded-full bg-border" />

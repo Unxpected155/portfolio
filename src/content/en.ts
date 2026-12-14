@@ -4,8 +4,9 @@ export const en: Dictionary = {
   name: "Gabriel Porras Brenes",
   nav: {
     story: "My story",
-    help: "How I help",
-    work: "Projects",
+    services: "Services",
+    help: "How we work",
+    work: "Clients",
     contact: "Let's talk",
     otherLang: "Español",
     tech: "Technical profile",
@@ -14,8 +15,8 @@ export const en: Dictionary = {
     headline: "Software built around your business.",
     subhead:
       "I listen to how you work today, build the solution you need, and stay with you as you start using it.",
-    cta: "Let's talk on WhatsApp",
-    secondary: "See what I've built",
+    cta: "Let's talk",
+    secondary: "See services",
     reassurance: "The first conversation is free.",
     proof: "Clients in Costa Rica, Spain and the United States",
     phoneLabel: "Home screen of the personal finance app: how much money there is today and how much is left this month",
@@ -37,32 +38,60 @@ export const en: Dictionary = {
     },
   },
   help: {
-    label: "How I help",
-    heading: "How we work together.",
+    label: "How we work",
+    heading: "From the first chat to your business up and running.",
     steps: [
       {
         title: "I listen to how you work.",
-        body: "You tell me about your day and what eats up your time: the spreadsheet only you understand, the orders that get lost in WhatsApp, the things you still do by hand.",
+        body: "You tell me what eats up your time: the spreadsheet only you understand, the orders that get lost in WhatsApp.",
       },
       {
         title: "I build it around you.",
-        body: "I show you progress often, so you can see it take shape and we adjust it together.",
+        body: "I show you progress often and we adjust it together.",
       },
       {
         title: "I hand it over and stay with you.",
-        body: "I teach you how to use it and stay available once you start using it for real. If something doesn't work the way you expected, we adjust it.",
+        body: "I teach you how to use it and stay available. If something doesn't work the way you expected, we adjust it.",
       },
     ],
   },
+  services: {
+    label: "Services",
+    heading: "What do you need to solve?",
+    items: [
+      {
+        slug: "pagina-web",
+        title: "A website for your business",
+        pain: "“Nobody finds me online.”",
+        body: "A site in your style that Google can find and that sends customers straight to your WhatsApp.",
+      },
+      {
+        slug: "sistema-a-la-medida",
+        title: "A custom system",
+        pain: "“I keep everything in spreadsheets, notebooks or WhatsApp.”",
+        body: "Inventory, orders, appointments or customers in one place, and you use it from your phone like an app.",
+      },
+      {
+        slug: "automatizaciones-ia",
+        title: "AI automation",
+        pain: "“I lose hours on tasks that repeat.”",
+        body: "Automatic replies and reminders, and your tools connected so they work on their own.",
+      },
+    ],
+    care: "And once it's live, I keep looking after it: domain, email, updates and security.",
+    more: "See the service",
+    soonNote: "I'm writing this page in full detail. Meanwhile, tell me what you need and I'll tell you how I'd solve it.",
+    back: "Back to home",
+  },
   work: {
-    label: "Projects",
-    heading: "What I've built.",
+    label: "Clients",
+    heading: "How I've helped my clients.",
     stories: [
       {
         key: "alli",
         name: "Alli's portfolio",
         meta: "Graphic designer · Costa Rica",
-        body: "Alli wanted to start her graphic design business and had nowhere to show her work, not even social media. We built her portfolio, allidisgraf.com, in her own style, and she updates it herself from a simple panel. With that in place she opened her social accounts, and today she shares her work so more clients can find her.",
+        body: "Alli was starting her design business and had nowhere to show her work. We built allidisgraf.com in her own style, and she updates it herself. With that in place she opened her social accounts, and her first reel, which we made together, reached 1,278 views.",
         link: { href: "https://allidisgraf.com", label: "Visit allidisgraf.com", external: true },
         alts: [
           "Home page of Alli's portfolio on a computer: her name in large type over watercolor stains",
@@ -73,22 +102,11 @@ export const en: Dictionary = {
         key: "dkolor",
         name: "D'Kolor Painting",
         meta: "Painting and remodeling · Jacksonville, United States",
-        body: "A family painting and remodeling business that relied on word of mouth and had nowhere to show its work. I built them a site in English and Spanish where customers slide to see the before and after of each job and request an estimate on WhatsApp with one tap. I also set it up so Google can find it.",
+        body: "A family painting business that relied on word of mouth. Its site, in English and Spanish, shows the before and after of each job and sends estimate requests to WhatsApp with one tap. I also set it up so Google can find it.",
         link: { href: "/en/work/dkolor", label: "See the case" },
         alts: [
           "D'Kolor's home page on a computer, with buttons to call or message on WhatsApp",
           "Before and after slider on a phone: an unpainted wall and the same wall finished",
-        ],
-      },
-      {
-        key: "finanzas",
-        name: "My finance app",
-        meta: "The one that started it all",
-        body: "I built it for myself: I log what I spend, see how much I have left this month and compare it with previous months. It works on the phone like an app and is designed to run a household's finances too.",
-        link: { href: "/en/work/finanzas", label: "See the case" },
-        alts: [
-          "Transactions screen of the finance app, with the month's expenses grouped by day",
-          "Monthly budget screen, with the planned amount for each category",
         ],
       },
     ],
@@ -100,7 +118,7 @@ export const en: Dictionary = {
   contact: {
     heading: "Let's talk.",
     body: "Tell me what eats up your time at work. We'll look at it together and I'll tell you how I'd solve it.",
-    cta: "Let's talk on WhatsApp",
+    cta: "Let's talk",
     response: "I reply within 24 hours.",
     emailPrompt: "Prefer email?",
     faq: [
@@ -124,7 +142,7 @@ export const en: Dictionary = {
       "I fix vulnerabilities in enterprise applications using security scanning and AI, and help CI/CD pipelines stop insecure builds before production. My background is full-stack in Node.js, TypeScript and Java, so I understand the code I review and explain every finding in terms a team can act on.",
     cv: "Download CV",
     cvNote: "PDF · 1 page",
-    facts: ["1,000+ vulnerabilities fixed", "Two ExpoCenfo awards", "Professional English (B2+)"],
+    facts: ["1,000+ vulnerabilities fixed", "Two ExpoCenfo awards", "Professional English"],
     codeLab: {
       label: "Lab",
       heading: "Vulnerable and fixed, in code.",
@@ -316,7 +334,7 @@ export const en: Dictionary = {
         detail: "An iOS MVP delivered end to end and validated with the client in English.",
       },
       { year: "2023", title: "3rd place at ExpoCenfo with QuitSmoke", org: "Universidad Cenfotec", award: true },
-      { year: "2021", title: "Intensive English course", org: "INTENSA", detail: "I now work in English (B2+)." },
+      { year: "2021", title: "Intensive English course", org: "INTENSA", detail: "I now work in English." },
     ],
     jobs: [
       {
@@ -341,7 +359,7 @@ export const en: Dictionary = {
         "Intensive English Course · INTENSA · 2021",
       ],
     },
-    languages: { label: "Languages", value: "Spanish (native) · English (B2+, professional) · Portuguese (A2)" },
+    languages: { label: "Languages", value: "Spanish · English" },
     toolsLabel: "Tools",
     toolsHeading: "What I work with.",
     tools: [
@@ -402,7 +420,7 @@ export const en: Dictionary = {
     learned: "What I learned",
     ctaHeading: "Does your business need something like this?",
     ctaBody: "Tell me what takes up your time or what you'd like your clients to be able to do. We'll look at it together.",
-    ctaButton: "Let's talk on WhatsApp",
+    ctaButton: "Let's talk",
     techClose: "Want to know more about this project or how I work?",
     writeMe: "Email me",
   },

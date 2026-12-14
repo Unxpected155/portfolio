@@ -107,11 +107,11 @@ export function ContactChat({ lang, contact }: { lang: Lang; contact: ContactCop
   return (
     <div ref={stage} className="cc-stage">
       <div className="cc-window" role="group" aria-label={lang === "es" ? "Conversación de ejemplo" : "Example conversation"}>
-        <div className="flex items-center gap-3 bg-sand px-5 py-3.5 text-navy">
-          <span className="grid size-10 place-items-center rounded-full bg-navy text-sm font-bold text-cream">GP</span>
+        <div className="flex items-center gap-3 border-b border-border bg-surface-2 px-5 py-3.5 text-text">
+          <span className="grid size-10 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent">GP</span>
           <div>
             <p className="font-bold">Gabriel Porras</p>
-            <p className="text-sm text-navy/70" aria-live="off">
+            <p className="text-sm text-muted" aria-live="off">
               {typing ? t.typing : t.status}
             </p>
           </div>
@@ -140,14 +140,14 @@ export function ContactChat({ lang, contact }: { lang: Lang; contact: ContactCop
         </ol>
 
         <div className="cc-composer" data-on={composerOn ? "" : undefined}>
-          <p className="text-sm font-semibold text-navy/70">{t.composer}</p>
+          <p className="text-sm font-semibold text-muted">{t.composer}</p>
           <Magnetic strength={0.18}>
             <Button href={wa} external={wa.startsWith("http")} dataPrimaryCta>
               <WhatsAppIcon className="size-5" />
               {contact.cta}
             </Button>
           </Magnetic>
-          <p className="text-sm text-navy/80">{contact.response}</p>
+          <p className="text-sm text-muted">{contact.response}</p>
         </div>
       </div>
     </div>

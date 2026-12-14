@@ -31,7 +31,7 @@ export function About({ dict }: { dict: Dictionary }) {
         </InView>
 
         <div className="max-w-[36rem]">
-          <InView className="space-y-5 text-lg text-muted">
+          <InView className="space-y-5 text-base text-muted">
             {about.before.map((paragraph, i) => (
               <p key={paragraph} className="rv" style={step(i + 1)}>
                 {paragraph}

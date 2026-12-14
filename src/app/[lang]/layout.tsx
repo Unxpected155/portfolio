@@ -64,7 +64,7 @@ export default async function LangLayout({
     <html
       lang={typedLang}
       data-scroll-behavior="smooth"
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${figtree.variable} ${atkinson.variable} ${GeistMono.variable} h-full`}
     >

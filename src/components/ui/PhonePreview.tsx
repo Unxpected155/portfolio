@@ -23,8 +23,8 @@ export function PhonePreview({
       <div
         className={
           sm
-            ? "rounded-[1.6rem] bg-navy p-1.5 shadow-[0_24px_48px_-24px_rgb(24_37_68/0.55)] ring-1 ring-cream/10 sm:rounded-[2rem] sm:p-2"
-            : "rounded-[2.6rem] bg-navy p-2.5 shadow-[0_30px_60px_-30px_rgb(24_37_68/0.55)] ring-1 ring-cream/10"
+            ? "rounded-[1.6rem] bg-navy p-1.5 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.55)] ring-1 ring-cream/10 sm:rounded-[2rem] sm:p-2"
+            : "rounded-[2.6rem] bg-navy p-2.5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.55)] ring-1 ring-cream/10"
         }
       >
         <div

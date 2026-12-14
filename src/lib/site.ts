@@ -31,8 +31,8 @@ export const site = {
 } as const;
 
 /** WhatsApp link with the prefilled message, or the contact section while the number is pending. */
-export function whatsappHref(lang: "es" | "en"): string {
+export function whatsappHref(lang: "es" | "en", text?: string): string {
   const { number, message } = site.whatsapp;
   if (!number) return "#contact";
-  return `https://wa.me/${number}?text=${encodeURIComponent(message[lang])}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(text ?? message[lang])}`;
 }
