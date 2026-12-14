@@ -93,6 +93,10 @@ export const es: Dictionary = {
         meta: "Diseñadora gráfica · Costa Rica",
         body: "Alli empezaba su emprendimiento de diseño y no tenía dónde mostrar su trabajo. Construimos allidisgraf.com con su estilo, y ella misma lo actualiza. Con esa base abrió sus redes, y su primer reel, que preparamos juntos, llegó a 1,278 vistas.",
         link: { href: "https://allidisgraf.com", label: "Ver allidisgraf.com", external: true },
+        testimonial: {
+          quote: "Gabriel escucha, se involucra y busca que el resultado realmente represente a cada cliente. Ver mi página terminada me motivó a tomar mi proyecto más en serio.",
+          author: "Alli · Diseñadora gráfica",
+        },
         alts: [
           "Página de inicio del portafolio de Alli en computadora: su nombre grande sobre manchas de acuarela",
           "El mismo portafolio en el celular, con los botones para ver proyectos y escribirle",
@@ -118,6 +122,7 @@ export const es: Dictionary = {
   contact: {
     heading: "Hablemos.",
     body: "Cuéntame qué te quita tiempo en tu trabajo. Lo vemos juntos y te digo cómo lo resolvería.",
+    photoAlt: "Gabriel Porras, con lentes y camiseta oscura, sonriendo con las manos juntas",
     cta: "Hablemos",
     response: "Te respondo en menos de 24 horas.",
     emailPrompt: "¿Prefieres correo?",
@@ -282,7 +287,7 @@ export const es: Dictionary = {
       },
     ],
     notesLabel: "Notas de ingeniería",
-    noteMore: { open: "Ver cómo lo resolví", close: "Ocultar" },
+    noteCase: { list: "Casos", label: "Caso", open: "Abierto", resolved: "Resuelto" },
     notesHeading: "Cómo resuelvo problemas.",
     notesIntro:
       "La IA es una de mis herramientas, como Snyk o GitHub Advanced Security, no la que hace el trabajo por mí: identifico el problema, decido qué hacer, reviso cada cambio y compruebo que funcione. Con ella implemento más rápido. Estos son casos reales.",
@@ -321,7 +326,7 @@ export const es: Dictionary = {
         solution:
           "Definí las reglas de accesibilidad y las apliqué con IA: tamaños en rem, una fuente variable en un solo archivo y animaciones que se apagan con la preferencia de reducir movimiento.",
         check:
-          "Pruebas con Playwright en celular y computadora, en claro y oscuro: sin desbordes, sin errores en consola y con contraste AA.",
+          "Pruebas con Playwright en celular y computadora: sin desbordes, sin errores en consola y con contraste AA.",
       },
     ],
     experienceLabel: "Experiencia",
@@ -374,19 +379,34 @@ export const es: Dictionary = {
     },
     toolsLabel: "Herramientas",
     toolsHeading: "Con lo que trabajo.",
+    toolsIntro: "Por dónde pasa un cambio, de la primera línea de código hasta producción. La seguridad va en medio, no al final.",
     tools: [
       {
-        title: "Seguridad de aplicaciones",
-        items: "Snyk (SAST, SCA, contenedores) · Apiiro · SonarQube · GitHub Advanced Security · Spring Security · JWT · TLS",
-        accent: true,
+        verb: "Escribo",
+        caption: "La lógica y las pantallas.",
+        items: ["TypeScript", "JavaScript", "Node.js", "Java", "Spring Boot", "React", "Next.js", "SQL"],
       },
-      { title: "DevOps", items: "Security gates en CI/CD · Docker · Kubernetes · Git y GitHub · Grafana" },
-      { title: "APIs", items: "REST · GraphQL · OpenAPI 3.x · Políticas de autenticación · Límites de peticiones" },
       {
-        title: "Lenguajes y frameworks",
-        items: "TypeScript · JavaScript · Node.js · Java · Spring Boot · React · Next.js · SQL",
+        verb: "Guardo",
+        caption: "Los datos del negocio.",
+        items: ["PostgreSQL", "SQL Server", "MySQL", "Oracle", "MongoDB", "Firebase"],
       },
-      { title: "Bases de datos", items: "PostgreSQL · SQL Server · MySQL · Oracle · MongoDB · Firebase" },
+      {
+        verb: "Conecto",
+        caption: "Cómo se hablan los sistemas.",
+        items: ["REST", "GraphQL", "OpenAPI 3.x", "Políticas de autenticación", "Límites de peticiones"],
+      },
+      {
+        verb: "Reviso seguridad",
+        caption: "Antes de que llegue a producción.",
+        items: ["Snyk (SAST, SCA, contenedores)", "SonarQube", "GitHub Advanced Security", "Spring Security", "JWT", "TLS"],
+        gate: "Pasa la revisión",
+      },
+      {
+        verb: "Entrego",
+        caption: "Empaquetado y desplegado.",
+        items: ["Security gates en CI/CD", "Git y GitHub", "Docker", "Kubernetes"],
+      },
     ],
     contactHeading: "Hablemos de ingeniería.",
     contactBody:

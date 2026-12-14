@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Testimonial } from "@/components/ui/Testimonial";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { InView } from "@/components/motion/InView";
@@ -106,6 +107,9 @@ function Story({ lang, story }: { lang: Lang; story: WorkStory }) {
         <p className="rv mt-5 text-base text-muted" style={step(2)}>
           {story.body}
         </p>
+        {story.testimonial ? (
+          <Testimonial quote={story.testimonial.quote} author={story.testimonial.author} style={step(2)} />
+        ) : null}
         {story.link ? (
           <a
             href={story.link.href}

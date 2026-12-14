@@ -1525,22 +1525,307 @@ html[data-intro="1"] .si-root {
 }
 @media (prefers-reduced-motion: no-preference) {
   .cc-composer:not([data-on]) {
-    opacity: 0.25;
+    opacity: 0;
     transform: translateY(0.5rem);
     pointer-events: none;
   }
 }
 
-/* ───────── /ingenieria notes: compact on phones (NoteMore.tsx) ───────── */
-@media (max-width: 1023px) {
-  .note-more:not([data-open]) .note-more-body {
-    display: none;
+/* ───────── /ingenieria "Cómo resuelvo problemas": the case tracker (CaseFile.tsx) ───────── */
+.case-file {
+  display: grid;
+  gap: 1.25rem;
+}
+.cf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cf-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.25rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 20%, transparent);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--color-muted);
+  transition:
+    color 200ms ease-out,
+    border-color 200ms ease-out,
+    background-color 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.cf-tab:hover {
+  color: var(--color-text);
+}
+.cf-tab[aria-selected="true"] {
+  color: var(--color-text);
+  border-color: rgb(232 88 86 / 0.6);
+  background: var(--color-accent-soft);
+}
+.cf-tab-num {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cf-tab[aria-selected="true"] .cf-tab-num {
+  color: var(--color-accent);
+}
+/* Phones show the numbers; the title stays for screen readers. */
+.cf-tab-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cf-ticket {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+.cf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cf-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+.cf-status {
+  display: inline-grid;
+  justify-items: end;
+}
+.cf-status > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cf-status-open {
+  color: #ffa3a1;
+  background: rgb(232 88 86 / 0.14);
+  border: 1px solid rgb(232 88 86 / 0.45);
+  opacity: 0;
+}
+.cf-status-done {
+  color: #8fe0b0;
+  background: rgb(95 191 138 / 0.12);
+  border: 1px solid rgb(95 191 138 / 0.4);
+}
+.cf-title {
+  margin-top: 0.75rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.cf-steps {
+  margin-top: 1.75rem;
+}
+.cf-step {
+  position: relative;
+  padding-left: 2.75rem;
+}
+.cf-step + .cf-step {
+  margin-top: 1.5rem;
+}
+/* Status marks like a CI checks list: failing, fixing, passing. No connecting line. */
+.cf-mark {
+  position: absolute;
+  left: 0;
+  top: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  color: #ffa3a1;
+  background: rgb(232 88 86 / 0.14);
+  border: 1.5px solid rgb(232 88 86 / 0.55);
+}
+.cf-mark svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.cf-step[data-kind="solution"] .cf-mark {
+  color: var(--color-cream);
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-color: color-mix(in srgb, var(--color-text) 35%, transparent);
+}
+.cf-step[data-kind="check"] .cf-mark {
+  color: #8fe0b0;
+  background: rgb(95 191 138 / 0.14);
+  border-color: rgb(95 191 138 / 0.55);
+}
+.cf-term {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.cf-text {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* The ticket plays: open → problem → fix → check → resolved. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-paused]) .cf-ticket[data-live] .cf-title {
+    animation: cf-in 450ms var(--ease-out-expo) both;
   }
-  .note-more[data-open] .note-more-body {
-    margin-top: 1rem;
+  html:not([data-paused]) .cf-ticket[data-live] .cf-step {
+    animation: cf-in 600ms var(--ease-out-expo) both;
+    animation-delay: calc(250ms + var(--s) * 650ms);
   }
-  .note-more[data-open] .note-more-toggle svg {
-    transform: rotate(180deg);
+  html:not([data-paused]) .cf-ticket[data-live] .cf-mark {
+    animation: cf-pop 500ms var(--ease-out-expo) both;
+    animation-delay: calc(250ms + var(--s) * 650ms);
+  }
+  html:not([data-paused]) .cf-ticket[data-live] .cf-status-open {
+    animation: cf-open 2.15s ease-out both;
+  }
+  html:not([data-paused]) .cf-ticket[data-live] .cf-status-done {
+    animation: cf-done 500ms var(--ease-out-expo) 2.05s both;
+  }
+  html:not([data-paused]) .cf-ticket[data-live] .cf-step[data-kind="check"] .cf-mark {
+    animation:
+      cf-pop 500ms var(--ease-out-expo) 1.55s both,
+      cf-flash 900ms var(--ease-out-expo) 2.05s both;
+  }
+}
+@keyframes cf-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes cf-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes cf-open {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  10%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes cf-done {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes cf-flash {
+  from {
+    box-shadow: 0 0 0 0 rgb(95 191 138 / 0.8);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgb(95 191 138 / 0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-file {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .cf-tabs {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  }
+  .cf-tab {
+    justify-content: flex-start;
+    gap: 1rem;
+    min-height: 0;
+    padding: 1.15rem 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+    border-radius: 0;
+    text-align: left;
+  }
+  .cf-tab {
+    position: relative;
+    padding-inline: 0.75rem;
+  }
+  .cf-tab[aria-selected="true"] {
+    border-radius: 8px;
+    border-bottom-color: transparent;
+    background: var(--color-surface);
+  }
+  .cf-tab::after {
+    content: "→";
+    margin-left: auto;
+    padding-left: 0.75rem;
+    color: var(--color-accent);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity 300ms var(--ease-out-expo),
+      transform 300ms var(--ease-out-expo);
+  }
+  .cf-tab[aria-selected="true"]::after {
+    opacity: 1;
+    transform: none;
+  }
+  .cf-tab-num {
+    font-size: 1.25rem;
+  }
+  .cf-tab-title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .cf-ticket {
+    min-height: 31rem;
+    padding: 2.25rem 2.5rem;
+  }
+  .cf-title {
+    font-size: 1.75rem;
+  }
+  .cf-text {
+    font-size: 1.0625rem;
   }
 }
 
@@ -2388,4 +2673,276 @@ html[data-js] .nav-enter {
   .ad-task { gap: 0.7rem; padding: 0.75rem 0.85rem; }
   .ad-text { font-size: 0.95rem; line-height: 1.35; }
   .ad-time { font-size: 0.8rem; }
+}
+
+/* ───────── /ingenieria "Con lo que trabajo": the path a change takes (ChangePath) ───────── */
+.change-path {
+  position: relative;
+  --cp-node: 14px;
+  --cp-top: 0.35rem; /* node offset from the top of each stage (phones) */
+}
+.cp-list {
+  display: flex;
+  flex-direction: column;
+}
+.cp-stage {
+  position: relative;
+  padding: 0 0 2.75rem 2.75rem;
+}
+.cp-stage:last-child {
+  padding-bottom: 0;
+}
+.cp-node {
+  position: absolute;
+  top: var(--cp-top);
+  left: 0;
+  width: var(--cp-node);
+  height: var(--cp-node);
+  rotate: 45deg;
+  background: var(--color-accent);
+  box-shadow: 0 0 14px 2px rgb(197 27 50 / 0.55);
+  transition:
+    background-color 400ms var(--ease-out-expo),
+    box-shadow 400ms var(--ease-out-expo),
+    border-color 400ms var(--ease-out-expo);
+  border: 1.5px solid var(--color-accent);
+}
+.cp-stage[data-gate] .cp-node {
+  --cp-node: 22px;
+  top: calc(var(--cp-top) - 4px);
+  left: -4px;
+  background: var(--color-bg);
+  border-width: 2px;
+  box-shadow:
+    0 0 0 5px rgb(232 88 86 / 0.16),
+    0 0 22px 4px rgb(197 27 50 / 0.5);
+}
+.cp-stage[data-gate] .cp-node::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: var(--color-accent);
+}
+/* The base line, and the lit line that fills it from the first stone. */
+.cp-track,
+.cp-rider {
+  position: absolute;
+  left: calc(var(--cp-node) / 2 - 1px);
+  top: calc(var(--cp-top) + var(--cp-node) / 2);
+  width: 2px;
+  height: var(--cp-len, calc(100% - 6rem));
+  pointer-events: none;
+}
+.cp-track {
+  background: color-mix(in srgb, var(--color-text) 16%, transparent);
+  overflow: clip;
+}
+.cp-fill,
+.cp-rider {
+  transform: translateY(calc((var(--p, 1) - 1) * 100%));
+}
+.cp-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px rgb(197 27 50 / 0.7);
+}
+.cp-rider {
+  opacity: 0;
+}
+.change-path[data-live] .cp-rider {
+  opacity: 1;
+}
+.cp-stone {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  translate: -50% 50%;
+  rotate: 45deg;
+  background: radial-gradient(circle, var(--color-cream) 0 22%, #f0a3ad 38%, var(--color-grana) 62%);
+  box-shadow:
+    0 0 10px 2px rgb(197 27 50 / 0.95),
+    0 0 30px 10px rgb(197 27 50 / 0.4);
+  animation: cp-breathe 2.4s ease-in-out infinite;
+}
+@keyframes cp-breathe {
+  50% {
+    box-shadow:
+      0 0 12px 3px rgb(197 27 50 / 1),
+      0 0 40px 14px rgb(197 27 50 / 0.5);
+  }
+}
+html[data-paused] .cp-stone {
+  animation: none;
+}
+.cp-index {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--color-faint);
+}
+.cp-verb {
+  margin-top: 0.35rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.cp-stage[data-gate] .cp-verb {
+  color: var(--color-accent);
+}
+.cp-caption {
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+.cp-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.cp-items li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  transition:
+    transform 500ms var(--ease-out-expo) calc(var(--k, 0) * 45ms),
+    opacity 500ms var(--ease-out-expo) calc(var(--k, 0) * 45ms);
+}
+.cp-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.cp-stage[data-gate] .cp-items li {
+  border-color: rgb(232 88 86 / 0.45);
+  background: var(--color-accent-soft);
+}
+.cp-gate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8fe0b0;
+  background: rgb(95 191 138 / 0.12);
+  border: 1px solid rgb(95 191 138 / 0.4);
+  transition:
+    opacity 450ms var(--ease-out-expo) 250ms,
+    transform 450ms var(--ease-out-expo) 250ms;
+}
+
+/* Live: stages wait dimmed until the stone reaches them. */
+.change-path[data-live] .cp-stage {
+  transition: opacity 500ms var(--ease-out-expo);
+}
+.change-path[data-live] .cp-stage:not([data-lit]) {
+  opacity: 0.32;
+}
+.change-path[data-live] .cp-stage:not([data-lit]) .cp-node {
+  background: var(--color-bg);
+  border-color: color-mix(in srgb, var(--color-text) 40%, transparent);
+  box-shadow: none;
+}
+.change-path[data-live] .cp-stage:not([data-lit]) .cp-node::after {
+  background: color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+.change-path[data-live] .cp-stage:not([data-lit]) .cp-items li {
+  transform: translateY(6px);
+  opacity: 0.6;
+}
+.change-path[data-live] .cp-stage:not([data-lit]) .cp-gate {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.change-path[data-live] .cp-stage[data-gate][data-lit] .cp-node {
+  animation: cp-gate-flash 900ms var(--ease-out-expo) 1;
+}
+@keyframes cp-gate-flash {
+  from {
+    box-shadow:
+      0 0 0 0 rgb(240 163 173 / 0.9),
+      0 0 22px 4px rgb(197 27 50 / 0.5);
+  }
+  to {
+    box-shadow:
+      0 0 0 20px rgb(240 163 173 / 0),
+      0 0 22px 4px rgb(197 27 50 / 0.5);
+  }
+}
+
+/* Desktop: the path runs left to right, one column per stage. */
+@media (min-width: 1024px) {
+  .change-path {
+    --cp-top: 0px;
+  }
+  .cp-list {
+    display: grid;
+    grid-template-columns: repeat(var(--cp-cols, 5), minmax(0, 1fr));
+  }
+  .cp-stage,
+  .cp-stage:last-child {
+    padding: 3.25rem 1.5rem 0 0;
+  }
+  .cp-track,
+  .cp-rider {
+    left: calc(var(--cp-node) / 2);
+    top: calc(var(--cp-node) / 2 - 1px);
+    width: var(--cp-len, calc(100% * (var(--cp-cols, 5) - 1) / var(--cp-cols, 5)));
+    height: 2px;
+  }
+  .cp-fill,
+  .cp-rider {
+    transform: translateX(calc((var(--p, 1) - 1) * 100%));
+  }
+  .cp-stone {
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: 50%;
+    translate: 50% -50%;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cp-verb {
+    font-size: 1.2rem;
+  }
+  .cp-items li {
+    font-size: 0.8125rem;
+  }
+}
+
+/* A client's quote under a case: a grana opening mark hangs in the margin. */
+.testimonial {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.25rem 3.25rem;
+  border-radius: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.testimonial-mark {
+  position: absolute;
+  left: 1.05rem;
+  top: 1.1rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
 }

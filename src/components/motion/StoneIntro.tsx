@@ -52,7 +52,7 @@ const COPY = {
   },
 } as const;
 
-const DURATION_MS = 4200;
+const DURATION_MS = 2200; // the load: half of what it was; the name reveal after it keeps its timing
 const IGNITE_MS = 1700;
 const HOLD_MS = 2800;
 const LIFT_MS = 1500;

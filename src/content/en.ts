@@ -93,6 +93,10 @@ export const en: Dictionary = {
         meta: "Graphic designer · Costa Rica",
         body: "Alli was starting her design business and had nowhere to show her work. We built allidisgraf.com in her own style, and she updates it herself. With that in place she opened her social accounts, and her first reel, which we made together, reached 1,278 views.",
         link: { href: "https://allidisgraf.com", label: "Visit allidisgraf.com", external: true },
+        testimonial: {
+          quote: "Gabriel listens, gets involved and makes sure the result truly represents each client. Seeing my finished site motivated me to take my project more seriously.",
+          author: "Alli · Graphic designer",
+        },
         alts: [
           "Home page of Alli's portfolio on a computer: her name in large type over watercolor stains",
           "The same portfolio on a phone, with buttons to see her projects and message her",
@@ -118,6 +122,7 @@ export const en: Dictionary = {
   contact: {
     heading: "Let's talk.",
     body: "Tell me what eats up your time at work. We'll look at it together and I'll tell you how I'd solve it.",
+    photoAlt: "Gabriel Porras, in glasses and a dark T-shirt, smiling with his hands together",
     cta: "Let's talk",
     response: "I reply within 24 hours.",
     emailPrompt: "Prefer email?",
@@ -277,7 +282,7 @@ export const en: Dictionary = {
       },
     ],
     notesLabel: "Engineering notes",
-    noteMore: { open: "See how I solved it", close: "Hide" },
+    noteCase: { list: "Cases", label: "Case", open: "Open", resolved: "Resolved" },
     notesHeading: "How I solve problems.",
     notesIntro:
       "AI is one of my tools, like Snyk or GitHub Advanced Security, not something that does the work for me: I identify the problem, decide what to do, review every change and verify that it works. With it I implement faster. These are real cases.",
@@ -312,7 +317,7 @@ export const en: Dictionary = {
         problem: "My audience includes older people who enlarge their phone's text, and many sites break when they do.",
         solution:
           "I set the accessibility rules and applied them with AI: sizes in rem, one variable font file and animations that turn off with the reduced-motion preference.",
-        check: "Playwright tests on phone and desktop, light and dark: no overflow, no console errors and AA contrast.",
+        check: "Playwright tests on phone and desktop: no overflow, no console errors and AA contrast.",
       },
     ],
     experienceLabel: "Experience",
@@ -362,16 +367,34 @@ export const en: Dictionary = {
     languages: { label: "Languages", value: "Spanish · English" },
     toolsLabel: "Tools",
     toolsHeading: "What I work with.",
+    toolsIntro: "The path a change takes, from the first line of code to production. Security sits in the middle, not at the end.",
     tools: [
       {
-        title: "Application security",
-        items: "Snyk (SAST, SCA, containers) · Apiiro · SonarQube · GitHub Advanced Security · Spring Security · JWT · TLS",
-        accent: true,
+        verb: "Write",
+        caption: "The logic and the screens.",
+        items: ["TypeScript", "JavaScript", "Node.js", "Java", "Spring Boot", "React", "Next.js", "SQL"],
       },
-      { title: "DevOps", items: "CI/CD security gates · Docker · Kubernetes · Git and GitHub · Grafana" },
-      { title: "APIs", items: "REST · GraphQL · OpenAPI 3.x · Authentication policies · Rate limiting" },
-      { title: "Languages and frameworks", items: "TypeScript · JavaScript · Node.js · Java · Spring Boot · React · Next.js · SQL" },
-      { title: "Databases", items: "PostgreSQL · SQL Server · MySQL · Oracle · MongoDB · Firebase" },
+      {
+        verb: "Store",
+        caption: "The business data.",
+        items: ["PostgreSQL", "SQL Server", "MySQL", "Oracle", "MongoDB", "Firebase"],
+      },
+      {
+        verb: "Connect",
+        caption: "How systems talk to each other.",
+        items: ["REST", "GraphQL", "OpenAPI 3.x", "Authentication policies", "Rate limiting"],
+      },
+      {
+        verb: "Review security",
+        caption: "Before it reaches production.",
+        items: ["Snyk (SAST, SCA, containers)", "SonarQube", "GitHub Advanced Security", "Spring Security", "JWT", "TLS"],
+        gate: "Passes review",
+      },
+      {
+        verb: "Ship",
+        caption: "Packaged and deployed.",
+        items: ["CI/CD security gates", "Git and GitHub", "Docker", "Kubernetes"],
+      },
     ],
     contactHeading: "Let's talk engineering.",
     contactBody: "For roles, collaborations or working through a security problem together. I reply within 24 hours.",

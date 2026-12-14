@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Testimonial } from "@/components/ui/Testimonial";
+import { ServicePortrait } from "@/components/services/ServicePortrait";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { InView } from "@/components/motion/InView";
@@ -38,7 +40,8 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
     <>
       {/* 1 · The problem and the promise */}
       <section className="flex min-h-[88svh] items-center pt-24 pb-16 sm:pt-28">
-        <div className="mx-auto w-full max-w-[1200px] px-6">
+        <div className="relative mx-auto w-full max-w-[1200px] px-6">
+          <ServicePortrait lang={lang} />
           <Link
             href={`/${lang}#servicios`}
             className="group inline-flex min-h-12 items-center gap-2 text-muted transition-colors hover:text-text"
@@ -152,6 +155,7 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
               meta={c.proof.alli.meta}
               name={c.proof.alli.name}
               body={c.proof.alli.body}
+              testimonial={c.proof.alli.testimonial}
               link={{ href: "https://allidisgraf.com", label: c.proof.alli.link, external: true }}
             />
             <Proof
@@ -383,12 +387,14 @@ function Proof({
   name,
   body,
   link,
+  testimonial,
 }: {
   shot: ReactNode;
   meta: string;
   name: string;
   body: string;
   link: { href: string; label: string; external?: boolean };
+  testimonial?: { quote: string; author: string };
 }) {
   return (
     <InView as="article" className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-14" threshold={0.2}>
@@ -406,6 +412,7 @@ function Proof({
         <p className="rv mt-5 text-base text-muted" style={step(2)}>
           {body}
         </p>
+        {testimonial ? <Testimonial quote={testimonial.quote} author={testimonial.author} style={step(2)} /> : null}
         <a
           href={link.href}
           {...(link.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}

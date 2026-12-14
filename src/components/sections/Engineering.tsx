@@ -4,8 +4,9 @@ import { Download, Mail } from "lucide-react";
 import { InView } from "@/components/motion/InView";
 import { CodeLab } from "@/components/sections/CodeLab";
 import { MethodCore } from "@/components/motion/MethodCore";
-import { NoteMore } from "@/components/ui/NoteMore";
+import { CaseFile } from "@/components/motion/CaseFile";
 import { LadderJourney } from "@/components/motion/LadderJourney";
+import { ChangePath } from "@/components/motion/ChangePath";
 import { Button } from "@/components/ui/Button";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import type { Dictionary, Lang } from "@/content/types";
@@ -204,54 +205,12 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               {e.notesIntro}
             </p>
           </InView>
-          <ol className="mt-10 grid gap-x-14 sm:mt-14 lg:grid-cols-2">
-            {e.notes.map((note, i) => (
-              <InView
-                as="li"
-                key={note.title}
-                threshold={0.2}
-                className="border-t border-text/20 py-7 sm:py-10"
-              >
-                <div className="rv flex items-baseline gap-4" style={step(0)}>
-                  <span className="font-display text-[1.5rem] leading-none font-semibold tracking-[-0.03em] text-accent sm:text-[2rem]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-[length:var(--text-h3)] leading-snug">
-                    {note.title}
-                  </h3>
-                </div>
-                <div className="rv mt-4 space-y-4 sm:mt-6" style={step(1)}>
-                  <dl>
-                    <dt className="text-sm font-bold uppercase tracking-[0.06em] text-muted">
-                      {e.noteTerms.problem}
-                    </dt>
-                    <dd className="mt-1 text-base leading-relaxed sm:text-lg">
-                      {note.problem}
-                    </dd>
-                  </dl>
-                  <NoteMore label={e.noteMore}>
-                    <dl className="space-y-4">
-                      {(
-                        [
-                          [e.noteTerms.solution, note.solution],
-                          [e.noteTerms.check, note.check],
-                        ] as const
-                      ).map(([term, text]) => (
-                        <div key={term}>
-                          <dt className="text-sm font-bold uppercase tracking-[0.06em] text-muted">
-                            {term}
-                          </dt>
-                          <dd className="mt-1 text-base leading-relaxed sm:text-lg">
-                            {text}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </NoteMore>
-                </div>
-              </InView>
-            ))}
-          </ol>
+          <div className="mt-10 sm:mt-14">
+            <CaseFile
+              notes={e.notes}
+              copy={{ ...e.noteCase, terms: e.noteTerms }}
+            />
+          </div>
         </div>
       </section>
 
@@ -333,34 +292,14 @@ export function Engineering({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             <Label>{e.toolsLabel}</Label>
             <Heading>{e.toolsHeading}</Heading>
           </InView>
-          <dl className="mt-14 border-t border-text/20">
-            {e.tools.map((group, i) => (
-              <InView
-                key={group.title}
-                threshold={0.2}
-                className="grid gap-2 border-b border-text/20 py-6 lg:grid-cols-[4fr_8fr] lg:gap-12"
-              >
-                <dt
-                  className="rv flex items-center gap-3 text-lg font-semibold"
-                  style={step(0)}
-                >
-                  {group.accent ? (
-                    <span
-                      aria-hidden="true"
-                      className="size-2 rotate-45 bg-accent"
-                    />
-                  ) : null}
-                  {group.title}
-                </dt>
-                <dd
-                  className="rv text-lg leading-relaxed text-muted"
-                  style={step(Math.min(i, 1))}
-                >
-                  {group.items}
-                </dd>
-              </InView>
-            ))}
-          </dl>
+          <InView>
+            <p className="rv mt-6 max-w-[40rem] text-lg leading-relaxed text-muted" style={step(2)}>
+              {e.toolsIntro}
+            </p>
+          </InView>
+          <div className="mt-16 sm:mt-20">
+            <ChangePath stages={e.tools} />
+          </div>
         </div>
       </section>
 

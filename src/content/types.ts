@@ -69,6 +69,8 @@ export type WorkStory = {
   meta: string;
   body: string;
   link?: { href: string; label: string; external?: boolean };
+  /** The client's own words, only with their approval. */
+  testimonial?: { quote: string; author: string };
   /** Alt text for the screenshots, in order: browser, then phones. */
   alts: string[];
 };
@@ -276,7 +278,8 @@ export type EngineeringCopy = {
   }[];
   notesLabel: string;
   /** Phones: the button that opens a note's solution and check. */
-  noteMore: { open: string; close: string };
+  /** The case tracker: list label, "Case 01" prefix and the two ticket states. */
+  noteCase: { list: string; label: string; open: string; resolved: string };
   notesHeading: string;
   notesIntro: string;
   noteTerms: { problem: string; solution: string; check: string };
@@ -290,7 +293,9 @@ export type EngineeringCopy = {
   languages: { label: string; value: string };
   toolsLabel: string;
   toolsHeading: string;
-  tools: { title: string; items: string; accent?: boolean }[];
+  toolsIntro: string;
+  /** "El camino de un cambio": the stages a change goes through, in order. */
+  tools: { verb: string; caption: string; items: string[]; gate?: string }[];
   contactHeading: string;
   contactBody: string;
   contactEmail: string;
@@ -299,6 +304,8 @@ export type EngineeringCopy = {
 export type ContactCopy = {
   heading: string;
   body: string;
+  /** Alt text for Gabriel's portrait beside the invitation and in Mi historia. */
+  photoAlt: string;
   cta: string;
   response: string;
   emailPrompt: string;
