@@ -948,21 +948,39 @@ html[data-paused] .ladder-stone {
   clip-path: polygon(0 0, 0 100%, 100% 100%);
 }
 
-/* Hero headline waits for its line reveal (HeroHeadline.tsx); shown anyway after 1.5 s. */
-html[data-js] [data-hero-h1] {
-  visibility: hidden;
-  animation: hero-h1-fallback 0s 1.5s forwards;
+/* Hero headline: each word rises from behind its own mask (HeroHeadline.tsx). CSS only,
+   so it plays from the first paint and never holds back the page's largest element. */
+.hero-word {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  /* room for descenders (the g of "negocio") inside the mask */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
-@keyframes hero-h1-fallback {
-  to {
-    visibility: visible;
+.hero-word-in {
+  display: inline-block;
+  animation: hero-word-rise 900ms var(--ease-out-expo) both;
+  animation-delay: calc(100ms + var(--w, 0) * 45ms);
+}
+@keyframes hero-word-rise {
+  from {
+    transform: translateY(105%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-js] [data-hero-h1] {
-    visibility: visible;
+  .hero-word-in {
     animation: none;
   }
+}
+
+/* The night light fades in once it has drawn its first frame (HeroLight.tsx). */
+.hero-light {
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out-expo);
+}
+.hero-light[data-ready] {
+  opacity: 1;
 }
 
 /* The one pause switch (MotionToggle) also stills the CSS-driven bits. */
