@@ -2946,3 +2946,72 @@ html[data-paused] .cp-stone {
   line-height: 1;
   color: var(--color-accent);
 }
+
+/* ───────── 404: "4◆4", the zero is the stone that drops into its place ───────── */
+.nf-code {
+  display: flex;
+  align-items: center;
+  gap: 0.08em;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: clamp(6rem, 22vw, 15rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--color-cream);
+}
+.nf-stone-slot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 0.62em;
+  height: 0.72em;
+}
+.nf-stone {
+  width: 0.42em;
+  height: 0.42em;
+  rotate: 45deg;
+  background: radial-gradient(circle at 35% 35%, var(--color-cream) 0 12%, #f0a3ad 30%, var(--color-grana) 62%);
+  box-shadow:
+    0 0 0.08em 0.01em rgb(197 27 50 / 0.95),
+    0 0 0.35em 0.08em rgb(197 27 50 / 0.45);
+  animation: nf-drop 900ms var(--ease-out-expo) 250ms both;
+}
+.nf-halo {
+  position: absolute;
+  inset: -0.25em;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(197 27 50 / 0.28), transparent 65%);
+  animation:
+    nf-halo-in 600ms ease-out 900ms both,
+    nf-breathe 3.2s ease-in-out 1.5s infinite;
+}
+@keyframes nf-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.9em);
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes nf-halo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes nf-breathe {
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+html[data-paused] .nf-halo {
+  animation: nf-halo-in 600ms ease-out 900ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-stone,
+  .nf-halo {
+    animation: none;
+  }
+}

@@ -432,9 +432,11 @@ export const es: Dictionary = {
     closeMenu: "Cerrar menú",
   },
   notFound: {
-    title: "Página no encontrada",
-    body: "La página que buscas no existe o fue movida.",
+    title: "Esta página no está en su lugar.",
+    body: "Puede que el enlace esté mal escrito o que la página ya no exista. Desde aquí te llevo a lo que sí está.",
     cta: "Volver al inicio",
+    elsewhere: "O ve directo a",
+    talk: "¿Buscabas algo en específico? Escríbeme",
   },
   caseStudy: {
     back: "Proyectos",

@@ -323,6 +323,10 @@ export type NotFoundCopy = {
   title: string;
   body: string;
   cta: string;
+  /** Label over the list of pages that do exist. */
+  elsewhere: string;
+  /** Short reply line beside the WhatsApp link. */
+  talk: string;
 };
 
 export type FooterCopy = {
