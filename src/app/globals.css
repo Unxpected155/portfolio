@@ -1644,23 +1644,27 @@ html[data-intro="1"] .si-root {
   margin-top: 1.75rem;
   padding-left: 2.25rem;
 }
-.cf-steps::before,
-.cf-steps::after {
+/* The rail runs from one stone's centre to the next, never past the first or last. */
+.cf-step:not(:last-child)::before,
+.cf-step:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 5px;
-  top: 0.4rem;
-  bottom: 0.4rem;
+  left: calc(-2.25rem + 5px);
+  top: calc(0.2rem + 7px);
+  height: calc(100% + 1.4rem);
   width: 6px;
-  border-radius: 999px;
 }
-.cf-steps::before {
+.cf-step:not(:last-child)::before {
   background: color-mix(in srgb, var(--color-text) 9%, transparent);
 }
-.cf-steps::after {
-  background: linear-gradient(var(--color-grana), var(--color-accent) 45%, #5fbf8a 92%);
+.cf-step:not(:last-child)::after {
+  background: linear-gradient(var(--color-grana), var(--color-accent));
   box-shadow: 0 0 14px rgb(197 27 50 / 0.35);
   transform-origin: top;
+}
+.cf-step[data-kind="solution"]::after {
+  background: linear-gradient(var(--color-accent), #5fbf8a);
+  box-shadow: 0 0 14px rgb(95 191 138 / 0.3);
 }
 .cf-step {
   position: relative;
@@ -1708,8 +1712,9 @@ html[data-intro="1"] .si-root {
     animation: cf-in 600ms var(--ease-out-expo) both;
     animation-delay: calc(250ms + var(--s) * 650ms);
   }
-  html:not([data-paused]) .cf-ticket[data-live] .cf-steps::after {
-    animation: cf-rail 1.7s cubic-bezier(0.4, 0, 0.2, 1) 250ms both;
+  html:not([data-paused]) .cf-ticket[data-live] .cf-step::after {
+    animation: cf-rail 650ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: calc(450ms + var(--s) * 650ms);
   }
   html:not([data-paused]) .cf-ticket[data-live] .cf-status-open {
     animation: cf-open 2.15s ease-out both;
