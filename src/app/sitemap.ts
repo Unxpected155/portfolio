@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/content/projects";
 import { SITE_URL } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 const SERVICES = ["pagina-web", "sistema-a-la-medida", "automatizaciones-ia"];
 
 /** Every public page in both languages, each entry carrying its hreflang pair. */
