@@ -26,7 +26,7 @@ Emociones al entrar: alivio, confianza, y la sensación de algo premium y vivo, 
 
 ## Anti-references
 
-- Portafolio de programador: fondo negro, verde neón, terminales, código decorativo.
+- Portafolio de programador cliché: verde neón, terminales falsas, código decorativo de relleno. (El sitio sí es oscuro, en negro profundo neutro con texto crema y grana: ver DESIGN.md.)
 - Corporativo frío: fotos de banco de imágenes, azul y gris sin personalidad.
 - Exceso de movimiento: todo animado a la vez, lento, mareante en celular.
 - Plantilla "hecha con IA": degradados morados, tarjetas idénticas con íconos, frases vacías.
