@@ -283,7 +283,7 @@ export const es: Dictionary = {
       },
     ],
     notesLabel: "Notas de ingeniería",
-    noteMore: { open: "Ver cómo lo resolví", close: "Ocultar" },
+    noteCase: { list: "Casos", label: "Caso", open: "Abierto", resolved: "Resuelto" },
     notesHeading: "Cómo resuelvo problemas.",
     notesIntro:
       "La IA es una de mis herramientas, como Snyk o GitHub Advanced Security, no la que hace el trabajo por mí: identifico el problema, decido qué hacer, reviso cada cambio y compruebo que funcione. Con ella implemento más rápido. Estos son casos reales.",
@@ -322,7 +322,7 @@ export const es: Dictionary = {
         solution:
           "Definí las reglas de accesibilidad y las apliqué con IA: tamaños en rem, una fuente variable en un solo archivo y animaciones que se apagan con la preferencia de reducir movimiento.",
         check:
-          "Pruebas con Playwright en celular y computadora, en claro y oscuro: sin desbordes, sin errores en consola y con contraste AA.",
+          "Pruebas con Playwright en celular y computadora: sin desbordes, sin errores en consola y con contraste AA.",
       },
     ],
     experienceLabel: "Experiencia",

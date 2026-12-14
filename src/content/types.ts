@@ -276,7 +276,8 @@ export type EngineeringCopy = {
   }[];
   notesLabel: string;
   /** Phones: the button that opens a note's solution and check. */
-  noteMore: { open: string; close: string };
+  /** The case tracker: list label, "Case 01" prefix and the two ticket states. */
+  noteCase: { list: string; label: string; open: string; resolved: string };
   notesHeading: string;
   notesIntro: string;
   noteTerms: { problem: string; solution: string; check: string };

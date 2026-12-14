@@ -278,7 +278,7 @@ export const en: Dictionary = {
       },
     ],
     notesLabel: "Engineering notes",
-    noteMore: { open: "See how I solved it", close: "Hide" },
+    noteCase: { list: "Cases", label: "Case", open: "Open", resolved: "Resolved" },
     notesHeading: "How I solve problems.",
     notesIntro:
       "AI is one of my tools, like Snyk or GitHub Advanced Security, not something that does the work for me: I identify the problem, decide what to do, review every change and verify that it works. With it I implement faster. These are real cases.",
@@ -313,7 +313,7 @@ export const en: Dictionary = {
         problem: "My audience includes older people who enlarge their phone's text, and many sites break when they do.",
         solution:
           "I set the accessibility rules and applied them with AI: sizes in rem, one variable font file and animations that turn off with the reduced-motion preference.",
-        check: "Playwright tests on phone and desktop, light and dark: no overflow, no console errors and AA contrast.",
+        check: "Playwright tests on phone and desktop: no overflow, no console errors and AA contrast.",
       },
     ],
     experienceLabel: "Experience",
