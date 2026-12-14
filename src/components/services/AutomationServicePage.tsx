@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { ServicePortrait } from "@/components/services/ServicePortrait";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Plus, Receipt } from "lucide-react";
 import { InView } from "@/components/motion/InView";
@@ -29,7 +30,8 @@ export function AutomationServicePage({ lang, c, back }: { lang: Lang; c: Automa
     <>
       {/* 1 · The problem and the promise */}
       <section className="flex min-h-[88svh] items-center pt-24 pb-16 sm:pt-28">
-        <div className="mx-auto w-full max-w-[1200px] px-6">
+        <div className="relative mx-auto w-full max-w-[1200px] px-6">
+          <ServicePortrait lang={lang} />
           <Link
             href={`/${lang}#servicios`}
             className="group inline-flex min-h-12 items-center gap-2 text-muted transition-colors hover:text-text"

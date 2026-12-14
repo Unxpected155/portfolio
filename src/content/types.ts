@@ -299,6 +299,8 @@ export type EngineeringCopy = {
 export type ContactCopy = {
   heading: string;
   body: string;
+  /** Alt text for Gabriel's portrait beside the invitation and in Mi historia. */
+  photoAlt: string;
   cta: string;
   response: string;
   emailPrompt: string;

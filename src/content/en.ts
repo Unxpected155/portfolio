@@ -118,6 +118,7 @@ export const en: Dictionary = {
   contact: {
     heading: "Let's talk.",
     body: "Tell me what eats up your time at work. We'll look at it together and I'll tell you how I'd solve it.",
+    photoAlt: "Gabriel Porras, in glasses and a dark T-shirt, smiling with his hands together",
     cta: "Let's talk",
     response: "I reply within 24 hours.",
     emailPrompt: "Prefer email?",

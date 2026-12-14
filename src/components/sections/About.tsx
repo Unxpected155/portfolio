@@ -28,6 +28,16 @@ export function About({ dict }: { dict: Dictionary }) {
           >
             {about.heading}
           </h1>
+          {/* The person behind the story. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
+          <img
+            src="/images/gabriel/retrato.webp"
+            alt={dict.contact.photoAlt}
+            width={864}
+            height={1152}
+            className="rv mt-8 w-40 rounded-lg object-cover sm:w-56 lg:w-64"
+            style={step(2)}
+          />
         </InView>
 
         <div className="max-w-[36rem]">

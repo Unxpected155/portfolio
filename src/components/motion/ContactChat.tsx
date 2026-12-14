@@ -87,7 +87,8 @@ export function ContactChat({ lang, contact }: { lang: Lang; contact: ContactCop
       const st = ScrollTrigger.create({
         trigger: stage.current,
         start: "top top",
-        end: () => `+=${window.innerHeight * 1.9}`,
+        // phones: a shorter hold, so the WhatsApp button is fewer swipes away
+        end: () => `+=${window.innerHeight * (window.matchMedia("(max-width: 767px)").matches ? 1.1 : 1.9)}`,
         pin: true,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
@@ -108,7 +109,15 @@ export function ContactChat({ lang, contact }: { lang: Lang; contact: ContactCop
     <div ref={stage} className="cc-stage">
       <div className="cc-window" role="group" aria-label={lang === "es" ? "Conversación de ejemplo" : "Example conversation"}>
         <div className="flex items-center gap-3 border-b border-border bg-surface-2 px-5 py-3.5 text-text">
-          <span className="grid size-10 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent">GP</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
+          <img
+            src="/images/gabriel/retrato-sm.webp"
+            alt=""
+            width={40}
+            height={40}
+            loading="lazy"
+            className="size-10 rounded-full object-cover object-[50%_25%]"
+          />
           <div>
             <p className="font-bold">Gabriel Porras</p>
             <p className="text-sm text-muted" aria-live="off">

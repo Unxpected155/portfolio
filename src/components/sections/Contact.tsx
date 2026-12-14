@@ -35,9 +35,19 @@ export function Contact({ lang, dict }: { lang: Lang; dict: Dictionary }) {
       </InView>
       <div className="mx-auto mt-10 max-w-[1200px] px-6 sm:mt-12">
         <InView className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <p className="rv max-w-[32rem] text-xl leading-relaxed" style={step(1)}>
-            {contact.body}
-          </p>
+          {/* A face beside the invitation: people trust a person before a page. */}
+          <div className="rv flex max-w-[36rem] items-center gap-5" style={step(1)}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
+            <img
+              src="/images/gabriel/retrato-sm.webp"
+              alt={contact.photoAlt}
+              width={96}
+              height={96}
+              loading="lazy"
+              className="size-20 flex-none rounded-full object-cover object-[50%_25%] sm:size-24"
+            />
+            <p className="text-xl leading-relaxed">{contact.body}</p>
+          </div>
           {/* For whoever has already decided: the button, without the conversation. */}
           <div className="rv" style={step(2)}>
             <Magnetic strength={0.18}>

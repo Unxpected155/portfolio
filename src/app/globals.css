@@ -1525,7 +1525,7 @@ html[data-intro="1"] .si-root {
 }
 @media (prefers-reduced-motion: no-preference) {
   .cc-composer:not([data-on]) {
-    opacity: 0.25;
+    opacity: 0;
     transform: translateY(0.5rem);
     pointer-events: none;
   }
