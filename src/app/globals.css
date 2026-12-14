@@ -2523,6 +2523,9 @@ html[data-paused] .cp-stone {
   margin-top: 1rem;
 }
 .cp-items li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   padding: 0.3rem 0.65rem;
   border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
   border-radius: 6px;
@@ -2531,6 +2534,11 @@ html[data-paused] .cp-stone {
   transition:
     transform 500ms var(--ease-out-expo) calc(var(--k, 0) * 45ms),
     opacity 500ms var(--ease-out-expo) calc(var(--k, 0) * 45ms);
+}
+.cp-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
 }
 .cp-stage[data-gate] .cp-items li {
   border-color: rgb(232 88 86 / 0.45);
@@ -2594,14 +2602,14 @@ html[data-paused] .cp-stone {
   }
 }
 
-/* Desktop: the path runs left to right across six columns. */
+/* Desktop: the path runs left to right, one column per stage. */
 @media (min-width: 1024px) {
   .change-path {
     --cp-top: 0px;
   }
   .cp-list {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cp-cols, 5), minmax(0, 1fr));
   }
   .cp-stage,
   .cp-stage:last-child {
@@ -2611,7 +2619,7 @@ html[data-paused] .cp-stone {
   .cp-rider {
     left: calc(var(--cp-node) / 2);
     top: calc(var(--cp-node) / 2 - 1px);
-    width: var(--cp-len, calc(500% / 6));
+    width: var(--cp-len, calc(100% * (var(--cp-cols, 5) - 1) / var(--cp-cols, 5)));
     height: 2px;
   }
   .cp-fill,

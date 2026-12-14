@@ -375,7 +375,7 @@ export const es: Dictionary = {
     },
     toolsLabel: "Herramientas",
     toolsHeading: "Con lo que trabajo.",
-    toolsIntro: "Por dónde pasa un cambio, de la primera línea de código hasta que alguien lo usa. La seguridad va en medio, no al final.",
+    toolsIntro: "Por dónde pasa un cambio, de la primera línea de código hasta producción. La seguridad va en medio, no al final.",
     tools: [
       {
         verb: "Escribo",
@@ -395,18 +395,13 @@ export const es: Dictionary = {
       {
         verb: "Reviso seguridad",
         caption: "Antes de que llegue a producción.",
-        items: ["Snyk (SAST, SCA, contenedores)", "Apiiro", "SonarQube", "GitHub Advanced Security", "Spring Security", "JWT", "TLS"],
+        items: ["Snyk (SAST, SCA, contenedores)", "SonarQube", "GitHub Advanced Security", "Spring Security", "JWT", "TLS"],
         gate: "Pasa la revisión",
       },
       {
         verb: "Entrego",
         caption: "Empaquetado y desplegado.",
         items: ["Security gates en CI/CD", "Git y GitHub", "Docker", "Kubernetes"],
-      },
-      {
-        verb: "Vigilo",
-        caption: "Qué pasa cuando ya está en uso.",
-        items: ["Grafana"],
       },
     ],
     contactHeading: "Hablemos de ingeniería.",

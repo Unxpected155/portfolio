@@ -363,7 +363,7 @@ export const en: Dictionary = {
     languages: { label: "Languages", value: "Spanish · English" },
     toolsLabel: "Tools",
     toolsHeading: "What I work with.",
-    toolsIntro: "The path a change takes, from the first line of code to someone using it. Security sits in the middle, not at the end.",
+    toolsIntro: "The path a change takes, from the first line of code to production. Security sits in the middle, not at the end.",
     tools: [
       {
         verb: "Write",
@@ -383,18 +383,13 @@ export const en: Dictionary = {
       {
         verb: "Review security",
         caption: "Before it reaches production.",
-        items: ["Snyk (SAST, SCA, containers)", "Apiiro", "SonarQube", "GitHub Advanced Security", "Spring Security", "JWT", "TLS"],
+        items: ["Snyk (SAST, SCA, containers)", "SonarQube", "GitHub Advanced Security", "Spring Security", "JWT", "TLS"],
         gate: "Passes review",
       },
       {
         verb: "Ship",
         caption: "Packaged and deployed.",
         items: ["CI/CD security gates", "Git and GitHub", "Docker", "Kubernetes"],
-      },
-      {
-        verb: "Watch",
-        caption: "What happens once it is in use.",
-        items: ["Grafana"],
       },
     ],
     contactHeading: "Let's talk engineering.",

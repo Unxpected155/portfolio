@@ -6,6 +6,33 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 type Stage = { verb: string; caption: string; items: string[]; gate?: string };
 
+/** Simple Icons (CC0) in /public/icons/tools; dark marks recoloured to cream. */
+const ICONS: [string, string][] = [
+  ["TypeScript", "typescript"],
+  ["JavaScript", "javascript"],
+  ["Node.js", "nodedotjs"],
+  ["Java", "openjdk"],
+  ["Spring Boot", "springboot"],
+  ["React", "react"],
+  ["Next.js", "nextdotjs"],
+  ["PostgreSQL", "postgresql"],
+  ["MySQL", "mysql"],
+  ["MongoDB", "mongodb"],
+  ["Firebase", "firebase"],
+  ["GraphQL", "graphql"],
+  ["OpenAPI", "openapiinitiative"],
+  ["Snyk", "snyk"],
+  ["SonarQube", "sonarqubeserver"],
+  ["GitHub Advanced Security", "github"],
+  ["Spring Security", "spring"],
+  ["JWT", "jsonwebtokens"],
+  ["Git ", "git"],
+  ["Docker", "docker"],
+  ["Kubernetes", "kubernetes"],
+];
+const iconFor = (label: string) =>
+  ICONS.find(([name]) => label === name || (name.length > 4 && label.startsWith(name)) || label.startsWith(`${name} (`))?.[1];
+
 /**
  * "El camino de un cambio": the tools, ordered by where a change uses them.
  *
@@ -14,7 +41,7 @@ type Stage = { verb: string; caption: string; items: string[]; gate?: string };
  * as the stone reaches it. At the security stage the stone holds for a beat
  * while the gate checks it, then carries on to production.
  *
- * Desktop: the path runs left to right across six columns. Phones: top to
+ * Desktop: the path runs left to right, one column per stage. Phones: top to
  * bottom on the left edge. Without JS or with reduced motion the path rests
  * fully lit (--p defaults to 1 in CSS).
  */
@@ -75,7 +102,7 @@ export function ChangePath({ stages }: { stages: Stage[] }) {
             onRefresh: apply,
           },
         });
-        // Write → store → connect → reach the gate, hold while it checks, ship → watch.
+        // Write → store → connect → reach the gate, hold while it checks, then ship.
         tl.to(state, { t: gateAt, duration: gateAt, onUpdate: apply })
           .to(state, { t: gateAt, duration: 0.8, onUpdate: apply })
           .to(state, { t: last, duration: last - gateAt, onUpdate: apply });
@@ -95,7 +122,7 @@ export function ChangePath({ stages }: { stages: Stage[] }) {
   );
 
   return (
-    <div ref={root} className="change-path">
+    <div ref={root} className="change-path" style={{ "--cp-cols": stages.length } as CSSProperties}>
       <div aria-hidden="true" className="cp-track">
         <span className="cp-fill" />
       </div>
@@ -116,6 +143,17 @@ export function ChangePath({ stages }: { stages: Stage[] }) {
             <ul className="cp-items">
               {s.items.map((item, k) => (
                 <li key={item} style={{ "--k": k } as CSSProperties}>
+                  {iconFor(item) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`/icons/tools/${iconFor(item)}.svg`}
+                      alt=""
+                      width={14}
+                      height={14}
+                      loading="lazy"
+                      className="cp-icon"
+                    />
+                  ) : null}
                   {item}
                 </li>
               ))}
