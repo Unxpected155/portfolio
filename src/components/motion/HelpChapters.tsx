@@ -214,7 +214,7 @@ function Step({ i, item, on }: { i: number; item: HelpStep; on: boolean }) {
         >
           {item.title}
         </h3>
-        <p className="mt-3 text-lg text-muted">{item.body}</p>
+        <p className="mt-3 text-base text-muted">{item.body}</p>
       </div>
     </div>
   );

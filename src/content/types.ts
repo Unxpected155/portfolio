@@ -2,6 +2,8 @@ export type Lang = "es" | "en";
 
 export type NavCopy = {
   story: string;
+  /** "Servicios": the three services on the home page. */
+  services: string;
   help: string;
   work: string;
   contact: string;
@@ -69,6 +71,28 @@ export type WorkStory = {
   link?: { href: string; label: string; external?: boolean };
   /** Alt text for the screenshots, in order: browser, then phones. */
   alts: string[];
+};
+
+export type ServiceSlug = "pagina-web" | "sistema-a-la-medida" | "automatizaciones-ia";
+
+export type ServiceItem = {
+  slug: ServiceSlug;
+  title: string;
+  /** The client's own words for the problem. */
+  pain: string;
+  body: string;
+};
+
+export type ServicesCopy = {
+  label: string;
+  heading: string;
+  items: ServiceItem[];
+  /** Maintenance and support: a complement to every service, not a page of its own. */
+  care: string;
+  more: string;
+  /** The provisional service page, until each one is written. */
+  soonNote: string;
+  back: string;
 };
 
 export type WorkCopy = {
@@ -312,6 +336,7 @@ export type Dictionary = {
   hero: HeroCopy;
   about: AboutCopy;
   help: HelpCopy;
+  services: ServicesCopy;
   work: WorkCopy;
   contact: ContactCopy;
   engineering: EngineeringCopy;

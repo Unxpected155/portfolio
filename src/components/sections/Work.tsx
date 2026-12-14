@@ -58,7 +58,7 @@ export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
         </div>
 
         <InView className="mt-[var(--space-tight)] border-t border-border pt-10">
-          <div className="grid gap-4 text-lg text-muted xl:grid-cols-2 xl:gap-12">
+          <div className="grid gap-4 text-base text-muted xl:grid-cols-2 xl:gap-12">
             {work.backing.map((line, i) => (
               <p key={line} className="rv flex gap-3" style={step(i)}>
                 <span aria-hidden="true" className="mt-[0.6em] size-2 flex-none rotate-45 bg-accent" />
@@ -66,7 +66,7 @@ export function Work({ lang, dict }: { lang: Lang; dict: Dictionary }) {
               </p>
             ))}
           </div>
-          <p className="rv mt-10 text-lg" style={step(work.backing.length)}>
+          <p className="rv mt-10 text-base" style={step(work.backing.length)}>
             <span className="text-muted">{dict.footer.techPrompt}</span>{" "}
             <Link
               href={`/${lang}/ingenieria`}
@@ -103,7 +103,7 @@ function Story({ lang, story }: { lang: Lang; story: WorkStory }) {
         >
           {story.name}
         </h3>
-        <p className="rv mt-5 text-lg text-muted" style={step(2)}>
+        <p className="rv mt-5 text-base text-muted" style={step(2)}>
           {story.body}
         </p>
         {story.link ? (

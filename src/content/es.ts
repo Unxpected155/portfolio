@@ -4,8 +4,9 @@ export const es: Dictionary = {
   name: "Gabriel Porras Brenes",
   nav: {
     story: "Mi historia",
-    help: "Cómo te ayudo",
-    work: "Proyectos",
+    services: "Servicios",
+    help: "Así trabajamos",
+    work: "Clientes",
     contact: "Hablemos",
     otherLang: "English",
     tech: "Perfil técnico",
@@ -15,7 +16,7 @@ export const es: Dictionary = {
     subhead:
       "Escucho cómo trabajas hoy, construyo la solución que necesitas y te acompaño cuando empiezas a usarla.",
     cta: "Hablemos",
-    secondary: "Ver lo que he construido",
+    secondary: "Ver servicios",
     reassurance: "La primera conversación es sin costo.",
     proof: "Clientes en Costa Rica, España y Estados Unidos",
     phoneLabel: "Pantalla de inicio de la app de finanzas personales: cuánto dinero hay hoy y cuánto queda libre en el mes",
@@ -37,32 +38,60 @@ export const es: Dictionary = {
     },
   },
   help: {
-    label: "Cómo te ayudo",
-    heading: "Así trabajamos juntos.",
+    label: "Así trabajamos",
+    heading: "De la primera charla a tu negocio funcionando.",
     steps: [
       {
         title: "Escucho cómo trabajas.",
-        body: "Me cuentas tu día a día y qué te quita tiempo: el Excel que solo tú entiendes, los pedidos que se pierden en WhatsApp, lo que todavía haces a mano.",
+        body: "Me cuentas qué te quita tiempo: el Excel que solo tú entiendes, los pedidos que se pierden en WhatsApp.",
       },
       {
         title: "Construyo a tu medida.",
-        body: "Te muestro avances seguido, para que veas cómo toma forma y lo ajustemos juntos.",
+        body: "Te muestro avances seguido y lo ajustamos juntos.",
       },
       {
         title: "Te lo entrego y te acompaño.",
-        body: "Te enseño a usarlo y sigo disponible cuando empiezas a usarlo de verdad. Si algo no funciona como esperabas, lo ajustamos.",
+        body: "Te enseño a usarlo y sigo disponible. Si algo no funciona como esperabas, lo ajustamos.",
       },
     ],
   },
+  services: {
+    label: "Servicios",
+    heading: "¿Qué necesitas resolver?",
+    items: [
+      {
+        slug: "pagina-web",
+        title: "Página web para tu negocio",
+        pain: "«Nadie me encuentra en internet.»",
+        body: "Un sitio con tu estilo, que Google encuentra y que lleva a tus clientes directo a tu WhatsApp.",
+      },
+      {
+        slug: "sistema-a-la-medida",
+        title: "Sistema a la medida",
+        pain: "«Llevo todo en Excel, cuadernos o WhatsApp.»",
+        body: "Inventario, pedidos, citas o clientes en un solo lugar, y lo usas desde el celular como una app.",
+      },
+      {
+        slug: "automatizaciones-ia",
+        title: "Automatizaciones con IA",
+        pain: "«Pierdo horas en tareas que se repiten.»",
+        body: "Respuestas y avisos automáticos, y tus herramientas conectadas para que trabajen solas.",
+      },
+    ],
+    care: "Y después de entregarlo, lo sigo cuidando: dominio, correo, actualizaciones y seguridad.",
+    more: "Ver el servicio",
+    soonNote: "Estoy preparando esta página con todo el detalle. Mientras tanto, cuéntame qué necesitas y te digo cómo lo resolvería.",
+    back: "Volver al inicio",
+  },
   work: {
-    label: "Proyectos",
-    heading: "Lo que he construido.",
+    label: "Clientes",
+    heading: "En lo que he ayudado a mis clientes.",
     stories: [
       {
         key: "alli",
         name: "El portafolio de Alli",
         meta: "Diseñadora gráfica · Costa Rica",
-        body: "Alli quería empezar su emprendimiento de diseño gráfico y no tenía dónde mostrar su trabajo, ni siquiera redes sociales. Construimos su portafolio, allidisgraf.com, con su estilo, y ella misma lo actualiza desde un panel sencillo. Con esa base se animó a abrir sus redes y hoy comparte su trabajo para que más clientes la encuentren.",
+        body: "Alli empezaba su emprendimiento de diseño y no tenía dónde mostrar su trabajo. Construimos allidisgraf.com con su estilo, y ella misma lo actualiza. Con esa base abrió sus redes y hoy comparte su trabajo para que más clientes la encuentren.",
         link: { href: "https://allidisgraf.com", label: "Ver allidisgraf.com", external: true },
         alts: [
           "Página de inicio del portafolio de Alli en computadora: su nombre grande sobre manchas de acuarela",
@@ -73,22 +102,11 @@ export const es: Dictionary = {
         key: "dkolor",
         name: "D'Kolor Painting",
         meta: "Pintura y remodelación · Jacksonville, Estados Unidos",
-        body: "Una empresa familiar de pintura y remodelación que dependía del boca a boca y no tenía dónde mostrar su trabajo. Les construí un sitio en inglés y español donde el cliente desliza para ver el antes y el después de cada trabajo y pide su presupuesto por WhatsApp con un toque. También lo preparé para que Google lo encuentre.",
+        body: "Una empresa familiar de pintura que dependía del boca a boca. Su sitio, en inglés y español, muestra el antes y el después de cada trabajo y lleva el presupuesto a WhatsApp con un toque. También lo preparé para que Google lo encuentre.",
         link: { href: "/es/work/dkolor", label: "Ver el caso" },
         alts: [
           "Página de inicio de D'Kolor en computadora, con los botones para llamar o escribir por WhatsApp",
           "Comparador de antes y después en el celular: una pared sin pintar y la misma pared terminada",
-        ],
-      },
-      {
-        key: "finanzas",
-        name: "Mi app de finanzas",
-        meta: "La que empezó todo",
-        body: "La construí para mí: anoto lo que gasto, veo cuánto me queda en el mes y comparo contra mis meses anteriores. Funciona en el celular como una app y está pensada para manejar también las finanzas de un hogar.",
-        link: { href: "/es/work/finanzas", label: "Ver el caso" },
-        alts: [
-          "Pantalla de movimientos de la app de finanzas, con gastos del mes ordenados por día",
-          "Pantalla del presupuesto del mes, con lo planeado en cada categoría",
         ],
       },
     ],
