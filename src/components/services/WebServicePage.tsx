@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { InView } from "@/components/motion/InView";
 import { InviteHeading } from "@/components/motion/InviteHeading";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -11,6 +11,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import type { Lang } from "@/content/types";
 import type { WebServiceCopy } from "@/content/services/pagina-web";
 import { whatsappHref } from "@/lib/site";
+import { cn } from "@/lib/cn";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -177,7 +178,113 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
         </div>
       </section>
 
-      {/* 5 · How we work, in one line */}
+      {/* 5 · The offer: two packages on one base, the extras, then the care plan */}
+      <section id="paquetes" className="border-t border-border py-[var(--space-tight)]">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <InView>
+            <H2>{c.packages.heading}</H2>
+            <p className="rv mt-4 max-w-[60ch] text-base text-muted" style={step(1)}>
+              {c.packages.base}
+            </p>
+          </InView>
+          <InView className="mt-10 grid gap-5 lg:grid-cols-2">
+            {c.packages.items.map((pk, i) => {
+              const top = i === c.packages.items.length - 1;
+              return (
+                <article
+                  key={pk.name}
+                  className={cn(
+                    "rv relative flex flex-col rounded-3xl border p-7 sm:p-9",
+                    top ? "border-accent/60 bg-surface" : "border-border",
+                  )}
+                  style={step(i)}
+                >
+                  {top ? (
+                    <span className="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-on-accent sm:left-9">
+                      {c.packages.recommended}
+                    </span>
+                  ) : null}
+                  <h3 className="text-[length:var(--text-h2)] leading-[1.1] tracking-[-0.02em]">{pk.name}</h3>
+                  <p className="mt-2 text-base text-muted">{pk.for}</p>
+                  <span aria-hidden="true" className="mt-6 block h-px w-full bg-border" />
+                  {pk.lead ? <p className="mt-6 text-base font-semibold text-text">{pk.lead}</p> : null}
+                  <ul className={cn("space-y-3", pk.lead ? "mt-3" : "mt-6")}>
+                    {pk.features.map((f) => (
+                      <li key={f} className="flex gap-3 text-base text-text">
+                        <Check className="mt-1 size-4 flex-none text-accent" aria-hidden="true" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-8">
+                    {top ? (
+                      <Button href={whatsappHref(lang, pk.message)} external={waExternal}>
+                        <WhatsAppIcon className="size-5" />
+                        {pk.cta}
+                      </Button>
+                    ) : (
+                      <a
+                        href={whatsappHref(lang, pk.message)}
+                        {...(waExternal ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                        className="group inline-flex min-h-12 items-center gap-2 font-semibold text-text underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
+                      >
+                        {pk.cta}
+                        <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </InView>
+          <InView className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+            <p className="rv text-sm font-semibold tracking-[0.08em] text-muted uppercase" style={step(0)}>
+              {c.packages.extrasLabel}
+            </p>
+            {c.packages.extras.map((x, i) => (
+              <span key={x} className="rv flex items-center gap-2 text-base text-text" style={step(i + 1)}>
+                <Plus className="size-4 text-accent" aria-hidden="true" />
+                {x}
+              </span>
+            ))}
+          </InView>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-[var(--space-tight)]">
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          <InView>
+            <h2
+              className="rv max-w-[16ch] text-[length:var(--text-h1)] leading-[1.08] tracking-[-0.03em]"
+              style={step(0)}
+            >
+              {c.care.heading}
+            </h2>
+            <p className="rv mt-4 max-w-[40ch] text-base text-muted" style={step(1)}>
+              {c.care.lead}
+            </p>
+          </InView>
+          <InView>
+            <ol className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+              {c.care.items.map((it, i) => (
+                <li key={it.title} className="rv" style={step(i)}>
+                  <span className="text-sm font-semibold tabular-nums text-accent" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="mt-2 block text-lg font-semibold text-text">{it.title}</span>
+                  <span className="mt-1 block text-base text-muted">{it.body}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="rv mt-8 flex gap-3 border-t border-border pt-6 text-base text-text" style={step(4)}>
+              <span aria-hidden="true" className="mt-[0.55em] size-2 flex-none rotate-45 bg-accent" />
+              {c.care.terms}
+            </p>
+          </InView>
+        </div>
+      </section>
+
+      {/* 6 · How we work, in one line */}
       <section className="border-t border-border py-[var(--space-tight)]">
         <div className="mx-auto max-w-[1200px] px-6">
           <InView>
@@ -203,7 +310,7 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
         </div>
       </section>
 
-      {/* 6 · Questions */}
+      {/* 7 · Questions */}
       <section className="border-t border-border py-[var(--space-tight)]">
         <div className="mx-auto grid max-w-[1200px] gap-10 px-6 lg:grid-cols-[4fr_8fr] lg:gap-16">
           <InView className="lg:sticky lg:top-32 lg:self-start">
@@ -240,7 +347,7 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
         </div>
       </section>
 
-      {/* 7 · Close */}
+      {/* 8 · Close */}
       <section className="border-t border-border pt-[var(--space-pause)] pb-[var(--space-section)]">
         <InView className="mx-auto max-w-[1200px] px-6" threshold={0.5}>
           <InviteHeading

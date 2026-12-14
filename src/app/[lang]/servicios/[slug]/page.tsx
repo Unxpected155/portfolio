@@ -75,6 +75,15 @@ export default async function ServicePage({
         areaServed: { "@type": "Country", name: "Costa Rica" },
         url: `${SITE_URL}/${found.lang}/servicios/pagina-web`,
         provider: { "@type": "Person", name: dict.name, url: `${SITE_URL}/${found.lang}` },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: c.packages.heading,
+          itemListElement: c.packages.items.map((pk) => ({
+            "@type": "Offer",
+            name: `${c.title} · ${pk.name}`,
+            description: `${pk.for} ${pk.features.join(" ")}`,
+          })),
+        },
       },
       {
         "@context": "https://schema.org",

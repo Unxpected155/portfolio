@@ -14,6 +14,16 @@ export type WebServiceCopy = {
   get: { heading: string; pillars: { title: string; body: string }[]; optionalLabel: string; optional: { title: string; body: string }[] };
   /** The example business used by both animations (illustrative, not a client). */
   demo: { query: string; business: string; tagline: string; domain: string; cta: string; message: string; found: string; care: string; result: string; replay: string };
+  /** Two packages on the shared base; the second is the recommended one. */
+  packages: {
+    heading: string;
+    base: string;
+    recommended: string;
+    items: { name: string; for: string; lead?: string; features: string[]; message: string; cta: string }[];
+    extrasLabel: string;
+    extras: string[];
+  };
+  care: { heading: string; lead: string; items: { title: string; body: string }[]; terms: string };
   proof: {
     heading: string;
     alli: { meta: string; name: string; body: string; link: string };
@@ -60,10 +70,44 @@ export const webService: Record<Lang, WebServiceCopy> = {
       ],
       optionalLabel: "Si lo quieres",
       optional: [
-        { title: "Panel para cambiarla tú", body: "Cambias textos y fotos sin depender de nadie." },
         { title: "En dos idiomas, sin costo extra", body: "En español e inglés, para que también te encuentren turistas y clientes de afuera." },
         { title: "Ayuda para empezar en redes", body: "Te ayudo a preparar tus primeras publicaciones, como el primer reel de Alli." },
       ],
+    },
+    packages: {
+      heading: "Elige cómo la quieres",
+      base: "Los dos incluyen todo lo de arriba: tu estilo, WhatsApp, Google, tu dominio y tu correo, los textos, 15 días de ajustes y el primer mes de cuidado.",
+      recommended: "Recomendada",
+      items: [
+        {
+          name: "Esencial",
+          for: "Para el que está empezando y necesita que lo encuentren.",
+          features: ["Una página con todo: quién eres, qué ofreces, cómo trabajas y cómo contactarte.", "Los cambios los hago yo con el plan mensual."],
+          message: "Hola Gabriel, me interesa la página Esencial para mi negocio.",
+          cta: "Quiero la Esencial",
+        },
+        {
+          name: "Completa",
+          for: "Para el negocio que ya tiene clientes y trabajo que mostrar.",
+          lead: "Todo lo de Esencial, y además:",
+          features: ["Hasta 5 páginas: inicio, servicios, galería de trabajos, sobre ti y contacto.", "Panel para cambiar tú mismo fotos y precios.", "Tu ficha de Google Maps creada y conectada a tu página."],
+          message: "Hola Gabriel, me interesa la página Completa para mi negocio.",
+          cta: "Quiero la Completa",
+        },
+      ],
+      extrasLabel: "Si lo necesitas, se agrega",
+      extras: ["Citas o reservas en línea", "Menú o catálogo", "Más reseñas en Google"],
+    },
+    care: {
+      heading: "Después de la entrega, yo me encargo",
+      lead: "El primer mes va incluido. Después decides si lo mantienes con una cuota mensual.",
+      items: [
+        { title: "En línea, segura y con respaldos.", body: "El hosting, el dominio y el correo a mi cargo, con seguridad y actualizaciones al día." },
+        { title: "Si algo falla, me entero yo primero.", body: "Te aviso y lo resuelvo." },
+        { title: "Un reporte cada mes.", body: "Cuánta gente entró, de dónde vino y cuántos te escribieron." },
+        { title: "Hasta 3 cambios al mes.", body: "Un texto, una foto, un precio o un horario. Aunque tengas panel, me escribes y lo hago." },
+      ],
+      terms: "Cancelas cuando quieras, sin multa. Tu página y tu dominio siguen siendo tuyos.",
     },
     proof: {
       heading: "Negocios que ya tienen la suya",
@@ -88,13 +132,13 @@ export const webService: Record<Lang, WebServiceCopy> = {
     faq: {
       heading: "Preguntas frecuentes",
       items: [
-        { q: "¿Cuánto cuesta?", a: "Depende de lo que necesites: cuántas secciones lleva, si quieres un panel para cambiarla tú y si hay que preparar textos o fotos. Tenerla en dos idiomas no cuesta más. En la primera conversación, que es gratis, lo vemos y te doy un precio cerrado antes de empezar. Ese precio no cambia, a menos que tú pidas algo nuevo." },
+        { q: "¿Cuánto cuesta?", a: "Depende del paquete y de los extras que necesites. Tenerla en dos idiomas no cuesta más. En la primera conversación, que es gratis, lo vemos y te doy un precio cerrado antes de empezar. Ese precio no cambia, a menos que tú pidas algo nuevo." },
         { q: "¿Cuánto tarda?", a: "Te doy la fecha de entrega junto con el precio. Mientras la construyo, te muestro avances." },
         { q: "Ya tengo Instagram, ¿para qué una página?", a: "Tus redes son prestadas: las reglas y el alcance los decide la plataforma. Tu página es tuya, Google la encuentra y reúne en un solo lugar tu trabajo, cómo contactarte y dónde estás. Las dos se ayudan." },
         { q: "¿Qué necesito tener listo?", a: "Tu logo si ya tienes uno y fotos de tu trabajo. Los textos los escribimos juntos a partir de una conversación." },
         { q: "¿El dominio y el correo quedan a mi nombre?", a: "Sí, son tuyos. Si un día quieres cambiar de proveedor, te los llevas." },
-        { q: "¿Hay pagos después de la entrega?", a: "El primer mes del plan de cuidado va incluido. Después decides si lo mantienes: por una cuota mensual me encargo de que tu página siga en línea, segura y al día, con respaldos y hasta 3 cambios pequeños al mes (un texto, una foto, un precio o un horario). Si necesitas más cambios ese mes, tienen un costo aparte que te digo antes de hacerlos. Puedes cancelarlo cuando quieras, sin multa, y tu página y tu dominio siguen siendo tuyos. Aparte, el dominio se renueva una vez al año a tu nombre." },
-        { q: "¿Puedo cambiar cosas yo mismo?", a: "Si eliges el panel, sí. Si no, me escribes y lo cambio." },
+        { q: "¿Hay pagos después de la entrega?", a: "Solo si quieres el plan de cuidado, que tiene el primer mes incluido. Si necesitas más de 3 cambios en un mes, tienen un costo aparte que te digo antes de hacerlos. Aparte, el dominio se renueva una vez al año a tu nombre." },
+        { q: "¿Puedo cambiar cosas yo mismo?", a: "Con la página Completa tienes un panel para cambiar fotos y precios. Con cualquiera de las dos, me escribes y lo cambio." },
         { q: "¿Me ayudas a aparecer en Google?", a: "Sí. La dejo preparada para que Google entienda de qué trata tu negocio y dónde estás. No prometo el primer lugar: eso no lo puede prometer nadie con honestidad." },
         { q: "¿Y si después necesito un sistema para mi negocio?", a: "También lo hago: inventario, pedidos, citas o clientes en un solo lugar. Mira Sistema a la medida." },
       ],
@@ -140,10 +184,44 @@ export const webService: Record<Lang, WebServiceCopy> = {
       ],
       optionalLabel: "If you want it",
       optional: [
-        { title: "A panel to edit it yourself", body: "Change texts and photos without depending on anyone." },
         { title: "In two languages, at no extra cost", body: "In Spanish and English, so tourists and customers abroad find you too." },
         { title: "Help getting started on social media", body: "I help you prepare your first posts, like Alli's first reel." },
       ],
+    },
+    packages: {
+      heading: "Choose how you want it",
+      base: "Both include everything above: your style, WhatsApp, Google, your domain and email, the copy, 15 days of adjustments and the first month of care.",
+      recommended: "Recommended",
+      items: [
+        {
+          name: "Essential",
+          for: "For someone starting out who needs to be found.",
+          features: ["One page with everything: who you are, what you offer, how you work and how to reach you.", "I make the changes through the monthly plan."],
+          message: "Hi Gabriel, I'm interested in the Essential website for my business.",
+          cta: "I want Essential",
+        },
+        {
+          name: "Complete",
+          for: "For a business that already has customers and work to show.",
+          lead: "Everything in Essential, plus:",
+          features: ["Up to 5 pages: home, services, gallery, about and contact.", "A panel to change photos and prices yourself.", "Your Google Maps listing created and linked to your site."],
+          message: "Hi Gabriel, I'm interested in the Complete website for my business.",
+          cta: "I want Complete",
+        },
+      ],
+      extrasLabel: "If you need it, add",
+      extras: ["Online appointments or bookings", "A menu or catalog", "More Google reviews"],
+    },
+    care: {
+      heading: "After launch, I take care of it",
+      lead: "The first month is included. Then you decide whether to keep it for a monthly fee.",
+      items: [
+        { title: "Online, secure and backed up.", body: "Hosting, domain and email handled by me, with security and updates kept current." },
+        { title: "If something breaks, I know first.", body: "I let you know and fix it." },
+        { title: "A report every month.", body: "How many people visited, where they came from and how many messaged you." },
+        { title: "Up to 3 changes a month.", body: "A text, a photo, a price or opening hours. Even with a panel, message me and I do it." },
+      ],
+      terms: "Cancel any time, no penalty. Your site and domain stay yours.",
     },
     proof: {
       heading: "Businesses that already have theirs",
@@ -168,13 +246,13 @@ export const webService: Record<Lang, WebServiceCopy> = {
     faq: {
       heading: "Questions",
       items: [
-        { q: "How much does it cost?", a: "It depends on what you need: how many sections, whether you want a panel to edit it yourself, and whether texts or photos need preparing. Two languages cost nothing extra. In the first conversation, which is free, we go through it and I give you a fixed price before we start. That price doesn't change unless you ask for something new." },
+        { q: "How much does it cost?", a: "It depends on the package and the extras you need. Two languages cost nothing extra. In the first conversation, which is free, we go through it and I give you a fixed price before we start. That price doesn't change unless you ask for something new." },
         { q: "How long does it take?", a: "I give you the delivery date together with the price. While I build it, I show you progress." },
         { q: "I already have Instagram. Why a website?", a: "Your social accounts are borrowed: the platform sets the rules and the reach. Your site is yours, Google finds it, and it brings your work, how to reach you and where you are together in one place. The two help each other." },
         { q: "What do I need to have ready?", a: "Your logo if you have one, and photos of your work. We write the texts together from a conversation." },
         { q: "Are the domain and email in my name?", a: "Yes, they're yours. If you ever want to change providers, you take them with you." },
-        { q: "Are there payments after launch?", a: "The first month of the care plan is included. Then you decide whether to keep it: for a monthly fee I keep your site online, secure and up to date, with backups and up to 3 small changes a month (a text, a photo, a price or opening hours). If you need more changes that month, they cost extra and I tell you the price before doing them. You can cancel any time with no penalty, and your site and domain stay yours. Separately, the domain renews once a year in your name." },
-        { q: "Can I change things myself?", a: "If you choose the panel, yes. If not, message me and I change it." },
+        { q: "Are there payments after launch?", a: "Only if you want the care plan, whose first month is included. If you need more than 3 changes in a month, they cost extra and I tell you the price before doing them. Separately, the domain renews once a year in your name." },
+        { q: "Can I change things myself?", a: "With the Complete website you get a panel to change photos and prices. With either one, message me and I change it." },
         { q: "Will you help me show up on Google?", a: "Yes. I set it up so Google understands what your business is about and where you are. I don't promise first place: nobody can honestly promise that." },
         { q: "What if I later need a system for my business?", a: "I build those too: inventory, orders, appointments or customers in one place. See A custom system." },
       ],
