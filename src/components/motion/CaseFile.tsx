@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { Check } from "lucide-react";
+import { Check, Wrench, X } from "lucide-react";
 import type { EngineeringNote } from "@/content/types";
 
 type Copy = {
@@ -15,7 +15,8 @@ type Copy = {
 /**
  * "Cómo resuelvo problemas" as a case tracker: one case at a time, chosen from
  * a list of tabs. Each case plays as a ticket: it opens red ("Abierto"), the
- * problem, the fix and the check arrive in order along a rail that fills, and
+ * problem (a failing mark), the fix and the check (a passing mark) arrive in
+ * order like a CI checks list, and
  * the ticket closes green ("Resuelto"). It plays when the ticket comes into
  * view and again when another case is picked; nothing rotates on its own.
  *
@@ -130,7 +131,15 @@ export function CaseFile({ notes, copy }: { notes: EngineeringNote[]; copy: Copy
           <ol className="cf-steps">
             {steps.map((s, k) => (
               <li key={s.kind} className="cf-step" data-kind={s.kind} style={{ "--s": k } as CSSProperties}>
-                <span aria-hidden="true" className="cf-dot" />
+                <span aria-hidden="true" className="cf-mark">
+                  {s.kind === "problem" ? (
+                    <X strokeWidth={3} />
+                  ) : s.kind === "solution" ? (
+                    <Wrench strokeWidth={2.5} />
+                  ) : (
+                    <Check strokeWidth={3} />
+                  )}
+                </span>
                 <p className="cf-term">{s.term}</p>
                 <p className="cf-text">{s.text}</p>
               </li>

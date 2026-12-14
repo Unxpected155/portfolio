@@ -1640,54 +1640,42 @@ html[data-intro="1"] .si-root {
   text-wrap: balance;
 }
 .cf-steps {
-  position: relative;
   margin-top: 1.75rem;
-  padding-left: 2.25rem;
-}
-/* The rail runs from one stone's centre to the next, never past the first or last. */
-.cf-step:not(:last-child)::before,
-.cf-step:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: calc(-2.25rem + 5px);
-  top: calc(0.2rem + 7px);
-  height: calc(100% + 1.4rem);
-  width: 6px;
-}
-.cf-step:not(:last-child)::before {
-  background: color-mix(in srgb, var(--color-text) 9%, transparent);
-}
-.cf-step:not(:last-child)::after {
-  background: linear-gradient(var(--color-grana), var(--color-accent));
-  box-shadow: 0 0 14px rgb(197 27 50 / 0.35);
-  transform-origin: top;
-}
-.cf-step[data-kind="solution"]::after {
-  background: linear-gradient(var(--color-accent), #5fbf8a);
-  box-shadow: 0 0 14px rgb(95 191 138 / 0.3);
 }
 .cf-step {
   position: relative;
+  padding-left: 2.75rem;
 }
 .cf-step + .cf-step {
-  margin-top: 1.4rem;
+  margin-top: 1.5rem;
 }
-.cf-dot {
+/* Status marks like a CI checks list: failing, fixing, passing. No connecting line. */
+.cf-mark {
   position: absolute;
-  left: calc(-2.25rem + 1px);
-  top: 0.2rem;
-  width: 14px;
-  height: 14px;
-  rotate: 45deg;
-  background: var(--color-accent);
-  box-shadow: 0 0 0 4px var(--color-surface);
-  z-index: 1;
+  left: 0;
+  top: -0.2rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  color: #ffa3a1;
+  background: rgb(232 88 86 / 0.14);
+  border: 1.5px solid rgb(232 88 86 / 0.55);
 }
-.cf-step[data-kind="solution"] .cf-dot {
-  background: var(--color-cream);
+.cf-mark svg {
+  width: 0.9rem;
+  height: 0.9rem;
 }
-.cf-step[data-kind="check"] .cf-dot {
-  background: #5fbf8a;
+.cf-step[data-kind="solution"] .cf-mark {
+  color: var(--color-cream);
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-color: color-mix(in srgb, var(--color-text) 35%, transparent);
+}
+.cf-step[data-kind="check"] .cf-mark {
+  color: #8fe0b0;
+  background: rgb(95 191 138 / 0.14);
+  border-color: rgb(95 191 138 / 0.55);
 }
 .cf-term {
   font-size: 0.8125rem;
@@ -1712,9 +1700,9 @@ html[data-intro="1"] .si-root {
     animation: cf-in 600ms var(--ease-out-expo) both;
     animation-delay: calc(250ms + var(--s) * 650ms);
   }
-  html:not([data-paused]) .cf-ticket[data-live] .cf-step::after {
-    animation: cf-rail 650ms cubic-bezier(0.4, 0, 0.2, 1) both;
-    animation-delay: calc(450ms + var(--s) * 650ms);
+  html:not([data-paused]) .cf-ticket[data-live] .cf-mark {
+    animation: cf-pop 500ms var(--ease-out-expo) both;
+    animation-delay: calc(250ms + var(--s) * 650ms);
   }
   html:not([data-paused]) .cf-ticket[data-live] .cf-status-open {
     animation: cf-open 2.15s ease-out both;
@@ -1722,8 +1710,10 @@ html[data-intro="1"] .si-root {
   html:not([data-paused]) .cf-ticket[data-live] .cf-status-done {
     animation: cf-done 500ms var(--ease-out-expo) 2.05s both;
   }
-  html:not([data-paused]) .cf-ticket[data-live] .cf-step[data-kind="check"] .cf-dot {
-    animation: cf-flash 900ms var(--ease-out-expo) 2.05s both;
+  html:not([data-paused]) .cf-ticket[data-live] .cf-step[data-kind="check"] .cf-mark {
+    animation:
+      cf-pop 500ms var(--ease-out-expo) 1.55s both,
+      cf-flash 900ms var(--ease-out-expo) 2.05s both;
   }
 }
 @keyframes cf-in {
@@ -1732,9 +1722,10 @@ html[data-intro="1"] .si-root {
     transform: translateY(10px);
   }
 }
-@keyframes cf-rail {
+@keyframes cf-pop {
   from {
-    transform: scaleY(0);
+    opacity: 0;
+    transform: scale(0.6);
   }
 }
 @keyframes cf-open {
