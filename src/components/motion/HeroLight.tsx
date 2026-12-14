@@ -126,174 +126,197 @@ export function HeroLight({ className }: { className?: string }) {
   }, [paused]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const section = canvas?.closest("section");
-    if (!canvas || !section) return;
-    const gl = canvas.getContext("webgl", { antialias: false, depth: false, stencil: false, alpha: false }) as WebGLRenderingContext | null;
-    if (!gl) {
-      canvas.dataset.failed = "";
-      return;
-    }
-    const prog = gl.createProgram();
-    if (!prog) return;
-    for (const [type, src] of [
-      [gl.VERTEX_SHADER, VERT],
-      [gl.FRAGMENT_SHADER, FRAG],
-    ] as const) {
-      const sh = gl.createShader(type);
-      if (!sh) return;
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    // Start after the page has loaded and the browser is idle, so the shader never
+    // competes with the first paint of the headline (the page's LCP).
+    let cancelled = false;
+    let cleanup: (() => void) | void;
+    const begin = () => {
+      if (!cancelled) cleanup = setup();
+    };
+    const idle = () =>
+      typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(begin, { timeout: 1500 }) : setTimeout(begin, 300);
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", idle);
+      cleanup?.();
+    };
+
+    function setup(): (() => void) | void {
+      const canvas = canvasRef.current;
+      const section = canvas?.closest("section");
+      if (!canvas || !section) return;
+      const gl = canvas.getContext("webgl", { antialias: false, depth: false, stencil: false, alpha: false }) as WebGLRenderingContext | null;
+      if (!gl) {
         canvas.dataset.failed = "";
         return;
       }
-      gl.attachShader(prog, sh);
-      gl.deleteShader(sh);
-    }
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      canvas.dataset.failed = "";
-      return;
-    }
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(prog, "aPos");
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-    gl.useProgram(prog);
-    const U = {} as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
-    for (const n of UNIFORMS) U[n] = gl.getUniformLocation(prog, n);
-
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const small = window.matchMedia("(max-width: 1023px)").matches;
-    const quality = small ? 0.4 : 0.55;
-
-    // scroll: 0 while the hero fills the screen, 1 once it has left
-    let scroll = 0;
-    const st = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: "bottom top",
-      onUpdate: (self) => (scroll = self.progress),
-    });
-
-    let target: { x: number; y: number } | null = null;
-    const onMove = (e: PointerEvent) => {
-      const r = section.getBoundingClientRect();
-      target = { x: ((e.clientX - r.left) / r.width) * 2 - 1, y: ((e.clientY - r.top) / r.height) * 2 - 1 };
-    };
-    const onLeave = () => (target = null);
-    section.addEventListener("pointermove", onMove);
-    section.addEventListener("pointerdown", onMove);
-    section.addEventListener("pointerleave", onLeave);
-
-    // The header turns solid once the night hero has scrolled out from under it.
-    const header = document.querySelector<HTMLElement>(".site-header");
-    const solid = () => {
-      if (!header) return;
-      const under = section.getBoundingClientRect().bottom > header.offsetHeight;
-      if (under) delete header.dataset.solid;
-      else header.dataset.solid = "";
-      // over the hero but scrolled: a tinted glass bar, so the copy never runs under bare type
-      if (under && window.scrollY > 8) header.dataset.tint = "";
-      else delete header.dataset.tint;
-    };
-    solid();
-    window.addEventListener("scroll", solid, { passive: true });
-
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    io.observe(canvas);
-
-    let raf = 0;
-    let last = performance.now();
-    let clock = 3;
-    let shownScroll = 0;
-    let frameSkip = 0;
-    const ptr = { on: 0, nx: 0, ny: 0 };
-
-    const draw = (dt: number) => {
-      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-      const cw = Math.max(1, Math.round(canvas.clientWidth * dpr * quality));
-      const ch = Math.max(1, Math.round(canvas.clientHeight * dpr * quality));
-      if (canvas.width !== cw || canvas.height !== ch) {
-        canvas.width = cw;
-        canvas.height = ch;
+      const prog = gl.createProgram();
+      if (!prog) return;
+      for (const [type, src] of [
+        [gl.VERTEX_SHADER, VERT],
+        [gl.FRAGMENT_SHADER, FRAG],
+      ] as const) {
+        const sh = gl.createShader(type);
+        if (!sh) return;
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+          canvas.dataset.failed = "";
+          return;
+        }
+        gl.attachShader(prog, sh);
+        gl.deleteShader(sh);
       }
-      const aspect = cw / ch;
-      const k = (r: number) => 1 - Math.exp(-dt * r);
-      shownScroll += (scroll - shownScroll) * (still ? 1 : k(6));
-      ptr.on += ((target && !still ? 1 : 0) - ptr.on) * k(4);
-      ptr.nx += ((target ? target.x : 0) - ptr.nx) * k(target ? 6 : 1.5);
-      ptr.ny += ((target ? target.y : 0) - ptr.ny) * k(target ? 6 : 1.5);
-      // resting: a sheet just starting to fan open; leaving: it curls into a ring
-      const r = rig(0.18 + shownScroll * 1.25, aspect);
-      gl.viewport(0, 0, cw, ch);
-      gl.uniform2f(U.uRes, cw, ch);
-      gl.uniform1f(U.uZoom, r.zoom);
-      gl.uniform1f(U.uTime, clock);
-      gl.uniform2f(U.uApex, small ? 0 : aspect * r.zoom * 0.22, r.ay);
-      gl.uniform1f(U.uBeta, r.beta);
-      gl.uniform1f(U.uPhi, r.phi);
-      gl.uniform1f(U.uRho0, r.rho0);
-      gl.uniform1f(U.uKv, r.kv);
-      gl.uniform1f(U.uEdge, r.edge);
-      gl.uniform1f(U.uClosed, r.closed);
-      gl.uniform3f(U.uPtr, ptr.nx * aspect * r.zoom * 0.5, -ptr.ny * r.zoom * 0.5, ptr.on);
-      gl.uniform1f(U.uExposure, 0.95 * (1 - shownScroll * 0.55));
-      gl.uniform1f(U.uGrain, still ? 0 : 0.03);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        canvas.dataset.failed = "";
+        return;
+      }
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(prog, "aPos");
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.useProgram(prog);
+      const U = {} as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
+      for (const n of UNIFORMS) U[n] = gl.getUniformLocation(prog, n);
 
-    const frame = (now: number) => {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const small = window.matchMedia("(max-width: 1023px)").matches;
+      const quality = small ? 0.4 : 0.55;
+
+      // scroll: 0 while the hero fills the screen, 1 once it has left
+      let scroll = 0;
+      const st = ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: "bottom top",
+        onUpdate: (self) => (scroll = self.progress),
+      });
+
+      let target: { x: number; y: number } | null = null;
+      const onMove = (e: PointerEvent) => {
+        const r = section.getBoundingClientRect();
+        target = { x: ((e.clientX - r.left) / r.width) * 2 - 1, y: ((e.clientY - r.top) / r.height) * 2 - 1 };
+      };
+      const onLeave = () => (target = null);
+      section.addEventListener("pointermove", onMove);
+      section.addEventListener("pointerdown", onMove);
+      section.addEventListener("pointerleave", onLeave);
+
+      // The header turns solid once the night hero has scrolled out from under it.
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const solid = () => {
+        if (!header) return;
+        const under = section.getBoundingClientRect().bottom > header.offsetHeight;
+        if (under) delete header.dataset.solid;
+        else header.dataset.solid = "";
+        // over the hero but scrolled: a tinted glass bar, so the copy never runs under bare type
+        if (under && window.scrollY > 8) header.dataset.tint = "";
+        else delete header.dataset.tint;
+      };
+      solid();
+      window.addEventListener("scroll", solid, { passive: true });
+
+      let visible = true;
+      const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+      io.observe(canvas);
+
+      let raf = 0;
+      let last = performance.now();
+      let clock = 3;
+      let shownScroll = 0;
+      let frameSkip = 0;
+      const ptr = { on: 0, nx: 0, ny: 0 };
+
+      const draw = (dt: number) => {
+        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        const cw = Math.max(1, Math.round(canvas.clientWidth * dpr * quality));
+        const ch = Math.max(1, Math.round(canvas.clientHeight * dpr * quality));
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+        }
+        const aspect = cw / ch;
+        const k = (r: number) => 1 - Math.exp(-dt * r);
+        shownScroll += (scroll - shownScroll) * (still ? 1 : k(6));
+        ptr.on += ((target && !still ? 1 : 0) - ptr.on) * k(4);
+        ptr.nx += ((target ? target.x : 0) - ptr.nx) * k(target ? 6 : 1.5);
+        ptr.ny += ((target ? target.y : 0) - ptr.ny) * k(target ? 6 : 1.5);
+        // resting: a sheet just starting to fan open; leaving: it curls into a ring
+        const r = rig(0.18 + shownScroll * 1.25, aspect);
+        gl.viewport(0, 0, cw, ch);
+        gl.uniform2f(U.uRes, cw, ch);
+        gl.uniform1f(U.uZoom, r.zoom);
+        gl.uniform1f(U.uTime, clock);
+        gl.uniform2f(U.uApex, small ? 0 : aspect * r.zoom * 0.22, r.ay);
+        gl.uniform1f(U.uBeta, r.beta);
+        gl.uniform1f(U.uPhi, r.phi);
+        gl.uniform1f(U.uRho0, r.rho0);
+        gl.uniform1f(U.uKv, r.kv);
+        gl.uniform1f(U.uEdge, r.edge);
+        gl.uniform1f(U.uClosed, r.closed);
+        gl.uniform3f(U.uPtr, ptr.nx * aspect * r.zoom * 0.5, -ptr.ny * r.zoom * 0.5, ptr.on);
+        gl.uniform1f(U.uExposure, 0.95 * (1 - shownScroll * 0.55));
+        gl.uniform1f(U.uGrain, still ? 0 : 0.03);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+
+      const frame = (now: number) => {
+        raf = requestAnimationFrame(frame);
+        const dt = Math.min(0.064, (now - last) / 1000);
+        last = now;
+        // hidden, or covered by the intro: nothing to show, nothing to draw
+      if (!visible || document.hidden || document.documentElement.dataset.intro === "1") return;
+        // phones: every other frame is enough for slow light
+        if (small && (frameSkip ^= 1)) return;
+        if (!pausedRef.current) clock += dt * (small ? 2 : 1);
+        draw(small ? dt * 2 : dt);
+      };
+
+      if (still) {
+        draw(1);
+        canvas.dataset.ready = "";
+        const redraw = () => draw(1);
+        window.addEventListener("resize", redraw);
+        return () => {
+          window.removeEventListener("resize", redraw);
+          window.removeEventListener("scroll", solid);
+          if (header) {
+          delete header.dataset.solid;
+          delete header.dataset.tint;
+        }
+          st.kill();
+          io.disconnect();
+          section.removeEventListener("pointermove", onMove);
+          section.removeEventListener("pointerdown", onMove);
+          section.removeEventListener("pointerleave", onLeave);
+        };
+      }
+      draw(0.016); // one frame right away, so the light is there when the intro lifts
+      canvas.dataset.ready = "";
       raf = requestAnimationFrame(frame);
-      const dt = Math.min(0.064, (now - last) / 1000);
-      last = now;
-      if (!visible || document.hidden) return;
-      // phones: every other frame is enough for slow light
-      if (small && (frameSkip ^= 1)) return;
-      if (!pausedRef.current) clock += dt * (small ? 2 : 1);
-      draw(small ? dt * 2 : dt);
-    };
-
-    if (still) {
-      draw(1);
-      const redraw = () => draw(1);
-      window.addEventListener("resize", redraw);
       return () => {
-        window.removeEventListener("resize", redraw);
+        cancelAnimationFrame(raf);
         window.removeEventListener("scroll", solid);
         if (header) {
-        delete header.dataset.solid;
-        delete header.dataset.tint;
-      }
+          delete header.dataset.solid;
+          delete header.dataset.tint;
+        }
         st.kill();
         io.disconnect();
         section.removeEventListener("pointermove", onMove);
         section.removeEventListener("pointerdown", onMove);
         section.removeEventListener("pointerleave", onLeave);
+        if (!gl.isContextLost()) {
+          gl.deleteProgram(prog);
+          gl.deleteBuffer(buf);
+        }
       };
     }
-    raf = requestAnimationFrame(frame);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", solid);
-      if (header) {
-        delete header.dataset.solid;
-        delete header.dataset.tint;
-      }
-      st.kill();
-      io.disconnect();
-      section.removeEventListener("pointermove", onMove);
-      section.removeEventListener("pointerdown", onMove);
-      section.removeEventListener("pointerleave", onLeave);
-      if (!gl.isContextLost()) {
-        gl.deleteProgram(prog);
-        gl.deleteBuffer(buf);
-      }
-    };
   }, []);
 
   return <canvas ref={canvasRef} aria-hidden="true" className={className} />;
