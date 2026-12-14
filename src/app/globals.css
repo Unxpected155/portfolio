@@ -54,6 +54,10 @@
 
 html {
   color-scheme: dark;
+  /* Keep the scrollbar's space while the intro locks scrolling, so pinned sections measured
+     before the scrollbar appears are not 15px too wide (that caused a sideways scroll). */
+  scrollbar-gutter: stable;
+  overflow-x: clip;
 }
 
 /* Fuentes desde next/font (variables en <html>) */
