@@ -1591,24 +1591,23 @@ html[data-intro="1"] .si-root {
   .menu-pill { transform: translate(0, -50%); }
 }
 
-/* ───────── "Hablemos." entrance: letters rise, the stone lands as the full stop ───────── */
+/* ───────── "Hablemos." entrance: firm and surprising. The letters slam down onto the
+   line with no bounce, the word recoils from the hit, then the grana stone stamps in as
+   the full stop and a shockwave rings out from it. ───────── */
 .invite {
   position: relative;
   isolation: isolate;
 }
 .invite-mask {
   display: inline-block;
-  /* room for the descenders and the stone's drop, without moving the layout */
-  padding: 0.12em 0.08em 0.12em 0;
-  margin: -0.12em -0.08em -0.12em 0;
-  overflow: hidden;
   white-space: nowrap;
 }
 .invite-char {
   display: inline-block;
-  will-change: transform;
+  will-change: transform, opacity;
 }
 .invite-stone {
+  position: relative;
   display: inline-block;
   width: 0.15em;
   height: 0.15em;
@@ -1617,59 +1616,83 @@ html[data-intro="1"] .si-root {
   transform: rotate(45deg);
   transform-origin: 50% 100%;
 }
-.invite-glow {
+.invite-stone::after {
+  /* the shockwave */
+  content: "";
   position: absolute;
-  z-index: -1;
-  left: -10%;
-  top: -40%;
-  width: 90%;
-  height: 180%;
-  background: radial-gradient(closest-side, rgb(197 27 50 / 0.32), transparent 70%);
+  inset: -40%;
+  border: 0.04em solid var(--color-grana-light);
   opacity: 0;
   pointer-events: none;
 }
-html[data-js] .in-view-scope:not([data-inview]) .invite-char {
-  transform: translateY(110%) rotate(4deg);
+.invite-glow {
+  position: absolute;
+  z-index: -1;
+  left: -8%;
+  top: -30%;
+  width: 96%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgb(197 27 50 / 0.4), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
 }
+html[data-js] .in-view-scope:not([data-inview]) .invite-char,
 html[data-js] .in-view-scope:not([data-inview]) .invite-stone {
   opacity: 0;
 }
+html[data-js] .in-view-scope[data-inview] .invite-mask {
+  animation: invite-recoil 260ms cubic-bezier(0.2, 0, 0, 1) 520ms both;
+}
 html[data-js] .in-view-scope[data-inview] .invite-char {
-  animation: invite-rise 1000ms var(--ease-out-expo) both;
-  animation-delay: calc(var(--c) * 45ms);
+  animation: invite-slam 440ms cubic-bezier(0.7, 0, 0.84, 0) both;
+  animation-delay: calc(var(--c) * 22ms);
 }
 html[data-js] .in-view-scope[data-inview] .invite-stone {
-  animation: invite-stone 900ms both;
-  animation-delay: calc(var(--c) * 45ms + 380ms);
+  animation: invite-stamp 520ms both;
+  animation-delay: 780ms;
+}
+html[data-js] .in-view-scope[data-inview] .invite-stone::after {
+  animation: invite-wave 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 1040ms;
 }
 html[data-js] .in-view-scope[data-inview] .invite-glow {
-  animation: invite-glow 1800ms ease-out both;
-  animation-delay: calc(8 * 45ms + 560ms);
+  animation: invite-glow 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 1020ms;
 }
-@keyframes invite-rise {
-  from { transform: translateY(110%) rotate(4deg); }
-  to { transform: translateY(0) rotate(0deg); }
+@keyframes invite-slam {
+  0% { opacity: 0; transform: translateY(-0.55em) scale(1.12); filter: blur(6px); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
-@keyframes invite-stone {
-  0% { opacity: 0; transform: translateY(-1.1em) rotate(45deg); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
-  8% { opacity: 1; }
-  55% { transform: translateY(0) rotate(45deg) scale(1.25, 0.7); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  75% { transform: translateY(-0.06em) rotate(45deg) scale(0.95, 1.05); }
+@keyframes invite-recoil {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(0.035em) scaleY(0.985); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+@keyframes invite-stamp {
+  0% { opacity: 0; transform: translateY(-2.2em) rotate(45deg) scale(1.6); animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  10% { opacity: 1; }
+  50% { transform: translateY(0) rotate(45deg) scale(1.35, 0.6); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
   100% { opacity: 1; transform: translateY(0) rotate(45deg) scale(1); }
 }
+@keyframes invite-wave {
+  0% { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(9); }
+}
 @keyframes invite-glow {
-  0% { opacity: 0; transform: scale(0.7); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.15); }
+  0% { opacity: 0; transform: scale(0.85); }
+  20% { opacity: 1; }
+  100% { opacity: 0.25; transform: scale(1.05); }
 }
 @media (prefers-reduced-motion: reduce) {
+  html[data-js] .in-view-scope .invite-mask,
   html[data-js] .in-view-scope .invite-char,
   html[data-js] .in-view-scope .invite-stone,
+  html[data-js] .in-view-scope .invite-stone::after,
   html[data-js] .in-view-scope .invite-glow {
     animation: none !important;
-    transform: none;
-    opacity: 1;
   }
-  html[data-js] .in-view-scope .invite-stone { transform: rotate(45deg); }
-  html[data-js] .in-view-scope .invite-glow { opacity: 0; }
+  html[data-js] .in-view-scope .invite-char { opacity: 1; transform: none; }
+  html[data-js] .in-view-scope .invite-stone { opacity: 1; transform: rotate(45deg); }
+  html[data-js] .in-view-scope .invite-glow { opacity: 0.25; }
 }

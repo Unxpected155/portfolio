@@ -1,11 +1,10 @@
 import type { CSSProperties } from "react";
 
 /**
- * "Hablemos." entrance (CSS only, played once by the parent InView): the letters
- * rise out of a mask one after another, then the full stop arrives as the
- * logo's grana stone: it drops in, squashes on the baseline and settles, and a
- * soft grana light blooms behind the word and fades. Reduced motion and no-JS
- * show the finished word.
+ * "Hablemos." entrance (CSS only, played once by the parent InView), firm and
+ * surprising: the letters slam down onto the line with no bounce and the word
+ * recoils from the hit; then the full stop stamps in as the logo's grana stone
+ * and a shockwave rings out from it. Reduced motion and no-JS show the word.
  */
 export function InviteHeading({ text, className }: { text: string; className?: string }) {
   const hasStop = /[.]$/.test(text);
