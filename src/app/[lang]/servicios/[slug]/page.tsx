@@ -9,6 +9,8 @@ import type { Lang } from "@/content/types";
 import { whatsappHref } from "@/lib/site";
 import { WebServicePage } from "@/components/services/WebServicePage";
 import { webService } from "@/content/services/pagina-web";
+import { SystemServicePage } from "@/components/services/SystemServicePage";
+import { systemService } from "@/content/services/sistema";
 
 const SITE_URL = "https://gabrielporrasdev.com";
 
@@ -33,6 +35,14 @@ export async function generateMetadata({
   const { lang, slug } = await params;
   const found = find(lang, slug);
   if (!found) return {};
+  if (slug === "sistema-a-la-medida") {
+    const c = systemService[found.lang];
+    return {
+      title: c.metaTitle,
+      description: c.metaDescription,
+      alternates: { languages: { es: "/es/servicios/sistema-a-la-medida", en: "/en/servicios/sistema-a-la-medida" } },
+    };
+  }
   if (slug === "pagina-web") {
     const c = webService[found.lang];
     return {
@@ -61,6 +71,40 @@ export default async function ServicePage({
   if (!found) notFound();
   const { dict, item } = found;
   const wa = whatsappHref(found.lang);
+
+  if (slug === "sistema-a-la-medida") {
+    const c = systemService[found.lang];
+    const jsonLd = [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: c.title,
+        description: c.metaDescription,
+        serviceType: c.title,
+        areaServed: { "@type": "Country", name: "Costa Rica" },
+        url: `${SITE_URL}/${found.lang}/servicios/sistema-a-la-medida`,
+        provider: { "@type": "Person", name: dict.name, url: `${SITE_URL}/${found.lang}` },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: c.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ];
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+        <SystemServicePage lang={found.lang} c={c} back={dict.services.back} />
+      </>
+    );
+  }
 
   if (slug === "pagina-web") {
     const c = webService[found.lang];
