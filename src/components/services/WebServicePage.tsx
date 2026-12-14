@@ -264,20 +264,21 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
               {c.care.lead}
             </p>
           </InView>
-          <InView>
-            <ol className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+          <InView className="care-list" threshold={0.25}>
+            <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
               {c.care.items.map((it, i) => (
-                <li key={it.title} className="rv" style={step(i)}>
-                  <span className="text-sm font-semibold tabular-nums text-accent" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
+                <li key={it.title} className="care-item relative pt-5" style={step(i)}>
+                  <span aria-hidden="true" className="care-rule" />
+                  <span aria-hidden="true" className="care-num">
+                    <span>{String(i + 1).padStart(2, "0")}</span>
                   </span>
-                  <span className="mt-2 block text-lg font-semibold text-text">{it.title}</span>
-                  <span className="mt-1 block text-base text-muted">{it.body}</span>
+                  <span className="care-text mt-3 block text-lg font-semibold text-text">{it.title}</span>
+                  <span className="care-text mt-1 block text-base text-muted">{it.body}</span>
                 </li>
               ))}
             </ol>
-            <p className="rv mt-8 flex gap-3 border-t border-border pt-6 text-base text-text" style={step(4)}>
-              <span aria-hidden="true" className="mt-[0.55em] size-2 flex-none rotate-45 bg-accent" />
+            <p className="care-terms mt-9 flex gap-3 border-t border-border pt-6 text-base text-text">
+              <span aria-hidden="true" className="care-diamond mt-[0.55em] size-2 flex-none bg-accent" />
               {c.care.terms}
             </p>
           </InView>
@@ -290,14 +291,16 @@ export function WebServicePage({ lang, c, back }: { lang: Lang; c: WebServiceCop
           <InView>
             <H2>{c.steps.heading}</H2>
           </InView>
-          <InView as="ol" className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <InView as="ol" className="steps-track mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" threshold={0.4}>
             {c.steps.items.map((item, i) => (
-              <li key={item} className="rv" style={step(i)}>
-                <span className="text-sm font-semibold tabular-nums text-muted" aria-hidden="true">
+              <li key={item} className="step-item" style={step(i)}>
+                <span className="step-num font-display text-[length:var(--text-h2)] leading-none font-semibold tabular-nums" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="mt-3 block h-px w-full bg-border" aria-hidden="true" />
-                <span className="mt-4 block text-lg font-semibold text-text">{item}</span>
+                <span className="step-line mt-4" aria-hidden="true">
+                  <span className="step-node" />
+                </span>
+                <span className="step-text mt-5 block text-lg font-semibold text-text">{item}</span>
               </li>
             ))}
           </InView>

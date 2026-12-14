@@ -1714,13 +1714,13 @@ html[data-js] .nav-enter {
 
 /* Service FAQ: no native marker; the answer slides open. */
 .faq summary::-webkit-details-marker { display: none; }
-.faq[open] > p { animation: faq-open 400ms var(--ease-out-expo) both; }
+
 @keyframes faq-open {
   from { opacity: 0; transform: translateY(-0.5rem); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .faq[open] > p { animation: none; }
+
 }
 
 /* ───────── Service demo: the example business's site in a phone (MiniSite) ───────── */
@@ -1907,4 +1907,146 @@ html[data-js] .nav-enter {
 @media (prefers-reduced-motion: reduce) {
   .ms-url, .ms-site, .ms-wa, .ms-badge, .sd-results > li, .sd-chat { transition: none; }
   .ms-tap::after { animation: none; }
+}
+
+/* ───────── Página web: care plan, how we work, questions (motion-design: Premium) ─────────
+   Entrances play once when the list scrolls in (InView sets data-inview). Only transform,
+   opacity and clip move. Without scripting, or with reduced motion, everything is at rest. */
+
+/* Care plan: each promise opens with a hairline that draws, then its numeral rises out of a
+   mask as an outline and fills grana, then the words settle. 120 ms between promises. */
+.care-rule {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--color-border);
+  transform-origin: left;
+}
+.care-num {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.care-num > span {
+  display: inline-block;
+  color: var(--color-accent);
+  -webkit-text-stroke: 1px var(--color-accent);
+}
+.care-diamond { transform: rotate(45deg); }
+
+@media (scripting: enabled) {
+  .care-list:not([data-inview]) .care-rule { transform: scaleX(0); }
+  .care-list:not([data-inview]) .care-num > span { transform: translateY(105%); color: transparent; }
+  .care-list:not([data-inview]) .care-text { opacity: 0; transform: translateY(0.75rem); }
+  .care-list:not([data-inview]) .care-terms { opacity: 0; }
+  .care-list:not([data-inview]) .care-diamond { transform: rotate(-135deg) scale(0); }
+}
+.care-rule {
+  transition: transform 900ms var(--ease-out-expo) calc(var(--i, 0) * 120ms);
+}
+.care-num > span {
+  transition:
+    transform 800ms var(--ease-out-expo) calc(var(--i, 0) * 120ms + 150ms),
+    color 600ms var(--ease-out-expo) calc(var(--i, 0) * 120ms + 650ms);
+}
+.care-text {
+  transition:
+    opacity 600ms var(--ease-out-expo) calc(var(--i, 0) * 120ms + 350ms),
+    transform 700ms var(--ease-out-expo) calc(var(--i, 0) * 120ms + 350ms);
+}
+.care-terms { transition: opacity 600ms var(--ease-out-expo) 1000ms; }
+.care-diamond { transition: transform 700ms var(--ease-out-expo) 1000ms; }
+
+/* How we work: one grana line travels across the four steps; as it reaches each one the
+   diamond lights, the numeral turns from quiet to full, and the step's words settle. */
+.step-num {
+  display: block;
+  color: var(--color-text);
+  transition: color 500ms var(--ease-out-expo) calc(var(--i, 0) * 320ms + 300ms);
+}
+.step-line {
+  position: relative;
+  display: block;
+  height: 1px;
+  background: var(--color-border);
+}
+.step-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform-origin: left;
+  transition: transform 420ms cubic-bezier(0.45, 0, 0.55, 1) calc(var(--i, 0) * 320ms);
+}
+.step-node {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: -0.275rem;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+  transition: transform 500ms var(--ease-out-expo) calc(var(--i, 0) * 320ms);
+}
+.step-item:last-child .step-node::after {
+  content: "";
+  position: absolute;
+  inset: -0.35rem;
+  border: 1px solid var(--color-accent);
+  opacity: 0;
+}
+.steps-track[data-inview] .step-item:last-child .step-node::after {
+  animation: step-ring 1.6s var(--ease-out-expo) 1.4s 2;
+}
+@keyframes step-ring {
+  0% { opacity: 0.9; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+.step-text {
+  transition:
+    opacity 600ms var(--ease-out-expo) calc(var(--i, 0) * 320ms + 250ms),
+    transform 700ms var(--ease-out-expo) calc(var(--i, 0) * 320ms + 250ms);
+}
+@media (scripting: enabled) {
+  .steps-track:not([data-inview]) .step-num { color: var(--color-border); }
+  .steps-track:not([data-inview]) .step-line::after { transform: scaleX(0); }
+  .steps-track:not([data-inview]) .step-node { transform: rotate(45deg) scale(0); }
+  .steps-track:not([data-inview]) .step-text { opacity: 0; transform: translateY(0.75rem); }
+}
+
+/* Questions: the answer opens and closes by height instead of jumping (Chrome, Edge,
+   Safari 18+, Firefox 143+), its words fade up as it opens, the summary warms on hover. */
+:root { interpolate-size: allow-keywords; }
+.faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 480ms var(--ease-out-expo),
+    content-visibility 480ms allow-discrete;
+}
+.faq[open]::details-content { block-size: auto; }
+.faq summary { transition: color 200ms ease; }
+.faq summary:hover { color: var(--color-accent); }
+.faq > p {
+  opacity: 0;
+  transform: translateY(-0.4rem);
+  transition:
+    opacity 380ms var(--ease-out-expo),
+    transform 480ms var(--ease-out-expo);
+}
+.faq[open] > p { opacity: 1; transform: none; transition-delay: 90ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .care-rule, .care-num > span, .care-text, .care-terms, .care-diamond,
+  .step-num, .step-line::after, .step-node, .step-text,
+  .faq::details-content, .faq > p {
+    transition: none;
+  }
+  .steps-track[data-inview] .step-item:last-child .step-node::after { animation: none; }
 }
