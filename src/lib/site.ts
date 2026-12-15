@@ -28,6 +28,15 @@ export const site = {
     es: "/Gabriel_Porras_Brenes_CV_ES.pdf",
     en: "/Gabriel_Porras_Brenes_CV.pdf",
   },
+  /**
+   * Umami Cloud analytics (no cookies, so no consent banner). The website ID is
+   * public by design: it ships in the page. Empty = no analytics script.
+   * Only gabrielporrasdev.com is counted, never localhost or previews.
+   */
+  umami: {
+    websiteId: "",
+    domain: "gabrielporrasdev.com",
+  },
 } as const;
 
 /** WhatsApp link with the prefilled message, or the contact section while the number is pending. */

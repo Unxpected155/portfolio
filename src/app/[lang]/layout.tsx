@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { TrackClicks } from "@/components/analytics/TrackClicks";
+import { site } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { Atkinson_Hyperlegible_Next, Figtree } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
@@ -79,6 +81,14 @@ export default async function LangLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript + motionInitScript + introInitScript }} />
+        {site.umami.websiteId ? (
+          <script
+            defer
+            src="https://cloud.umami.is/script.js"
+            data-website-id={site.umami.websiteId}
+            data-domains={site.umami.domain}
+          />
+        ) : null}
       </head>
       <body className="flex min-h-full flex-col antialiased">
         <noscript>
@@ -90,6 +100,7 @@ export default async function LangLayout({
           {dict.a11y.skipToContent}
         </a>
         <SmoothScroll />
+        <TrackClicks />
         <TransitionProvider>
           <Header lang={typedLang} dict={dict} />
           <main id="main-content" className="flex-1">
