@@ -34,7 +34,7 @@ export const site = {
    * Only gabrielporrasdev.com is counted, never localhost or previews.
    */
   umami: {
-    websiteId: "",
+    websiteId: "4c971736-7349-4a3b-be1c-63aae3d4a9aa",
     domain: "gabrielporrasdev.com",
   },
 } as const;
