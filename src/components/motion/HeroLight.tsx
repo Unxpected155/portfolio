@@ -6,7 +6,8 @@
  * The same fractal-noise sheet as StoneIntro hangs from a cream flare at the top
  * of the hero. Scrolling is the one variable: as the hero leaves the screen the
  * sheet curls (same fan rig as the intro) into a ring and dims. The pointer
- * drags the light in a small eddy. Rendered at reduced resolution, paused off
+ * drags the light in a small eddy. Rendered at full resolution (stepping down only
+ * if the device can't keep up), paused off
  * screen, in a hidden tab or with the global pause; reduced motion draws one
  * still frame.
  */
@@ -186,7 +187,12 @@ export function HeroLight({ className }: { className?: string }) {
 
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const small = window.matchMedia("(max-width: 1023px)").matches;
-      const quality = small ? 0.4 : 0.55;
+      // Render scale. Start sharp; if the first frames are slow, step down once.
+      // (A low scale gets stretched by the browser and reads as pixelated.)
+      let quality = small ? 0.8 : 1;
+      const floor = small ? 0.55 : 0.7;
+      let probeFrames = 0;
+      let probeTime = 0;
 
       // scroll: 0 while the hero fills the screen, 1 once it has left
       let scroll = 0;
@@ -261,7 +267,8 @@ export function HeroLight({ className }: { className?: string }) {
         gl.uniform1f(U.uClosed, r.closed);
         gl.uniform3f(U.uPtr, ptr.nx * aspect * r.zoom * 0.5, -ptr.ny * r.zoom * 0.5, ptr.on);
         gl.uniform1f(U.uExposure, 0.95 * (1 - shownScroll * 0.55));
-        gl.uniform1f(U.uGrain, still ? 0 : 0.03);
+        // grain is per render pixel: fade it out as the scale drops so it never turns blocky
+        gl.uniform1f(U.uGrain, still ? 0 : 0.03 * clamp01((quality - 0.5) * 2));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
 
@@ -275,6 +282,12 @@ export function HeroLight({ className }: { className?: string }) {
         if (small && (frameSkip ^= 1)) return;
         if (!pausedRef.current) clock += dt * (small ? 2 : 1);
         draw(small ? dt * 2 : dt);
+        // measure ~40 frames (skipping warm-up); too slow → drop to the floor scale
+        if (quality > floor && probeFrames < 50) {
+          probeFrames++;
+          if (probeFrames > 10) probeTime += dt;
+          if (probeFrames === 50 && probeTime / 40 > (small ? 0.045 : 0.024)) quality = floor;
+        }
       };
 
       if (still) {
