@@ -260,7 +260,7 @@ export function BuildPhone({
                 className={cn(
                   "bp-item rounded-2xl border p-5 transition-[border-color,background-color,opacity] duration-500 sm:p-6",
                   current ? "border-border bg-surface" : "border-transparent",
-                  lit ? "opacity-100" : "opacity-45",
+                  lit ? "opacity-100" : "opacity-75",
                 )}
               >
                 <span className="flex items-center gap-3 text-lg font-semibold text-text sm:text-xl">

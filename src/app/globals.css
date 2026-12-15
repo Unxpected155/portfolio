@@ -2321,7 +2321,7 @@ html[data-js] .nav-enter {
     transform 700ms var(--ease-out-expo) calc(var(--i, 0) * 320ms + 250ms);
 }
 @media (scripting: enabled) {
-  .steps-track:not([data-inview]) .step-num { color: var(--color-border); }
+  .steps-track:not([data-inview]) .step-num { color: var(--color-faint); }
   .steps-track:not([data-inview]) .step-line::after { transform: scaleX(0); }
   .steps-track:not([data-inview]) .step-node { transform: rotate(45deg) scale(0); }
   .steps-track:not([data-inview]) .step-text { opacity: 0; transform: translateY(0.75rem); }
