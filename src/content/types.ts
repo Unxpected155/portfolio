@@ -332,6 +332,8 @@ export type NotFoundCopy = {
 export type FooterCopy = {
   techPrompt: string;
   techLink: string;
+  /** One line under the technical band's heading: what they will find there. */
+  techBody: string;
   builtWith: string;
   rights: string;
 };

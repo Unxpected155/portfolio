@@ -416,6 +416,7 @@ export const es: Dictionary = {
   footer: {
     techPrompt: "¿Eres de un equipo técnico?",
     techLink: "Ver mi perfil técnico",
+    techBody: "Seguridad de aplicaciones, desarrollo full-stack, código vulnerable y corregido, y mi CV de una página.",
 
     builtWith: "Hecho con Next.js, Tailwind y GSAP",
     rights: "Todos los derechos reservados.",
