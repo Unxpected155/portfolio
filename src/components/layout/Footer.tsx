@@ -11,21 +11,20 @@ const icon =
 
 /**
  * Footer (final pass): on the page's 1200 px wrap like every section, the
- * logo, the three contact icons (44 px targets), the link for technical
- * teams, and a quiet last line with the year and S.D.G. No monospace.
+ * band for technical teams above it, then the logo and the three contact
+ * icons (44 px targets), and a quiet last line with the year and S.D.G. No monospace.
  */
 export function Footer({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border">
+      <TechPrompt lang={lang} dict={dict} />
       <div className="mx-auto max-w-[1200px] px-6 pt-12 pb-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <Link href={`/${lang}`} aria-label={dict.name} className="inline-flex min-h-11 w-fit items-center rounded-lg">
             <Logo className="h-8" />
           </Link>
-
-          <TechPrompt lang={lang} dict={dict} />
 
           <div className="-ml-3 flex items-center gap-1 lg:ml-0">
             <a href={`mailto:${site.email}`} aria-label={`Email: ${site.email}`} className={icon}>

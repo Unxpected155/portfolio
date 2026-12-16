@@ -403,6 +403,7 @@ export const en: Dictionary = {
   footer: {
     techPrompt: "On a technical team?",
     techLink: "See my technical profile",
+    techBody: "Application security, full-stack development, vulnerable and fixed code, and my one-page CV.",
 
     builtWith: "Built with Next.js, Tailwind & GSAP",
     rights: "All rights reserved.",
