@@ -43,7 +43,7 @@ export const automationService: Record<Lang, AutomationServiceCopy> = {
     title: "Automatizaciones con IA para tu negocio",
     pain: "«Pierdo horas en tareas que se repiten.»",
     lead: "Un asistente contesta las preguntas de siempre y las tareas del día se hacen solas. Tú te quedas con lo que necesita una persona.",
-    reassurance: "La primera conversación es gratis. Antes de empezar te digo el precio y cuánto cuesta usarla cada mes.",
+    reassurance: "La consulta tiene un costo y se descuenta del proyecto si seguimos. Antes de empezar te digo el precio y cuánto cuesta usarla cada mes.",
     waMessage: "Hola Gabriel, me interesa automatizar tareas de mi negocio.",
     demoIntro: {
       heading: "Un día con tu asistente",
@@ -133,12 +133,12 @@ export const automationService: Record<Lang, AutomationServiceCopy> = {
     faq: {
       heading: "Preguntas frecuentes",
       items: [
-        { q: "¿Cuánto cuesta?", a: "Depende de qué quieras automatizar. En la primera conversación, que es gratis, lo vemos y te doy un precio cerrado. Aparte, te digo cuánto cuesta usarla cada mes." },
+        { q: "¿Cuánto cuesta?", a: "Depende de qué quieras automatizar. En la consulta lo vemos y te doy un precio cerrado; si seguimos, lo que pagaste por la consulta se descuenta. Aparte, te digo cuánto cuesta usarla cada mes." },
         { q: "¿Y si la IA responde algo mal?", a: "La entreno con la información de tu negocio y la probamos juntos antes de activarla. Cuando no sabe algo, no inventa: te pasa la conversación." },
         { q: "¿Mis clientes van a saber que es un asistente?", a: "Sí, y es lo correcto. Se presenta como el asistente de tu negocio, y si alguien pide hablar con una persona, te pasa la conversación." },
         { q: "¿Uso mi mismo número de WhatsApp?", a: "Puede ser tu número de negocio en WhatsApp para empresas. Te explico las opciones y lo configuramos juntos." },
         { q: "¿Necesito saber de tecnología?", a: "No. Te la entrego funcionando y te enseño lo poco que necesitas saber." },
-        { q: "¿Funciona con lo que ya uso?", a: "Muchas veces sí: hojas de cálculo, calendarios, correo o tu sistema. En la primera conversación revisamos qué usas." },
+        { q: "¿Funciona con lo que ya uso?", a: "Muchas veces sí: hojas de cálculo, calendarios, correo o tu sistema. En la consulta revisamos qué usas." },
         { q: "¿Qué pasa con los datos de mis clientes?", a: "Se usan solo para responder y hacer las tareas. Las cuentas quedan a tu nombre." },
         { q: "¿Y si después necesito un sistema completo?", a: "También lo hago, y las automatizaciones se conectan a él. Mira Sistema a la medida." },
       ],
@@ -157,7 +157,7 @@ export const automationService: Record<Lang, AutomationServiceCopy> = {
     title: "AI automations for your business",
     pain: "«I lose hours on tasks that repeat.»",
     lead: "An assistant answers the usual questions and the day's tasks run on their own. You keep what needs a person.",
-    reassurance: "The first conversation is free. Before we start, I tell you the price and what it costs to run each month.",
+    reassurance: "The consultation is paid and comes off the project if we go ahead. Before we start, I tell you the price and what it costs to run each month.",
     waMessage: "Hi Gabriel, I'm interested in automating tasks in my business.",
     demoIntro: {
       heading: "A day with your assistant",
@@ -247,12 +247,12 @@ export const automationService: Record<Lang, AutomationServiceCopy> = {
     faq: {
       heading: "Questions",
       items: [
-        { q: "How much does it cost?", a: "It depends on what you want to automate. In the first conversation, which is free, we go through it and I give you a fixed price. Separately, I tell you what it costs to run each month." },
+        { q: "How much does it cost?", a: "It depends on what you want to automate. In the consultation we go through it and I give you a fixed price; if we go ahead, what you paid for it comes off the project. Separately, I tell you what it costs to run each month." },
         { q: "What if the AI answers something wrong?", a: "I train it on your business information and we test it together before switching it on. When it doesn't know something, it doesn't make things up: it hands you the conversation." },
         { q: "Will my customers know it's an assistant?", a: "Yes, and that's the right way. It introduces itself as your business's assistant, and if someone asks for a person, it hands you the conversation." },
         { q: "Do I keep my WhatsApp number?", a: "It can be your business number on WhatsApp for business. I explain the options and we set it up together." },
         { q: "Do I need to know about technology?", a: "No. I hand it over working and teach you the little you need to know." },
-        { q: "Does it work with what I already use?", a: "Often, yes: spreadsheets, calendars, email or your system. In the first conversation we look at what you use." },
+        { q: "Does it work with what I already use?", a: "Often, yes: spreadsheets, calendars, email or your system. In the consultation we look at what you use." },
         { q: "What happens to my customers' data?", a: "It's used only to answer and do the tasks. The accounts stay in your name." },
         { q: "What if I later need a full system?", a: "I build those too, and the automations connect to it. See A custom system." },
       ],

@@ -38,7 +38,7 @@ export const systemService: Record<Lang, SystemServiceCopy> = {
     title: "Sistema a la medida de tu negocio",
     pain: "«Llevo todo en Excel, cuadernos o WhatsApp.»",
     lead: "Junto en un solo lugar lo que hoy tienes regado: pedidos, inventario, citas o clientes. Lo usas desde el celular como una app, hecho a la forma en que trabajas.",
-    reassurance: "La primera conversación es gratis. Antes de construir, un diagnóstico te dice qué hacer primero, con precio y fecha cerrados.",
+    reassurance: "Antes de construir, un diagnóstico te dice qué hacer primero, con precio y fecha cerrados. Se descuenta del proyecto si seguimos.",
     waMessage: "Hola Gabriel, me interesa un sistema para mi negocio.",
     contrast: {
       heading: "¿Dónde está hoy la información de tu negocio?",
@@ -141,7 +141,7 @@ export const systemService: Record<Lang, SystemServiceCopy> = {
     title: "A system built around your business",
     pain: "«I run everything on spreadsheets, notebooks or WhatsApp.»",
     lead: "I bring what's scattered today into one place: orders, inventory, appointments or customers. You use it from your phone like an app, built around how you work.",
-    reassurance: "The first conversation is free. Before building, an assessment tells you what to do first, with a fixed price and date.",
+    reassurance: "Before building, an assessment tells you what to do first, with a fixed price and date. It comes off the project if we go ahead.",
     waMessage: "Hi Gabriel, I'm interested in a system for my business.",
     contrast: {
       heading: "Where does your business information live today?",

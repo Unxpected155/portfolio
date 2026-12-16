@@ -38,12 +38,12 @@ export const webService: Record<Lang, WebServiceCopy> = {
   es: {
     metaTitle: "Página web para tu negocio en Costa Rica · Gabriel Porras",
     metaDescription:
-      "Te hago una página con tu estilo, que Google encuentra y que lleva a tus clientes a tu WhatsApp. Precio cerrado antes de empezar. Primera conversación gratis.",
+      "Te hago una página con tu estilo, que Google encuentra y que lleva a tus clientes a tu WhatsApp. Precio cerrado antes de empezar.",
     label: "Servicios · Página web",
     title: "Página web para tu negocio",
     pain: "«Nadie me encuentra en internet.»",
     lead: "Te hago una página con tu estilo, que Google encuentra y que lleva a tus clientes directo a tu WhatsApp.",
-    reassurance: "La primera conversación es gratis y sin compromiso. Antes de empezar te doy un precio cerrado.",
+    reassurance: "Si seguimos con el proyecto, la consulta se descuenta. Antes de empezar te doy un precio cerrado.",
     contrast: {
       heading: "¿Qué aparece hoy cuando alguien busca lo que haces?",
       body: "Así se ve cuando la respuesta eres tú.",
@@ -136,7 +136,7 @@ export const webService: Record<Lang, WebServiceCopy> = {
     faq: {
       heading: "Preguntas frecuentes",
       items: [
-        { q: "¿Cuánto cuesta?", a: "Depende del paquete y de los extras que necesites. Tenerla en dos idiomas no cuesta más. En la primera conversación, que es gratis, lo vemos y te doy un precio cerrado antes de empezar. Ese precio no cambia, a menos que tú pidas algo nuevo." },
+        { q: "¿Cuánto cuesta?", a: "Depende del paquete y de los extras que necesites. Tenerla en dos idiomas no cuesta más. En la consulta lo vemos y te doy un precio cerrado antes de empezar; si seguimos, lo que pagaste por la consulta se descuenta. Ese precio no cambia, a menos que tú pidas algo nuevo." },
         { q: "¿Cuánto tarda?", a: "Te doy la fecha de entrega junto con el precio. Mientras la construyo, te muestro avances." },
         { q: "Ya tengo Instagram, ¿para qué una página?", a: "Tus redes son prestadas: las reglas y el alcance los decide la plataforma. Tu página es tuya, Google la encuentra y reúne en un solo lugar tu trabajo, cómo contactarte y dónde estás. Las dos se ayudan." },
         { q: "¿Qué necesito tener listo?", a: "Tu logo si ya tienes uno y fotos de tu trabajo. Los textos los escribimos juntos a partir de una conversación." },
@@ -156,12 +156,12 @@ export const webService: Record<Lang, WebServiceCopy> = {
   en: {
     metaTitle: "A website for your business · Gabriel Porras",
     metaDescription:
-      "A site in your style that Google can find and that sends customers to your WhatsApp. A fixed price before we start. The first conversation is free.",
+      "A site in your style that Google can find and that sends customers to your WhatsApp. A fixed price before we start.",
     label: "Services · Website",
     title: "A website for your business",
     pain: "“Nobody finds me online.”",
     lead: "I build you a site in your style that Google can find and that sends customers straight to your WhatsApp.",
-    reassurance: "The first conversation is free, with no commitment. Before we start, I give you a fixed price.",
+    reassurance: "If we go ahead with the project, the consultation comes off the price. Before we start, I give you a fixed price.",
     contrast: {
       heading: "What shows up today when someone searches for what you do?",
       body: "This is what it looks like when the answer is you.",
@@ -254,7 +254,7 @@ export const webService: Record<Lang, WebServiceCopy> = {
     faq: {
       heading: "Questions",
       items: [
-        { q: "How much does it cost?", a: "It depends on the package and the extras you need. Two languages cost nothing extra. In the first conversation, which is free, we go through it and I give you a fixed price before we start. That price doesn't change unless you ask for something new." },
+        { q: "How much does it cost?", a: "It depends on the package and the extras you need. Two languages cost nothing extra. In the consultation we go through it and I give you a fixed price before we start; if we go ahead, what you paid for it comes off the project. That price doesn't change unless you ask for something new." },
         { q: "How long does it take?", a: "I give you the delivery date together with the price. While I build it, I show you progress." },
         { q: "I already have Instagram. Why a website?", a: "Your social accounts are borrowed: the platform sets the rules and the reach. Your site is yours, Google finds it, and it brings your work, how to reach you and where you are together in one place. The two help each other." },
         { q: "What do I need to have ready?", a: "Your logo if you have one, and photos of your work. We write the texts together from a conversation." },

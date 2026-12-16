@@ -17,7 +17,7 @@ export const en: Dictionary = {
       "I listen to how you work today, build the solution you need, and stay with you as you start using it.",
     cta: "Let's talk",
     secondary: "See services",
-    reassurance: "The first conversation is free.",
+    reassurance: "The consultation is paid and comes off your project if we go ahead.",
     proof: "Clients in Costa Rica, Spain and the United States",
     phoneLabel: "Home screen of the personal finance app: how much money there is today and how much is left this month",
   },
@@ -129,7 +129,7 @@ export const en: Dictionary = {
     faq: [
       {
         q: "What happens when I message you?",
-        a: "We set up a first conversation, free and with no commitment, to understand your case.",
+        a: "We set up a consultation to understand your case. It's paid, and it comes off your project if we go ahead. The next day I send you the scope, a fixed price and a date in writing.",
       },
       {
         q: "How much does it cost and how long does it take?",
@@ -411,7 +411,7 @@ export const en: Dictionary = {
   meta: {
     title: "Gabriel Porras · Websites and software in Costa Rica",
     description:
-      "Websites that Google finds, custom systems and AI automations for businesses in Costa Rica. The first conversation is free.",
+      "Websites that Google finds, custom systems and AI automations for businesses in Costa Rica. A fixed price before we start.",
   },
   a11y: {
     skipToContent: "Skip to content",

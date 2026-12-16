@@ -54,11 +54,11 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dictionary }) {
                   {hero.cta}
                 </Button>
               </Magnetic>
-              <p className="mt-2 text-base text-muted">{hero.reassurance}</p>
+              <p className="mt-2 max-w-[36ch] text-base text-muted">{hero.reassurance}</p>
             </div>
             <a
               href="#servicios"
-              className="group inline-flex min-h-12 items-center gap-2 font-bold text-text underline decoration-accent decoration-2 underline-offset-[6px] transition-colors duration-[120ms] hover:text-accent sm:min-h-14"
+              className="group inline-flex min-h-12 shrink-0 items-center whitespace-nowrap gap-2 font-bold text-text underline decoration-accent decoration-2 underline-offset-[6px] transition-colors duration-[120ms] hover:text-accent sm:min-h-14"
             >
               {hero.secondary}
               <ArrowRight

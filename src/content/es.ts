@@ -17,7 +17,7 @@ export const es: Dictionary = {
       "Escucho cómo trabajas hoy, construyo la solución que necesitas y te acompaño cuando empiezas a usarla.",
     cta: "Hablemos",
     secondary: "Ver servicios",
-    reassurance: "La primera conversación es sin costo.",
+    reassurance: "La consulta tiene un costo y se descuenta de tu proyecto si seguimos.",
     proof: "Clientes en Costa Rica, España y Estados Unidos",
     phoneLabel: "Pantalla de inicio de la app de finanzas personales: cuánto dinero hay hoy y cuánto queda libre en el mes",
   },
@@ -129,7 +129,7 @@ export const es: Dictionary = {
     faq: [
       {
         q: "¿Qué pasa cuando te escribo?",
-        a: "Agendamos una primera conversación sin costo ni compromiso para entender tu caso.",
+        a: "Agendamos una consulta para entender tu caso. Tiene un costo y se descuenta de tu proyecto si seguimos. Al día siguiente te mando por escrito el alcance, el precio cerrado y la fecha.",
       },
       {
         q: "¿Cuánto cuesta y cuánto tarda?",
@@ -424,7 +424,7 @@ export const es: Dictionary = {
   meta: {
     title: "Gabriel Porras · Páginas web y software en Costa Rica",
     description:
-      "Páginas web que Google encuentra, sistemas a la medida y automatizaciones con IA para negocios en Costa Rica. La primera conversación es gratis.",
+      "Páginas web que Google encuentra, sistemas a la medida y automatizaciones con IA para negocios en Costa Rica. Precio cerrado antes de empezar.",
   },
   a11y: {
     skipToContent: "Saltar al contenido",
