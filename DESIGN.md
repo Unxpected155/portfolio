@@ -245,7 +245,7 @@ Reglas:
 
 ## Imagery
 
-- **Retrato de Gabriel:** foto de estudio en blanco y negro (manos juntas, lentes, camiseta oscura). Aparece junto a "Hablemos.", como avatar del chat, en "Mi historia" y a la derecha de la primera pantalla de cada servicio en computadora. En celular el retrato del servicio se oculta para no robar la primera pantalla.
+- **Retrato de Gabriel:** foto de estudio en blanco y negro (manos juntas, lentes, camiseta oscura). Aparece junto a "Hablemos.", en "Mi historia" y a la derecha de la primera pantalla de cada servicio en computadora. En celular el retrato del servicio se oculta para no robar la primera pantalla.
 - **Capturas reales de proyectos** dentro de un marco de navegador y de celular sobre el plano inclinado. Son imagen y prueba de trabajo a la vez. Las capturas de la app de finanzas se toman con datos ficticios.
 - **Testimonios:** solo con las palabras y el permiso del cliente. Nada de reseñas, cifras ni logos inventados.
 - **Prohibido:** fotos de banco con personas, personas generadas con IA y cuadros vacíos donde iría una foto.
@@ -261,7 +261,7 @@ Reglas:
 2. **Duraciones:** 120 ms al tocar, 200 ms en cambios de estado y salidas, 450 ms en entradas, 700 ms en momentos grana. Las salidas duran 30 a 50% menos que las entradas.
 3. **Entrada:** subir 16 px con desvanecido, escalonado cada 60 ms sin pasar de 400 ms en total. El protagonista entra primero.
 
-**Una variable manda la escena.** Las animaciones ligadas al scroll (la línea de luz, el camino de un cambio, el chat de "Hablemos") se mueven con una sola variable de progreso que sigue al scroll con GSAP ScrollTrigger (`scrub`). Así el usuario controla el ritmo, puede devolverse y nada se adelanta a lo que está leyendo.
+**Una variable manda la escena.** Las animaciones ligadas al scroll (la línea de luz, el camino de un cambio) se mueven con una sola variable de progreso que sigue al scroll con GSAP ScrollTrigger (`scrub`). Así el usuario controla el ritmo, puede devolverse y nada se adelanta a lo que está leyendo.
 
 **Momentos grana** (uno por pantalla como máximo, 700 ms o menos, nunca bloquean leer ni tocar):
 - La intro de la primera visita: la piedra estelar y el nombre.

@@ -124,18 +124,7 @@ export const en: Dictionary = {
     body: "Tell me what eats up your time at work. We'll look at it together and I'll tell you how I'd solve it.",
     photoAlt: "Gabriel Porras, in glasses and a dark T-shirt, smiling with his hands together",
     cta: "Let's talk",
-    response: "I reply within 24 hours.",
     emailPrompt: "Prefer email?",
-    faq: [
-      {
-        q: "What happens when I message you?",
-        a: "We set up a consultation to understand your case. It's paid, and it comes off your project if we go ahead. The next day I send you the scope, a fixed price and a date in writing.",
-      },
-      {
-        q: "How much does it cost and how long does it take?",
-        a: "It depends on what you need. After we talk, I give you a fixed price and a delivery date, before we start.",
-      },
-    ],
   },
   engineering: {
     metaTitle: "Gabriel Porras · Engineering and application security",

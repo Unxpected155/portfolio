@@ -307,9 +307,7 @@ export type ContactCopy = {
   /** Alt text for Gabriel's portrait beside the invitation and in Mi historia. */
   photoAlt: string;
   cta: string;
-  response: string;
   emailPrompt: string;
-  faq: { q: string; a: string }[];
 };
 
 export type A11yCopy = {
