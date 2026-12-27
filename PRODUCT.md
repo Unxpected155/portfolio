@@ -12,7 +12,7 @@ Secundario: reclutadores y perfiles técnicos, en la página /ingenieria.
 
 ## Product Purpose
 
-Portafolio de marca personal de Gabriel Porras, ingeniero de software que crea soluciones a la medida. Etapa del funnel: awareness. Éxito = que quien llega entienda qué hace, confíe en él y le escriba por WhatsApp para una primera conversación sin costo. No se mide en ventas todavía.
+Portafolio de marca personal de Gabriel Porras, ingeniero de software que crea soluciones a la medida. Etapa del funnel: awareness. Éxito = que quien llega entienda qué hace, confíe en él y le escriba por WhatsApp para agendar una consulta, que se cobra y se descuenta del proyecto si siguen. No se mide en ventas todavía.
 
 Estructura y copy decididos en `GPorrasDev Branding/brand-identity/87_esqueleto-portafolio.md`. Contexto de marketing en `.agents/product-marketing.md`.
 

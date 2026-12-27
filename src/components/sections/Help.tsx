@@ -9,8 +9,8 @@ import { whatsappHref } from "@/lib/site";
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /**
- * "Cómo te ayudo": the three steps as pinned chapters, each with a live panel
- * of what that step looks like (HelpChapters). The button closes the section.
+ * "Así trabajamos": the three steps in about one screen, with a live panel of
+ * the chosen step on desktop (HelpChapters). The button closes the section.
  */
 export function Help({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   const { help } = dict;
@@ -19,7 +19,7 @@ export function Help({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   return (
     <section
       id="ayuda"
-      className="border-t border-border scroll-mt-20 py-24 sm:py-32 lg:pt-0 lg:pb-32"
+      className="border-t border-border scroll-mt-20 py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <HelpChapters
@@ -46,7 +46,7 @@ export function Help({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             </InView>
           }
         />
-        <div className="mt-12 lg:mt-0">
+        <div className="mt-10">
           <Button href={wa} external={wa.startsWith("http")} dataPrimaryCta>
             <WhatsAppIcon className="size-5" />
             {dict.hero.cta}

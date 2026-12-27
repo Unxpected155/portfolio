@@ -3,7 +3,6 @@ import { InView } from "@/components/motion/InView";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { ContactChat } from "@/components/motion/ContactChat";
 import { InviteHeading } from "@/components/motion/InviteHeading";
 import type { Dictionary, Lang } from "@/content/types";
 import { site, whatsappHref } from "@/lib/site";
@@ -16,7 +15,7 @@ const step = (i: number) => ({ "--i": i }) as CSSProperties;
  * straight to it. Navy stays navy in dark mode: it is the closing moment.
  * (A full grana flood was tried and dropped: too loud for people deciding
  * whether to trust a stranger with their business.) The invitation comes alone
- * first; then the FAQ plays as a chat (ContactChat) ending on the button.
+ * first, then his portrait, the WhatsApp button and the email.
  */
 export function Contact({ lang, dict }: { lang: Lang; dict: Dictionary }) {
   const { contact } = dict;
@@ -48,7 +47,6 @@ export function Contact({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             />
             <p className="text-xl leading-relaxed">{contact.body}</p>
           </div>
-          {/* For whoever has already decided: the button, without the conversation. */}
           <div className="rv" style={step(2)}>
             <Magnetic strength={0.18}>
               <Button href={whatsappHref(lang)} dataPrimaryCta external>
@@ -67,11 +65,6 @@ export function Contact({ lang, dict }: { lang: Lang; dict: Dictionary }) {
             </p>
           </div>
         </InView>
-      </div>
-
-      {/* The FAQ, told as the conversation itself (pinned while it plays). */}
-      <div className="mt-[var(--space-tight)]">
-        <ContactChat lang={lang} contact={contact} />
       </div>
     </section>
   );

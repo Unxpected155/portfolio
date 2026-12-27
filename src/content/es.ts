@@ -124,18 +124,7 @@ export const es: Dictionary = {
     body: "Cuéntame qué te quita tiempo en tu trabajo. Lo vemos juntos y te digo cómo lo resolvería.",
     photoAlt: "Gabriel Porras, con lentes y camiseta oscura, sonriendo con las manos juntas",
     cta: "Hablemos",
-    response: "Te respondo en menos de 24 horas.",
     emailPrompt: "¿Prefieres correo?",
-    faq: [
-      {
-        q: "¿Qué pasa cuando te escribo?",
-        a: "Agendamos una consulta para entender tu caso. Tiene un costo y se descuenta de tu proyecto si seguimos. Al día siguiente te mando por escrito el alcance, el precio cerrado y la fecha.",
-      },
-      {
-        q: "¿Cuánto cuesta y cuánto tarda?",
-        a: "Depende de lo que necesites. Después de conversar te doy un precio cerrado y una fecha de entrega, antes de empezar.",
-      },
-    ],
   },
   engineering: {
     metaTitle: "Gabriel Porras · Ingeniería y seguridad de aplicaciones",
